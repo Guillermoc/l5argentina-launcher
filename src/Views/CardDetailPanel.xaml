@@ -70,6 +70,16 @@
                     <TextBlock x:Name="DetailNote" Style="{StaticResource BodySmall}"
                                Foreground="{StaticResource Text}" />
                 </Border>
+
+                <!-- Ayuda de reglas (ayuda_reglas.json): plegada por defecto para no empujar el
+                     resto del detalle; adentro, cada cita también arranca plegada. Sin ayuda o sin
+                     la carta en el archivo, no aparece. El contenido lo arma ShowRulesHelp. -->
+                <StackPanel x:Name="RulesHelpBox" Margin="0,0,0,8" Visibility="Collapsed">
+                    <Button x:Name="RulesHelpToggle" Style="{StaticResource GhostButton}" Height="26"
+                            FontSize="12" Padding="10,0" HorizontalAlignment="Left"
+                            ToolTip="{loc:Loc Detail_RulesHelpTip}" Click="RulesHelpToggle_Click" />
+                    <StackPanel x:Name="RulesHelpList" Margin="2,6,0,0" Visibility="Collapsed" />
+                </StackPanel>
                 <TextBlock x:Name="DetailStats" Style="{StaticResource BodySmall}" Margin="0,0,0,4" />
                 <TextBlock x:Name="DetailSets" Style="{StaticResource BodySmall}" Margin="0,0,0,4" />
                 <TextBlock x:Name="DetailLegality" Style="{StaticResource BodySmall}" Margin="0,0,0,4" />

@@ -2119,3 +2119,40 @@ error se anota y la tanda sigue, para que un pack caído no deje sin bajar a los
 **Lo que se descartó.** *Bajar todo lo que no esté al día*, incluidos los arcos nunca bajados. Para
 un usuario nuevo eso es más de 1 GB detrás de un botón cuyo número no coincidiría con el aviso; quien
 quiera un arco viejo lo elige en el listado.
+
+## ADR-066 — La ayuda de reglas viene del manifest de transición del pool y es opcional
+
+**Fecha:** 2026-11-29 · **Estado:** vigente. Contrato: `gunso/especificaciones/ayuda-reglas.md`
+(aprobada, tarea `gunso:AYU-1`).
+
+**El contexto.** La ayuda de reglas del visor de carta se calcula una sola vez, en la web, y Tools la
+publica como paquete `ayuda_reglas` (tipo `ayuda`) en el manifest **de transición** de la app
+(`production/manifest-transicion.json`), porque un binario viejo de la app no sabría guardar un tipo
+nuevo. El launcher ya baja su catálogo de `production/manifest.json`; la ayuda tiene que venir del
+mismo canal que las cartas que describe.
+
+**La decisión.**
+- `LoadPoolManifestAsync` pide también el de transición, **en paralelo**, resuelto con
+  `ResolveFileUri` contra el principal (mismo origen y mismo directorio) y con las mismas reglas de
+  esquema. Se unen con la regla de la app: **si un id está en los dos, manda el principal**. Si el de
+  transición no existe o falla, se sigue con el principal y sin aviso.
+- La ayuda se baja con el catálogo, última, a `cache/catalog/ayuda_reglas-X.Y.Z.json` con SHA-256, y
+  `CatalogNeedsSyncFromPool` la cuenta. **Su descarga es opcional**: un hash malo, un origen ajeno o
+  un error de red la saltean sin excepción, y cartas, rules y filters quedan bajados igual.
+- El lector (`RulesHelp`) nunca tira: `schema` mayor que 1, JSON roto o archivo ausente → sin ayuda.
+  Busca por id de carta en memoria, así que no toca [ADR-044](#adr-044).
+- El link *Ver en el reglamento* lleva el host hardcodeado (`AppConstants.RulesSiteBaseUrl`, como
+  `ReleasesPageUrl`); del archivo salen solo ruta y ancla, validadas.
+
+**Lo que se descartó.**
+- *Leerla de `sunandmoon/manifest.json`* (lo que se había dicho antes de la spec): la ayuda y las
+  cartas podrían quedar de versiones distintas.
+- *Que una ayuda mala frene el catálogo*, como pasa con un `rules` de hash malo: la ayuda es un
+  agregado, y perder el Buscador actualizado por ella sería peor que no tenerla.
+- *Mostrar la ayuda desplegada*: con ~9 bloques por carta y extractos de hasta 900 caracteres, empuja
+  todo el detalle. Va plegada, y cada cita también.
+
+**Consecuencias.**
+- Los paquetes del manifest de transición se validan al bajar contra el origen del principal: como
+  está en el mismo directorio, es el mismo origen.
+- Si el pool deja de publicar la ayuda, la que haya en caché sigue usándose (no se borra).

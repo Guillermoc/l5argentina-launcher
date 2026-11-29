@@ -45,7 +45,16 @@ canal `production`. Lista plana de `packages` con **URL absoluta** + `sha256`. S
 el manifest vive en `/production/` y los archivos en `/pool/`). De acá salen:
 
 - los packs de imágenes oficiales por arco (`type: "images"`),
-- el catálogo del Buscador (`type: "database" | "rules" | "filters"`) — **fuente primaria**.
+- el catálogo del Buscador (`type: "database" | "rules" | "filters"`) — **fuente primaria**,
+- la ayuda de reglas (`type: "ayuda"`, id `ayuda_reglas`), que viene del manifest de transición.
+
+**2 bis. Manifest de transición del pool** (`production/manifest-transicion.json`, al lado del
+principal; `AppConstants.PoolTransitionManifestFile`). Mismo formato. Ahí publica Tools los tipos
+nuevos que un binario viejo de la app no sabría guardar. `LoadPoolManifestAsync` lo pide **en
+paralelo** con el principal, resuelto con `ResolveFileUri` contra él (mismo origen y mismo directorio)
+y con el mismo `FetchPoolAsync` (HTTPS, tope de 15 s). Se une con `MergePoolManifests`: la regla de
+la app, **si un id está en los dos manda el principal**. Es opcional: si no existe, no responde o no
+parsea, se sigue con el principal solo y sin aviso ([ADR-066](../DECISIONS.md#adr-066)).
 
 ---
 
@@ -80,6 +89,10 @@ son manuales** y la pantalla avisa cuando falta alguno. Pisar el `database.xml` 
 4. `SyncCatalogFromPoolAsync` baja `cards_db-X.Y.Z.zip` / `rules-X.Y.Z.json` / `filters-X.Y.Z.json` a
    `cache/catalog/` con **nombre versionado** (la URL del pool no lleva versión) y borra las versiones
    viejas. Si el pool no responde, `SyncCatalogAsync` hace lo mismo desde la sección `catalog`.
+   Si el pool trae la ayuda de reglas, va última como `ayuda_reglas-X.Y.Z.json` (clave `ayuda` en
+   `cachedCatalogFiles`) y es **opcional**: si su origen, su hash o la red fallan, se saltea sin
+   error y el resto del catálogo queda bajado; el próximo chequeo reintenta
+   ([ADR-066](../DECISIONS.md#adr-066)). La sección `catalog` del bucket no la trae.
 5. Al final, el aviso del header (`GetPendingSummary`) y el resumen de packs. Mientras dura la
    búsqueda dicen "Verificando…" en vez de un "todo al día" prematuro.
 
@@ -159,7 +172,8 @@ Los packs sirven al juego **y** al Buscador (misma carpeta `images`).
 [ADR-009](../DECISIONS.md#adr-009) distribución del exe ·
 [ADR-014](../DECISIONS.md#adr-014) TLS 1.2 / un solo `.xml` ·
 [ADR-015](../DECISIONS.md#adr-015) firma del manifest diferida ·
-[ADR-021](../DECISIONS.md#adr-021) el pool como fuente primaria.
+[ADR-021](../DECISIONS.md#adr-021) el pool como fuente primaria ·
+[ADR-066](../DECISIONS.md#adr-066) la ayuda de reglas y el manifest de transición.
 
 ## Puntos abiertos
 

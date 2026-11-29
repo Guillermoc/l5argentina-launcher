@@ -32,6 +32,16 @@ namespace L5ArgentinaLauncher
         public const string PoolManifestUrl =
             "https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/production/manifest.json";
 
+        // Manifest de transición del pool: al lado del principal, mismo formato. Ahí publica Tools
+        // los tipos nuevos que un binario viejo de la app no sabría guardar (la ayuda de reglas,
+        // tipo "ayuda"). Si un id está en los dos, manda el principal. Se resuelve contra
+        // PoolManifestUrl con ResolveFileUri: mismo origen y mismo directorio.
+        public const string PoolTransitionManifestFile = "manifest-transicion.json";
+
+        // Sitio de los reglamentos: el link "Ver en el reglamento" de la ayuda de reglas. HARDCODEADO
+        // como ReleasesPageUrl: del ayuda_reglas.json salen solo la ruta y el ancla, nunca el host.
+        public const string RulesSiteBaseUrl = "https://l5argentina.com.ar";
+
         // ----- Rutas de estado/caché del usuario (spec §13) -----
 
         /// <summary>

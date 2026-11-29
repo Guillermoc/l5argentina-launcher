@@ -1,14 +1,18 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using L5ArgentinaLauncher.Models;
 using L5ArgentinaLauncher.Resources;
+using L5ArgentinaLauncher.Services.Search;
 
 namespace L5ArgentinaLauncher.Views
 {
@@ -24,6 +28,16 @@ namespace L5ArgentinaLauncher.Views
         /// <summary>Arte resuelto de la carta actual, o null. Fuente de verdad del panel: el
         /// XAML solo lo pinta como <see cref="ImageBrush"/> sobre un Border redondeado.</summary>
         private BitmapSource _art;
+
+        /// <summary>
+        /// Ayuda de reglas del catálogo cargado (<see cref="CardCatalog.RulesHelp"/>), o null. La
+        /// pone la ventana que aloja el panel; sin ella el bloque de ayuda no aparece.
+        /// </summary>
+        public RulesHelp RulesHelp { get; set; }
+
+        /// <summary>Si la ayuda está desplegada. Arranca plegada y se recuerda al cambiar de carta.</summary>
+        private bool _rulesHelpExpanded;
+        private int _rulesHelpCount;
 
         public CardDetailPanel()
         {
@@ -67,6 +81,8 @@ namespace L5ArgentinaLauncher.Views
 
             DetailNote.Text = card.Note ?? "";
             DetailNoteBox.Visibility = string.IsNullOrEmpty(card.Note) ? Visibility.Collapsed : Visibility.Visible;
+
+            ShowRulesHelp(card);
 
             DetailStats.Text = BuildStatsLine(card);
             DetailStats.Visibility = DetailStats.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -134,6 +150,148 @@ namespace L5ArgentinaLauncher.Views
             {
                 ShowCopyFeedback("Detail_CopyImageFail", (Brush)FindResource("ErrorText"));
             }
+        }
+
+        // ---------------- Ayuda de reglas ----------------
+
+        /// <summary>
+        /// Arma el bloque de ayuda de la carta. Nunca tira: con cualquier problema el bloque
+        /// simplemente no aparece (el visor no se cae por la ayuda, spec ayuda-reglas §1).
+        /// </summary>
+        private void ShowRulesHelp(Card card)
+        {
+            RulesHelpList.Children.Clear();
+            RulesHelpBox.Visibility = Visibility.Collapsed;
+            _rulesHelpCount = 0;
+            try
+            {
+                var blocks = RulesHelp?.ForCard(card?.Id);
+                if (blocks == null || blocks.Count == 0) return;
+                foreach (var block in blocks)
+                    RulesHelpList.Children.Add(BuildHelpBlock(block));
+                _rulesHelpCount = blocks.Count;
+                RulesHelpBox.Visibility = Visibility.Visible;
+                UpdateRulesHelpToggle();
+            }
+            catch
+            {
+                RulesHelpList.Children.Clear();
+                RulesHelpBox.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void RulesHelpToggle_Click(object sender, RoutedEventArgs e)
+        {
+            _rulesHelpExpanded = !_rulesHelpExpanded;
+            UpdateRulesHelpToggle();
+        }
+
+        private void UpdateRulesHelpToggle()
+        {
+            RulesHelpToggle.Content = Strings.Format(
+                _rulesHelpExpanded ? "Fmt_RulesHelpExpanded" : "Fmt_RulesHelpCollapsed", _rulesHelpCount);
+            RulesHelpList.Visibility = _rulesHelpExpanded ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private UIElement BuildHelpBlock(HelpBlock block)
+        {
+            var panel = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
+            panel.Children.Add(new TextBlock
+            {
+                Text = block.Label,
+                Style = TryFindResource("Body") as Style,
+                FontSize = 13,
+                FontWeight = FontWeights.Bold,
+                Foreground = TryFindResource("Gold") as Brush,
+            });
+            if (block.Terms.Count > 0)
+                panel.Children.Add(new TextBlock
+                {
+                    Text = string.Join(" · ", block.Terms),
+                    Style = TryFindResource("BodySmall") as Style,
+                    FontSize = 12,
+                    FontStyle = FontStyles.Italic,
+                    Foreground = TryFindResource("Text") as Brush,
+                });
+            if (!string.IsNullOrEmpty(block.Note))
+                panel.Children.Add(new TextBlock
+                {
+                    Text = block.Note,
+                    Style = TryFindResource("BodySmall") as Style,
+                    FontSize = 12,
+                });
+            foreach (var cite in block.Cites)
+                panel.Children.Add(BuildHelpCite(cite));
+            return panel;
+        }
+
+        /// <summary>
+        /// Una cita: cabecera "▸ SX · Título" que despliega el extracto y el link al reglamento.
+        /// Plegada por defecto: con ~9 bloques por carta y extractos de hasta 900 caracteres,
+        /// desplegado todo junto el detalle se volvería ilegible.
+        /// </summary>
+        private UIElement BuildHelpCite(HelpCite cite)
+        {
+            var panel = new StackPanel { Margin = new Thickness(8, 3, 0, 0) };
+            var body = new StackPanel { Margin = new Thickness(14, 2, 0, 4), Visibility = Visibility.Collapsed };
+
+            var header = new TextBlock
+            {
+                Style = TryFindResource("BodySmall") as Style,
+                FontSize = 12,
+                Cursor = Cursors.Hand,
+                ToolTip = cite.SourceName,
+            };
+            var arrow = new Run(Strings.Get("Detail_RulesHelpCiteCollapsed"));
+            header.Inlines.Add(arrow);
+            header.Inlines.Add(new Run(cite.SourceTag) { FontWeight = FontWeights.Bold, Foreground = TryFindResource("Gold") as Brush });
+            header.Inlines.Add(new Run(" · " + cite.Title) { Foreground = TryFindResource("Text") as Brush });
+            header.MouseLeftButtonUp += (s, e) =>
+            {
+                var open = body.Visibility != Visibility.Visible;
+                body.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+                arrow.Text = Strings.Get(open ? "Detail_RulesHelpCiteExpanded" : "Detail_RulesHelpCiteCollapsed");
+            };
+            panel.Children.Add(header);
+
+            foreach (var paragraph in cite.Paragraphs)
+                body.Children.Add(new TextBlock
+                {
+                    Text = paragraph,
+                    Style = TryFindResource("BodySmall") as Style,
+                    FontSize = 12,
+                    Margin = new Thickness(0, 0, 0, 4),
+                });
+            if (cite.Url != null)
+            {
+                var link = new Button
+                {
+                    Content = Strings.Get("Detail_RulesHelpOpen"),
+                    Style = TryFindResource("GoldLink") as Style,
+                    FontSize = 12,
+                    ToolTip = cite.Url,
+                };
+                var url = cite.Url;
+                link.Click += (s, e) => OpenRuleUrl(url);
+                body.Children.Add(link);
+            }
+            panel.Children.Add(body);
+            return panel;
+        }
+
+        /// <summary>
+        /// Abre el reglamento en el navegador del sistema. La URL viene de
+        /// <see cref="Services.Search.RulesHelp.BuildRuleUrl"/> (host fijo, https); se revalida acá
+        /// por si alguien arma un <see cref="HelpCite"/> a mano.
+        /// </summary>
+        private static void OpenRuleUrl(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
+                || uri.Scheme != Uri.UriSchemeHttps
+                || !string.Equals(uri.Host, new Uri(AppConstants.RulesSiteBaseUrl).Host, StringComparison.OrdinalIgnoreCase))
+                return;
+            try { Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); }
+            catch { /* navegador no disponible */ }
         }
 
         private void ShowCopyFeedback(string key, Brush brush)

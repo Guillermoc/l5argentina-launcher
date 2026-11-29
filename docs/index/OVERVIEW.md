@@ -110,6 +110,7 @@ Configuración y Packs de imágenes no son ventanas: son *overlays* dentro de `M
 | `CatalogStore.cs` | Encuentra y carga el trío versionado más alto en `cache/catalog/`. |
 | `UserCardDataStore.cs` | Favoritas / ocultas → `usercards.json` v2, **por nombre de carta** ([ADR-044](../DECISIONS.md#adr-044)); migra el v1 y manda sus listas a `Lists\`. |
 | `FilterPresetStore.cs` | Presets de filtros con nombre → `presets.json`. |
+| `RulesHelp.cs` | Lector de la ayuda de reglas (`ayuda_reglas-X.Y.Z.json`): bloques por id de carta y link al reglamento con host fijo ([ADR-066](../DECISIONS.md#adr-066)). Nunca tira. |
 
 ### Mazos (`Services/Deck/`, ver [mazos.md](mazos.md))
 
@@ -141,8 +142,9 @@ Configuración y Packs de imágenes no son ventanas: son *overlays* dentro de `M
 | Origen | Qué trae | Constante |
 |---|---|---|
 | Manifest del launcher (bucket R2) | Base Comunidad (`.zip`/`.xml`), pack de imágenes recomendado, versión del launcher, sección opcional `catalog`. | `AppConstants.DefaultManifestUrl` (editable por el usuario) |
-| Manifest del pool (CDN de la app Android, canal `production`) | Packs de imágenes oficiales por arco + catálogo del Buscador (`cards_db`/`rules`/`filters`). **Fuente primaria del catálogo**; la sección `catalog` del manifest del launcher es solo respaldo ([ADR-021](../DECISIONS.md#adr-021)). | `AppConstants.PoolManifestUrl` (**hardcodeado**) |
+| Manifest del pool (CDN de la app Android, canal `production`) | Packs de imágenes oficiales por arco + catálogo del Buscador (`cards_db`/`rules`/`filters`); su manifest de transición, al lado, trae la ayuda de reglas (`ayuda`, opcional, [ADR-066](../DECISIONS.md#adr-066)). **Fuente primaria del catálogo**; la sección `catalog` del manifest del launcher es solo respaldo ([ADR-021](../DECISIONS.md#adr-021)). | `AppConstants.PoolManifestUrl` (**hardcodeado**) |
 | Página de Releases | Link del aviso "hay versión nueva". | `AppConstants.ReleasesPageUrl` (**hardcodeado**, nunca del manifest) |
+| Sitio de reglamentos | Destino de *Ver en el reglamento* de la ayuda de reglas: del archivo salen ruta y ancla, el host no. | `AppConstants.RulesSiteBaseUrl` (**hardcodeado**) |
 
 Contrato de formato y ejemplo real: [../technical/contratos/manifest.example.json](../technical/contratos/manifest.example.json).
 

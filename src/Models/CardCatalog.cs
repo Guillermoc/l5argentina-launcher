@@ -125,5 +125,12 @@ namespace L5ArgentinaLauncher.Models
         public string CardsVersion;
         public string RulesVersion;
         public string FiltersVersion;
+
+        /// <summary>
+        /// Ayuda de reglas por carta (<c>ayuda_reglas-X.Y.Z.json</c>), o null si no hay o no se pudo
+        /// leer: es opcional y su falta no afecta al resto del catálogo.
+        /// </summary>
+        public Services.Search.RulesHelp RulesHelp;
+        public string RulesHelpVersion;
     }
 }

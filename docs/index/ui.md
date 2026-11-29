@@ -294,6 +294,16 @@ archivo) implementa la cadena de fallback de imágenes descrita en [buscador.md]
 100 % lectura) y se deshabilita si la imagen no se resolvió; si el portapapeles está tomado por otro
 proceso el error se reporta en el panel y no se propaga.
 
+**Ayuda de reglas** ([ADR-066](../DECISIONS.md#adr-066)): debajo del texto (y de la nota, si hay) un
+`GhostButton` "▸ Ayuda de reglas (N)" despliega los bloques de la carta. Arranca **plegado**, y lo
+que elija el usuario se recuerda al pasar de carta mientras el panel viva. Cada bloque muestra su
+`label` en oro, los términos de identidad y la nota; cada cita es una cabecera "▸ SX · Título"
+que despliega el extracto (párrafos por `\n\n`) y un `GoldLink` *Ver en el reglamento*. El link abre
+el navegador del sistema con `Process.Start` solo si la URL es https en el host de
+`AppConstants.RulesSiteBaseUrl`. Sin ayuda (`Detail.RulesHelp`, que ponen `SearchWindow` y
+`DeckWindow` desde el catálogo) o sin la carta en el archivo, el bloque no aparece. Todo lo arma
+`ShowRulesHelp` en código y nunca tira hacia el resto del detalle.
+
 **El arte se dibuja como `ImageBrush` sobre un `Border` redondeado, no como `Image`**
 ([ADR-037](../DECISIONS.md#adr-037)): las cartas de L5R son escaneos **rectangulares** de cartas con
 esquinas redondeadas, así que sin recortar asoman cuatro puntitas blancas. El marco del color del

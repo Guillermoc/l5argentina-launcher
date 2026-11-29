@@ -53,6 +53,14 @@ exe. Si viniera del manifest, un manifest comprometido se volvería vector de ph
 malicioso — el único punto donde el daño sería ejecución de código.
 ([ADR-009](../DECISIONS.md#adr-009))
 
+**Link al reglamento con host fijo.** La ayuda de reglas abre *Ver en el reglamento* en el
+navegador. Del `ayuda_reglas.json` (descargado y verificado como el resto del catálogo) salen solo la
+ruta (`sources[r].path`, con lista blanca de caracteres de ruta y sin `//` inicial) y el ancla
+(escapada); el host es `AppConstants.RulesSiteBaseUrl`. `RulesHelp.BuildRuleUrl` descarta la URL si
+no queda https en ese host, y el panel lo revalida antes del `Process.Start`. Un archivo
+comprometido puede, como mucho, mandar a otra página de `l5argentina.com.ar`.
+([ADR-066](../DECISIONS.md#adr-066))
+
 **Escrituras acotadas + backups reversibles.** El launcher solo escribe en (a) la carpeta de Sun and
 Moon que el usuario configuró y (b) su propio `%APPDATA%`/`%LOCALAPPDATA%`. Antes de pisar el
 `database.xml` respalda la Original (primer arranque, y nunca se sobrescribe) y hace una copia con

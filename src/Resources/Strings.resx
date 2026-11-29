@@ -210,6 +210,12 @@
   <data name="Detail_CopyImageTip" xml:space="preserve"><value>Copia el arte de la carta al portapapeles</value></data>
   <data name="Detail_CopyImageOk" xml:space="preserve"><value>Imagen copiada al portapapeles</value></data>
   <data name="Detail_CopyImageFail" xml:space="preserve"><value>No se pudo copiar (el portapapeles está en uso)</value></data>
+  <data name="Detail_RulesHelpTip" xml:space="preserve"><value>Qué secciones de los reglamentos tocan a esta carta. Solo cita: la regla completa está en el sitio.</value></data>
+  <data name="Fmt_RulesHelpCollapsed" xml:space="preserve"><value>▸ Ayuda de reglas ({0})</value></data>
+  <data name="Fmt_RulesHelpExpanded" xml:space="preserve"><value>▾ Ayuda de reglas ({0})</value></data>
+  <data name="Detail_RulesHelpCiteCollapsed" xml:space="preserve"><value>▸ </value></data>
+  <data name="Detail_RulesHelpCiteExpanded" xml:space="preserve"><value>▾ </value></data>
+  <data name="Detail_RulesHelpOpen" xml:space="preserve"><value>Ver en el reglamento</value></data>
   <data name="Fmt_DetailSets" xml:space="preserve"><value>Ediciones: {0}</value></data>
   <data name="Fmt_DetailLegality" xml:space="preserve"><value>Legalidad: {0}</value></data>
   <data name="Fmt_DetailArtist" xml:space="preserve"><value>Arte: {0}</value></data>

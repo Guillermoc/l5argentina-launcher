@@ -130,6 +130,7 @@ namespace L5ArgentinaLauncher.Views
             _catalogRef = catalog;
             _installPathRef = installPath;
             _resolver = new CardImageResolver(installPath);
+            Detail.RulesHelp = catalog.RulesHelp; // ayuda de reglas (opcional: null → sin bloque)
             _library = DeckLibrary.GetOrLoad(catalog, installPath);
             // después del library: la migración v1 de usercards.json necesita el catálogo para
             // traducir ids a nombres, y la carpeta Lists para volcar ahí las listas viejas

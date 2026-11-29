@@ -254,12 +254,61 @@ namespace L5ArgentinaLauncher.Services
         private PoolManifest _poolManifest;
         private string _poolManifestUrl;
 
-        /// <summary>Carga (o recarga) el manifest del pool. URL alternativa solo para tests.</summary>
+        /// <summary>
+        /// Carga (o recarga) el manifest del pool y, en paralelo, el de transición que está al lado
+        /// (<see cref="AppConstants.PoolTransitionManifestFile"/>). El principal es obligatorio: si
+        /// falla, tira como siempre. El de transición es opcional: si no existe, no responde o no se
+        /// puede leer, se sigue con el principal solo y sin aviso (lo único que trae hoy es la ayuda
+        /// de reglas). URL alternativa solo para tests.
+        /// </summary>
         public async Task LoadPoolManifestAsync(string url = null, CancellationToken ct = default)
         {
-            _poolManifestUrl = url ?? AppConstants.PoolManifestUrl;
-            _poolManifest = await _manifestService.FetchPoolAsync(_poolManifestUrl, ct).ConfigureAwait(false);
+            var mainUrl = url ?? AppConstants.PoolManifestUrl;
+            var transition = FetchTransitionManifestAsync(mainUrl, ct);
+            var main = await _manifestService.FetchPoolAsync(mainUrl, ct).ConfigureAwait(false);
+            var extra = await transition.ConfigureAwait(false);
+            _poolManifestUrl = mainUrl;
+            _poolManifest = MergePoolManifests(main, extra);
             SeedKnownImagePacks();
+        }
+
+        /// <summary>
+        /// El manifest de transición, o null si no se pudo. Se resuelve con
+        /// <see cref="ManifestService.ResolveFileUri"/> contra el principal: mismo origen y mismo
+        /// directorio, y el fetch aplica las mismas reglas de esquema (HTTPS).
+        /// </summary>
+        private async Task<PoolManifest> FetchTransitionManifestAsync(string mainUrl, CancellationToken ct)
+        {
+            try
+            {
+                var uri = ManifestService.ResolveFileUri(mainUrl, AppConstants.PoolTransitionManifestFile);
+                return await _manifestService.FetchPoolAsync(uri.AbsoluteUri, ct).ConfigureAwait(false);
+            }
+            catch
+            {
+                return null; // sin transición: se sigue sin lo que traiga (la ayuda de reglas)
+            }
+        }
+
+        /// <summary>
+        /// Une el manifest principal del pool con el de transición, con la regla de la app: si un id
+        /// está en los dos, manda el principal. Los paquetes del de transición van después, en su
+        /// orden. Las URLs de todos se siguen validando contra el origen del principal al bajar
+        /// (el de transición está en el mismo directorio, así que es el mismo origen).
+        /// </summary>
+        public static PoolManifest MergePoolManifests(PoolManifest main, PoolManifest transition)
+        {
+            var merged = new PoolManifest { Packages = new List<PoolPackage>(main?.Packages ?? new List<PoolPackage>()) };
+            if (transition?.Packages == null) return merged;
+            var ids = new HashSet<string>(
+                merged.Packages.Where(p => p?.Id != null).Select(p => p.Id), StringComparer.OrdinalIgnoreCase);
+            foreach (var pkg in transition.Packages)
+            {
+                if (pkg?.Id == null || ids.Contains(pkg.Id)) continue;
+                merged.Packages.Add(pkg);
+                ids.Add(pkg.Id);
+            }
+            return merged;
         }
 
         /// <summary>
@@ -458,11 +507,16 @@ namespace L5ArgentinaLauncher.Services
         // Mapeo package del pool → clave de config y nombre base local. El nombre local lleva
         // la versión (cards_db-2.3.1.zip) porque CatalogStore elige la versión más alta por
         // nombre de archivo; la URL del pool termina sin versión (cards_db.zip).
+        // La ayuda de reglas (tipo "ayuda", del manifest de transición) va última y es opcional: si
+        // su descarga falla, el resto del catálogo queda igual (ver SyncCatalogFromPoolAsync).
+        private const string RulesHelpKey = "ayuda";
+
         private static readonly Tuple<string, string, string>[] CatalogPoolParts =
         {
             Tuple.Create("cards", "database", "cards_db"),
             Tuple.Create("rules", "rules", "rules"),
             Tuple.Create("filters", "filters", "filters"),
+            Tuple.Create(RulesHelpKey, "ayuda", "ayuda_reglas"),
         };
 
         private PoolPackage FindPoolPackage(string type) =>
@@ -491,14 +545,15 @@ namespace L5ArgentinaLauncher.Services
 
         private static string CatalogLocalName(string baseName, PoolPackage pkg)
         {
-            var ext = Path.GetExtension(new Uri(pkg.Url, UriKind.Absolute).AbsolutePath);
+            // Una URL inválida no tira acá: la rechaza ResolveSameOriginUrl al bajar.
+            var ext = Uri.TryCreate(pkg.Url, UriKind.Absolute, out var u) ? Path.GetExtension(u.AbsolutePath) : null;
             if (string.IsNullOrEmpty(ext)) ext = ".json";
             return baseName + "-" + pkg.Version + ext;
         }
 
         /// <summary>
-        /// Sincroniza cards_db/rules/filters desde el pool a cache/catalog/ (URL same-origin +
-        /// SHA-256, como los packs). Borra las versiones viejas de cada archivo para que la
+        /// Sincroniza cards_db/rules/filters (y la ayuda de reglas, si el pool la trae) desde el pool
+        /// a cache/catalog/ (URL same-origin + SHA-256, como los packs). Borra las versiones viejas de cada archivo para que la
         /// caché no acumule. Devuelve true si descargó algo.
         /// </summary>
         public async Task<bool> SyncCatalogFromPoolAsync(IProgress<DownloadProgress> progress, CancellationToken ct = default)
@@ -511,11 +566,20 @@ namespace L5ArgentinaLauncher.Services
                 var pkg = FindPoolPackage(part.Item2);
                 if (pkg == null || !CatalogPoolFileNeedsSync(part.Item1, part.Item3, pkg)) continue;
 
-                var uri = ManifestService.ResolveSameOriginUrl(_poolManifestUrl, pkg.Url);
                 var localName = CatalogLocalName(part.Item3, pkg);
                 var destPath = Path.Combine(AppConstants.CatalogDir, localName);
-                await _downloadService.DownloadAndVerifyAsync(uri, pkg.Sha256, destPath, progress, ct)
-                    .ConfigureAwait(false);
+                try
+                {
+                    var uri = ManifestService.ResolveSameOriginUrl(_poolManifestUrl, pkg.Url);
+                    await _downloadService.DownloadAndVerifyAsync(uri, pkg.Sha256, destPath, progress, ct)
+                        .ConfigureAwait(false);
+                }
+                catch (Exception) when (part.Item1 == RulesHelpKey && !ct.IsCancellationRequested)
+                {
+                    // Ayuda de reglas: opcional. Origen, hash o red que fallen → se sigue sin ella
+                    // (o con la anterior en caché) y sin error visible; el próximo chequeo reintenta.
+                    continue;
+                }
 
                 CleanupOldCatalogVersions(part.Item3, localName);
                 Config.CachedCatalogFiles[part.Item1] = new CachedFile { Version = pkg.Version, Sha256 = pkg.Sha256 };

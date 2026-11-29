@@ -172,6 +172,7 @@ namespace L5ArgentinaLauncher.Views
             WindowSizingFix.Attach(this); // maximizado y apertura acotados al área de trabajo
             _library = DeckLibrary.GetOrLoad(catalog, installPath);
             _resolver = new CardImageResolver(installPath);
+            Detail.RulesHelp = catalog.RulesHelp; // ayuda de reglas (opcional: null → sin bloque)
             _catalog = catalog;
             _installPath = installPath;
             _engine = new CardSearchEngine(catalog);

@@ -12,7 +12,7 @@ namespace L5ArgentinaLauncher.Services.Search
     /// (por defecto <see cref="AppConstants.CatalogDir"/>): el trío
     /// cards_db-X.Y.Z.zip (o cards-X.Y.Z.json) + rules-X.Y.Z.json + filters-X.Y.Z.json,
     /// tomando la versión más alta de cada uno — mismo esquema de artefactos que consume
-    /// la app Android. Los archivos llegan verificados por SHA-256 (sync del manifest)
+    /// la app Android. Opcional: ayuda_reglas-X.Y.Z.json (<see cref="RulesHelp"/>). Los archivos llegan verificados por SHA-256 (sync del manifest)
     /// o se colocan a mano para desarrollo.
     /// </summary>
     public static class CatalogStore
@@ -62,6 +62,11 @@ namespace L5ArgentinaLauncher.Services.Search
             catalog.CardsVersion = cardsVersion;
             catalog.RulesVersion = rules?.Version;
             catalog.FiltersVersion = filters?.Version;
+
+            // Ayuda de reglas: opcional, nunca rompe la carga (TryLoadFile no tira).
+            var ayuda = FindLatest(dir, "ayuda_reglas", "json");
+            catalog.RulesHelp = RulesHelp.TryLoadFile(ayuda?.Path);
+            catalog.RulesHelpVersion = catalog.RulesHelp != null ? ayuda.Version : null;
             return catalog;
         }
 

@@ -60,7 +60,8 @@ puede volver a bajar (caché) o lo que es un respaldo pesado (backups) no viaja 
 replace. Nunca queda un archivo a medias que un arranque posterior tome por bueno.
 
 **4. El estado "¿hay que redescargar?" se guarda, no se recalcula.** `config.json` conserva
-`version`+`sha256` de cada cosa aplicada (`cachedDatabases`, `cachedCatalogFiles`,
+`version`+`sha256` de cada cosa aplicada (`cachedDatabases`, `cachedCatalogFiles` —con la clave
+`ayuda` para la ayuda de reglas desde [ADR-066](../DECISIONS.md#adr-066)—,
 `appliedImagePacks`, `appliedImagePack*`). Se compara contra el manifest, sin re-hashear la caché en
 cada arranque.
 

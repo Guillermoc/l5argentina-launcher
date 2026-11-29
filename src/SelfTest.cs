@@ -391,6 +391,8 @@ namespace L5ArgentinaLauncher
                    && poolCatalog.Cards[0].Id == "PX1",
                 "Pool: CatalogStore carga la versión del pool");
 
+            RunRulesHelpTests(tempRoot, manifestUrl, install, PoolPkg, poolCardsZip, poolRulesPath, poolFiltersPath);
+
             // ---------- Stores del Buscador: presets (roundtrip en disco) ----------
             // Las listas ya no viven en usercards.json (son .txt de la carpeta Lists): sus checks
             // se mudaron a RunDeckStoreTests, junto con los de favoritas/ocultas por nombre.
@@ -1927,6 +1929,162 @@ namespace L5ArgentinaLauncher
         }
 
         // ---------- helpers ----------
+
+        // ---------- Ayuda de reglas (ayuda_reglas.json) + manifest de transición del pool ----------
+        // Contrato: gunso/especificaciones/ayuda-reglas.md §1. El lector nunca tira; el manifest de
+        // transición es opcional y ante un id repetido manda el principal.
+        private static void RunRulesHelpTests(string tempRoot, string manifestUrl, string install,
+            Func<string, string, string, string, string> poolPkg,
+            string cardsZip, string rulesPath, string filtersPath)
+        {
+            const string ayudaJson =
+                "{\"schema\":1,\"built\":\"2026-11-29\",\"futuro\":{\"x\":1}," +
+                "\"sources\":{\"sx\":{\"name\":\"Samurai Extended\",\"path\":\"/reglas/\",\"extra\":true}," +
+                "\"20f\":{\"name\":\"20F\",\"path\":\"/reglas/20f/\"}}," +
+                "\"sections\":{\"sx:recruit\":{\"title\":\"Recruit\",\"text\":\"Uno.\\n\\nDos.\"}," +
+                "\"20f:personality\":{\"title\":\"Personality\",\"text\":\"P.\"}," +
+                "\"sx:card-identity\":{\"title\":\"Card identity\",\"text\":\"I.\"}," +
+                "\"faq:sin-fuente\":{\"title\":\"Huérfana\",\"text\":\"F.\"}}," +
+                "\"blocks\":[" +
+                "{\"label\":\"It's a Personality\",\"note\":null,\"cite\":[\"sx:recruit\",\"sx:no-existe\",\"20f:personality\"]}," +
+                "{\"label\":\"Sin citas válidas\",\"note\":null,\"cite\":[\"faq:sin-fuente\",\"sx:nada\"]}," +
+                "{\"label\":\"Identity keywords\",\"note\":\"No rules of their own.\",\"cite\":[\"sx:card-identity\"]}]," +
+                "\"cards\":{\"PX1\":{\"b\":[0,1,99,2],\"t\":[\"Imperial\",\"Courtier\"],\"z\":0}," +
+                "\"PX2\":{\"b\":[0]}}}";
+
+            var help = Services.Search.RulesHelp.Parse(ayudaJson);
+            Assert(help != null && help.CardCount == 2, "Ayuda: parsea schema 1 ignorando campos desconocidos");
+            var blocks = help?.ForCard("PX1") ?? new List<Services.Search.HelpBlock>();
+            Assert(blocks.Count == 2 && blocks[0].Label == "It's a Personality" && blocks[1].Label == "Identity keywords",
+                "Ayuda: bloques en orden; se saltean el índice fuera de rango y el bloque sin citas válidas");
+            Assert(blocks.Count == 2 && blocks[0].Cites.Count == 2 && blocks[0].Cites[0].SourceTag == "SX"
+                   && blocks[0].Cites[1].SourceTag == "20F" && blocks[0].Cites[0].Title == "Recruit",
+                "Ayuda: la cita sin sección se saltea; etiqueta del reglamento en mayúsculas");
+            Assert(blocks.Count == 2 && blocks[0].Cites[0].Paragraphs.Count() == 2 && blocks[0].Note == null,
+                "Ayuda: el extracto se parte en párrafos por \\n\\n; note null → sin nota");
+            Assert(blocks.Count == 2 && blocks[1].Terms.Count == 2 && blocks[1].Terms[0] == "Imperial"
+                   && blocks[0].Terms.Count == 0 && blocks[1].Note == "No rules of their own.",
+                "Ayuda: los términos de identidad van con el último bloque, con su nota");
+            Assert(blocks.Count == 2 && blocks[0].Cites[0].Url == "https://l5argentina.com.ar/reglas/#recruit"
+                   && blocks[0].Cites[1].Url == "https://l5argentina.com.ar/reglas/20f/#personality",
+                "Ayuda: link = sitio + sources[src].path + # + ancla");
+            Assert(help != null && help.ForCard("NOEXISTE").Count == 0 && help.ForCard(null).Count == 0
+                   && help.ForCard("px1").Count == 0,
+                "Ayuda: carta ausente (o id con otra caja) → sin bloques");
+
+            Assert(Services.Search.RulesHelp.Parse(ayudaJson.Replace("\"schema\":1", "\"schema\":2")) == null,
+                "Ayuda: schema mayor que el soportado → sin ayuda");
+            Assert(Services.Search.RulesHelp.Parse("{\"cards\":{}}") == null
+                   && Services.Search.RulesHelp.Parse("{no es json") == null
+                   && Services.Search.RulesHelp.Parse("{\"schema\":\"1\"}") == null
+                   && Services.Search.RulesHelp.Parse("") == null,
+                "Ayuda: sin schema, JSON roto o de otro tipo → null, sin excepción");
+            Assert(Services.Search.RulesHelp.TryLoadFile(Path.Combine(tempRoot, "no-existe.json")) == null
+                   && Services.Search.RulesHelp.TryLoadFile(null) == null,
+                "Ayuda: archivo inexistente → null");
+            var noCards = Services.Search.RulesHelp.Parse("{\"schema\":1}");
+            Assert(noCards != null && noCards.ForCard("PX1").Count == 0, "Ayuda: archivo sin cards → ninguna carta con ayuda");
+
+            // Armado de la URL: el host es constante; del archivo salen solo ruta y ancla.
+            Assert(Services.Search.RulesHelp.BuildRuleUrl("/reglas/faq/", "que-tipo-de-acciones")
+                   == "https://l5argentina.com.ar/reglas/faq/#que-tipo-de-acciones",
+                "Ayuda URL: ruta + ancla válidas");
+            Assert(Services.Search.RulesHelp.BuildRuleUrl("//evil.example/x", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("https://evil.example/", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("@evil.example/", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("reglas/", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("/reglas/?q=1", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("/reglas/\\..\\x", "a") == null
+                   && Services.Search.RulesHelp.BuildRuleUrl("/reglas/", "") == null,
+                "Ayuda URL: rechaza rutas que podrían cambiar de host, relativas, con query o vacías");
+            var odd = Services.Search.RulesHelp.BuildRuleUrl("/reglas/", "x y#z@evil.example");
+            Assert(odd != null && new Uri(odd).Host == "l5argentina.com.ar" && new Uri(odd).Scheme == "https",
+                "Ayuda URL: un ancla rara se escapa y no cambia el host");
+
+            // Regla principal-vs-transición (pura).
+            var mainM = new PoolManifest { Packages = new List<PoolPackage>
+            {
+                new PoolPackage { Id = "rules", Type = "rules", Version = "9.9" },
+                new PoolPackage { Id = "cards_db", Type = "database", Version = "9.9" },
+            } };
+            var trM = new PoolManifest { Packages = new List<PoolPackage>
+            {
+                new PoolPackage { Id = "RULES", Type = "rules", Version = "1.0" },
+                new PoolPackage { Id = "ayuda_reglas", Type = "ayuda", Version = "3.5.0" },
+            } };
+            var mergedM = LauncherEngine.MergePoolManifests(mainM, trM);
+            Assert(mergedM.Packages.Count == 3 && mergedM.Packages.Single(x => x.Type == "rules").Version == "9.9"
+                   && mergedM.Packages[2].Id == "ayuda_reglas",
+                "Transición: id en los dos → manda el principal; los nuevos se suman al final");
+            Assert(LauncherEngine.MergePoolManifests(mainM, null).Packages.Count == 2 && mainM.Packages.Count == 2,
+                "Transición: sin manifest de transición queda el principal, sin tocar el original");
+
+            // De punta a punta: pool con manifest de transición al lado, sync y carga del catálogo.
+            var trDir = Path.Combine(tempRoot, "pool-transicion");
+            Directory.CreateDirectory(trDir);
+            var ayudaPath = Path.Combine(trDir, "ayuda_reglas.json");
+            File.WriteAllText(ayudaPath, ayudaJson, new UTF8Encoding(false));
+            var otherRules = Path.Combine(trDir, "rules-otro.json");
+            File.WriteAllText(otherRules, "{\"rules\":[{\"x\":1}]}");
+            var trMain = Path.Combine(trDir, "manifest.json");
+            File.WriteAllText(trMain, "{\"packages\":[" +
+                poolPkg("cards_db", "database", "9.9", cardsZip) + "," +
+                poolPkg("rules", "rules", "9.9", rulesPath) + "," +
+                poolPkg("filters", "filters", "9.9", filtersPath) + "]}");
+            File.WriteAllText(Path.Combine(trDir, AppConstants.PoolTransitionManifestFile), "{\"packages\":[" +
+                poolPkg("rules", "rules", "1.0", otherRules) + "," +
+                poolPkg("ayuda_reglas", "ayuda", "3.5.0", ayudaPath) + "]}");
+            var trEngine = new LauncherEngine(new UserConfig { ManifestUrl = manifestUrl, SunAndMoonPath = install });
+            trEngine.LoadPoolManifestAsync(new Uri(trMain).AbsoluteUri).GetAwaiter().GetResult();
+            Assert(trEngine.CatalogNeedsSyncFromPool(), "Transición: la ayuda entra en lo que hay que sincronizar");
+            trEngine.SyncCatalogFromPoolAsync(null).GetAwaiter().GetResult();
+            Assert(File.Exists(Path.Combine(AppConstants.CatalogDir, "ayuda_reglas-3.5.0.json"))
+                   && trEngine.Config.CachedCatalogFiles.TryGetValue("ayuda", out var cachedAyuda)
+                   && HashUtil.HashesEqual(cachedAyuda.Sha256, HashUtil.Sha256OfFile(ayudaPath)),
+                "Transición: la ayuda se baja a cache/catalog/ con nombre versionado y hash verificado");
+            Assert(trEngine.Config.CachedCatalogFiles["rules"].Version == "9.9"
+                   && !File.Exists(Path.Combine(AppConstants.CatalogDir, "rules-1.0.json")),
+                "Transición: el rules repetido en la transición no pisa al del principal");
+            Assert(!trEngine.CatalogNeedsSyncFromPool(), "Transición: al día tras el sync, ayuda incluida");
+            var trCatalog = Services.Search.CatalogStore.Load();
+            Assert(trCatalog.RulesHelp != null && trCatalog.RulesHelpVersion == "3.5.0"
+                   && trCatalog.RulesHelp.ForCard(trCatalog.Cards[0].Id).Count == 2,
+                "Transición: CatalogStore carga la ayuda y encuentra la carta por id");
+
+            // Manifest de transición roto: se sigue con el principal, sin excepción ni ayuda nueva.
+            var brokenDir = Path.Combine(tempRoot, "pool-transicion-rota");
+            Directory.CreateDirectory(brokenDir);
+            var brokenMain = Path.Combine(brokenDir, "manifest.json");
+            File.WriteAllText(brokenMain, File.ReadAllText(trMain));
+            File.WriteAllText(Path.Combine(brokenDir, AppConstants.PoolTransitionManifestFile), "{esto no es json");
+            var brokenEngine = new LauncherEngine(new UserConfig { ManifestUrl = manifestUrl, SunAndMoonPath = install });
+            var brokenOk = true;
+            try { brokenEngine.LoadPoolManifestAsync(new Uri(brokenMain).AbsoluteUri).GetAwaiter().GetResult(); }
+            catch { brokenOk = false; }
+            Assert(brokenOk && brokenEngine.PoolManifestLoaded,
+                "Transición: si el de transición no se puede leer, el principal carga igual");
+            brokenEngine.SyncCatalogFromPoolAsync(null).GetAwaiter().GetResult();
+            Assert(!brokenEngine.Config.CachedCatalogFiles.ContainsKey("ayuda") && !brokenEngine.CatalogNeedsSyncFromPool(),
+                "Transición: sin el de transición no hay ayuda que bajar y el catálogo queda al día");
+
+            // Ayuda con hash que no coincide: no se baja, no tira y no frena al resto del catálogo.
+            var badDir = Path.Combine(tempRoot, "pool-ayuda-mala");
+            Directory.CreateDirectory(badDir);
+            var badMain = Path.Combine(badDir, "manifest.json");
+            File.WriteAllText(badMain, File.ReadAllText(trMain));
+            var goodSha = HashUtil.Sha256OfFile(ayudaPath);
+            File.WriteAllText(Path.Combine(badDir, AppConstants.PoolTransitionManifestFile), "{\"packages\":[" +
+                poolPkg("ayuda_reglas", "ayuda", "3.6.0", ayudaPath).Replace(goodSha, "00" + goodSha.Substring(2)) + "]}");
+            var badEngine = new LauncherEngine(new UserConfig { ManifestUrl = manifestUrl, SunAndMoonPath = install });
+            badEngine.LoadPoolManifestAsync(new Uri(badMain).AbsoluteUri).GetAwaiter().GetResult();
+            var badOk = true;
+            try { badEngine.SyncCatalogFromPoolAsync(null).GetAwaiter().GetResult(); }
+            catch { badOk = false; }
+            Assert(badOk && !File.Exists(Path.Combine(AppConstants.CatalogDir, "ayuda_reglas-3.6.0.json"))
+                   && !badEngine.Config.CachedCatalogFiles.ContainsKey("ayuda")
+                   && badEngine.Config.CachedCatalogFiles.ContainsKey("cards"),
+                "Transición: ayuda con hash malo → se descarta en silencio, el resto del catálogo baja");
+        }
 
         private static void Assert(bool cond, string name)
         {

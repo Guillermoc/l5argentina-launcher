@@ -42,6 +42,14 @@ launcher ([ADR-016](../DECISIONS.md#adr-016)).
 Los archivos llegan a `cache/catalog/` verificados por SHA-256, o se copian a mano ahí para
 desarrollo (respeta `L5A_DATA_ROOT`). Sin catálogo, el botón del Buscador avisa y no abre.
 
+**Ayuda de reglas (opcional).** `ayuda_reglas-X.Y.Z.json`, del manifest de transición del pool
+([ADR-066](../DECISIONS.md#adr-066); contrato en `gunso/especificaciones/ayuda-reglas.md` §1).
+`CatalogStore.Load` toma la versión más alta y la deja en `CardCatalog.RulesHelp`
+(`Services/Search/RulesHelp.cs`); si falta, está rota o tiene un `schema` mayor que 1, queda `null`
+y nada más cambia. El cálculo de qué bloques tiene cada carta viene hecho en el archivo: el launcher
+solo busca por **id** de carta (el de `cards.json`, el mismo del `database.xml`). Es estado en
+memoria, nunca se escribe a disco, así que no choca con [ADR-044](../DECISIONS.md#adr-044).
+
 ---
 
 ## Funcionalidad hoy
