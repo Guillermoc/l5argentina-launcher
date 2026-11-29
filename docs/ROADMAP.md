@@ -123,8 +123,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Favoritas salió del selector de conjuntos (ya tenía chip propio y `★` por celda).
 - ✅ **Ayuda de reglas** en el detalle de carta (sin publicar): bloques y citas de los reglamentos
   con link al sitio, desde el `ayuda_reglas` del manifest de transición del pool
-  ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). Falta la prueba manual con el paquete publicado
-  en el pool.
+  ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). `ayuda_reglas` 3.6.0 ya está en production
+  (2026-11-29): falta la prueba manual y sacar la versión.
 - ⬜ Contador de cartas en el selector de conjunto (hoy solo se ve en la solapa Listas del editor).
 - ⬜ Renombrar una lista desde la barra del Buscador (hoy hay que ir a la ventana de Mazos).
 - ⬜ `Ctrl+click` para agregar también desde la vista de tabla (hoy solo en la grilla, donde el
