@@ -11,7 +11,10 @@ Esta guía es para los jugadores de la comunidad. Es cortita.
    ```powershell
    Get-FileHash .\L5ArgentinaLauncher.exe -Algorithm SHA256
    ```
-3. Guardá el `.exe` donde quieras (Escritorio, una carpeta, lo que sea). Es un único archivo.
+3. Guardá el `.exe` **en la carpeta de Sun and Moon**, al lado de `Sun and Moon.exe`: así queda todo
+   junto. Es un único archivo, y lo que guarda el launcher va a `%APPDATA%`, no a esa carpeta.
+
+Hay un instructivo con capturas en la web: <https://l5argentina.com.ar/recursos/launcher/>.
 
 ## 2. "Windows protegió tu PC" (SmartScreen)
 
