@@ -14,7 +14,7 @@ Esta guía es para los jugadores de la comunidad. Es cortita.
 3. Guardá el `.exe` **en la carpeta de Sun and Moon**, al lado de `Sun and Moon.exe`: así queda todo
    junto. Es un único archivo, y lo que guarda el launcher va a `%APPDATA%`, no a esa carpeta.
 
-Hay un instructivo con capturas en la web: <https://l5argentina.com.ar/recursos/launcher/>.
+Hay un instructivo con capturas en la web: <https://l5argentina.com.ar/recursos/launcher/instalacion/>.
 
 ## 2. "Windows protegió tu PC" (SmartScreen)
 
