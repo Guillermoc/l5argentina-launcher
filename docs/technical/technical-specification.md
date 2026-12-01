@@ -471,8 +471,8 @@ verde vale.
 
 La entrega es un tag `vX.Y.Z`: el workflow de release compila en Release, firma con SignPath si el
 secret está cargado, calcula el SHA-256 y publica el exe junto con su hash en GitHub Releases. La
-firma está cableada pero todavía inactiva —falta la aprobación de la SignPath Foundation—, así que
-por ahora el primer arranque muestra el aviso de SmartScreen, documentado para los usuarios.
+firma está cableada pero inactiva —la SignPath Foundation no aprobó el proyecto (2026-11-21); las
+alternativas están en SEC-6 del ROADMAP—, así que el primer arranque muestra el aviso de SmartScreen, documentado para los usuarios.
 
 ## 13. Límites conocidos
 

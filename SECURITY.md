@@ -47,5 +47,6 @@ vigentes en [docs/design/seguridad.md](docs/design/seguridad.md) y un resumen en
   Get-FileHash .\L5ArgentinaLauncher.exe -Algorithm SHA256
   ```
 
-- Hasta que el binario esté **firmado** (SignPath), Windows SmartScreen mostrará "aplicación no
-  reconocida"; es esperable. Ver [docs/USUARIOS.md](docs/USUARIOS.md).
+- El binario **no está firmado** (SignPath no aprobó el proyecto; ver [ROADMAP §1](docs/ROADMAP.md)):
+  Windows SmartScreen mostrará "aplicación no reconocida", y algún antivirus puede marcarlo por
+  heurística. Es esperable; lo que confirma que es nuestro es el SHA-256. Ver [docs/USUARIOS.md](docs/USUARIOS.md).

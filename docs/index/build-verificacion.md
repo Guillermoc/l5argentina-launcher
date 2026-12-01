@@ -151,10 +151,9 @@ output `artifact-id` de `upload-artifact`, que alimenta a SignPath).
 - El exe se publica **solo en GitHub Releases**, nunca en el bucket R2
   ([ADR-009](../DECISIONS.md#adr-009)).
 - El **SHA-256 del exe** se publica como segundo canal (web/Discord) — paso recurrente de cada release.
-- **Firma de código:** SignPath.io (gratis para open source, certificado de la SignPath Foundation).
-  El workflow ya está cableado condicionalmente; falta la cuenta aprobada, los secrets
-  `SIGNPATH_API_TOKEN`/`SIGNPATH_ORGANIZATION_ID` y ajustar los 3 slugs `TODO(SignPath)` de
-  `release.yml`. Hasta entonces el exe sale sin firmar y aparece SmartScreen
+- **Firma de código:** el exe sale sin firmar. La SignPath Foundation no aprobó el proyecto
+  (2026-11-21); las alternativas están en SEC-6 del [ROADMAP](../ROADMAP.md). Los pasos de SignPath de
+  `release.yml` quedan cableados pero se saltan sin el secret. Por eso aparece SmartScreen
   (ver [../USUARIOS.md](../USUARIOS.md)).
 
 ---

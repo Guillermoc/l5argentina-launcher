@@ -53,7 +53,7 @@ Versión actual: **0.11.0**.
 | Búsqueda de novedades en segundo plano: la base se baja sola, los packs son manuales | ✅ | v0.10.0 | [DECISIONS ADR-064](docs/DECISIONS.md#adr-064) |
 | El arte con DPI asimétrico ya no se ve en franjas | ✅ | v0.10.0 | [DECISIONS ADR-063](docs/DECISIONS.md#adr-063) |
 | Descargar de una todas las novedades de imágenes | ✅ | v0.11.0 | [DECISIONS ADR-065](docs/DECISIONS.md#adr-065) |
-| Firma del ejecutable (SignPath) | ⏳ esperando aprobación OSS | — | [ROADMAP §1](docs/ROADMAP.md) |
+| Firma del ejecutable | ⏳ sin firma: SignPath no lo aprobó; alternativas en evaluación | — | [ROADMAP §1](docs/ROADMAP.md) |
 | Noticias y torneos | ⬜ placeholder en UI, sin implementar | — | [functional/noticias-v2-borrador.md](docs/functional/noticias-v2-borrador.md) |
 | Firma del `manifest.json` | ⏸️ diferido con criterio | — | [DECISIONS ADR-015](docs/DECISIONS.md#adr-015) |
 
@@ -249,11 +249,10 @@ El formato del `manifest.json`, el del pool y un ejemplo con hashes reales está
 - El `.exe` se publica en **GitHub Releases** (no en el bucket — spec §9), vía
   [.github/workflows/release.yml](.github/workflows/release.yml) al pushear un tag `vX.Y.Z`.
 - El **SHA-256 del exe** se publica como segundo canal (web/Discord).
-- **Firma de código:** este proyecto usa firma de código gratuita para open source provista por
-  **[SignPath.io](https://signpath.io)**, con un certificado de la
-  **[SignPath Foundation](https://signpath.org)**. (En trámite de aprobación; hasta entonces el exe sale
-  sin firmar y el primer arranque muestra el aviso de **SmartScreen** "aplicación no reconocida" — ver
-  [docs/USUARIOS.md](docs/USUARIOS.md).)
+- **Firma de código:** el exe sale **sin firmar**. La SignPath Foundation no aprobó el proyecto
+  (2026-11-21) y las alternativas están en evaluación ([ROADMAP §1, SEC-6](docs/ROADMAP.md)). Por eso el
+  primer arranque muestra el aviso de **SmartScreen** "aplicación no reconocida", y algún antivirus
+  puede marcarlo por heurística — ver [docs/USUARIOS.md](docs/USUARIOS.md). Verificá el SHA-256.
 
 ---
 
