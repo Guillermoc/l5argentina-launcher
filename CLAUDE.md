@@ -249,6 +249,10 @@ Todos los ítems pesan lo mismo; ninguno es opcional:
    la diferencia y aplicar o declarar excepción.
 8. Versión bumpeada en `AppConstants.LauncherVersion` **y** `<Version>` del csproj (con confirmación).
 9. Si es release: tag `vX.Y.Z`, y publicar el **SHA-256 del exe** en el segundo canal.
+10. **Si es release: la página de cambios en la web**, `/recursos/launcher/<versión>/`, publicada antes
+    del tag, y las notas del GitHub Release con el link a ella. Al salir, la ficha *Qué cambió* de
+    `/recursos/launcher/` pasa a linkearla. Desde la próxima versión; qué lleva y en qué orden:
+    [`especificaciones/changelog.md`](../gunso/especificaciones/changelog.md) de Gunso (`gunso:CHG-1`).
 
 ## 10. Cosas puntuales que conviene saber
 
