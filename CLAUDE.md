@@ -4,11 +4,12 @@ Launcher WPF (.NET Framework 4.8, SDK-style) para la comunidad L5Argentina. Lanz
 **Sun and Moon**, sincroniza la base de cartas/imágenes desde un bucket Cloudflare R2 e incluye
 un Buscador de cartas y un editor de Mazos portados de la app Android.
 
-**Protocolo:** [`metodo/protocolo.md`](../../recetas/metodo/protocolo.md) **v1.2** · Bloques
+**Protocolo:** [`metodo/protocolo.md`](../../recetas/metodo/protocolo.md) **v2.0** · Bloques
 **A** (git), **B** (verificación), **C** (usuarios reales), **D** (red), **E** (archivos ajenos).
 Excepciones: ninguna. **F y G no aplican** (nada commitea solo; no ejecuta comandos del sistema ni
 expone un endpoint). **Pushear NO publica**: `build.yml` solo corre el selftest, y el release sale
-por tag + GitHub Releases (revisado en los bumps a v1.1 y v1.2, 2026-08-11).
+por tag + GitHub Releases (revisado en los bumps a v1.1 y v1.2, 2026-08-11, y a v2.0, 2026-12-16).
+El repo está en GitHub: pushear pide el sí igual; commitear, no.
 
 Las reglas generales de conducta —autorización, honestidad del reporte, cómo se responde— viven en
 el `CLAUDE.md` global y en `protocolo.md`. **Este archivo no las repite**: de §4 a §6 va solo cómo
@@ -145,14 +146,14 @@ Si cambió la cantidad de checks, actualizá los números en los docs que la cit
 
 **El mecanismo** ([ADR-034](docs/DECISIONS.md#adr-034)): commits directos a `main`, sin ramas ni pull
 requests. El repo lo mantiene una sola persona y los PR están deshabilitados en GitHub; un PR sin
-revisor es ceremonia sin beneficio. Eso describe **adónde va el commit, no que se haga solo**: la
-autorización explícita del bloque A sigue valiendo entera.
+revisor es ceremonia sin beneficio. Commitear no pide sí (protocolo v2.0);
+pushear, sí.
 
 Secuencia al cerrar un trabajo:
 
 1. Selftest si corresponde (§4). Reportar el resultado.
-2. **Proponer el commit** —qué entra y con qué mensaje— y esperar el sí.
-3. Commit. Si son varios cambios independientes, **commits separados** para que el diff se lea.
+2. Commit. Si son varios cambios independientes, **commits separados** para que el diff se lea.
+3. Reportar qué entró, con qué mensaje y qué no se verificó.
 4. **Antes de pushear, chequear Dependabot** (no necesita `gh`):
    ```sh
    git ls-remote origin 'refs/heads/dependabot/*'
@@ -167,7 +168,7 @@ La branch protection de `main` sigue activa **contra force-push y borrado**.
 
 ## 6. Confirmaciones propias de este repo
 
-Además de las del `CLAUDE.md` global (commit, push, outward-facing, borrar archivos, datos en vivo),
+Además de las del `CLAUDE.md` global (push, outward-facing, borrar archivos, datos en vivo),
 parar y esperar un sí explícito para:
 
 - **Cambiar una semántica cubierta por goldens** (Buscador o deckbuilder): implica regenerar

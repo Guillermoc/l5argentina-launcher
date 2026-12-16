@@ -740,7 +740,9 @@ aceptación es autosostenido, así que la batería puede crecer sin romper la do
 <a id="adr-034"></a>
 ## ADR-034 — A `main` directo y sin pull requests, pero con confirmación siempre
 
-**Fecha:** 2026-07-26 · **Estado:** vigente.
+**Fecha:** 2026-07-26 · **Estado:** vigente **en parte** — el mecanismo, el chequeo de Dependabot y el sí
+para pushear siguen; desde el 2026-12-16 commitear ya no pide confirmación (protocolo v2.0 de recetas,
+decisión de Guillermo: un commit local se deshace).
 
 > **Corregido el mismo día.** La primera redacción de este ADR decía que commitear y pushear no
 > requerían confirmación. Fue un error de interpretación del agente, no la decisión del mantenedor:
