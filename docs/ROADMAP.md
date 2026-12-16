@@ -228,8 +228,18 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⬜ Favoritas y ocultas **dentro** del editor. Hoy se filtran desde el Buscador y se copian a una
   lista con `⎘`; editarlas ahí adentro pediría una capa de indirección sobre todo `DeckWindow` para
   algo que no es un archivo.
+- ⬜ **Menú contextual en el editor de mazos** (`gunso:T-2`, Guillermo, 2026-08-12; triado el
+  2026-12-15). Media. Click derecho sobre las cartas del editor con copiar y las opciones de la carta
+  en general. En el Buscador el click derecho ya copia el arte: decidir si el editor hace lo mismo o
+  abre el menú.
 
 **Ventanas**
+- ⬜ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`, usuario, 2026-08-12;
+  triado el 2026-12-15). Alta. Hoy está solo en el editor (`src/Views/DeckWindow.xaml:275`, handler en
+  `DeckWindow.xaml.cs:627`), aunque acomoda las dos ventanas con
+  `SearchWindow.ApplySideBySideLayout()` (`SearchWindow.xaml.cs:553`): desde el Buscador no hay cómo
+  dispararlo. Es chico: el mismo botón y la misma llamada en la otra barra. Cruza con el lado a lado
+  acoplado (`gunso:T-60`, abajo).
 - ✅ Mínimos bajados a 720×520 y **modo angosto**: bajo 1000 DIP los paneles laterales se cierran y
   los rieles se apagan.
 - ✅ Zoom en cuatro tamaños (`－`/`＋` y **Ctrl + rueda**) y previsualización con **Alt** en las
