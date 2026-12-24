@@ -543,6 +543,9 @@ Los dos paneles  —  acomodar Buscador y editor lado a lado
   <data name="Cell_HideTip" xml:space="preserve"><value>Ocultar / mostrar</value></data>
   <data name="Cell_CtrlAddOverlay" xml:space="preserve"><value>Agregar al mazo</value></data>
   <data name="Search_SetNewList" xml:space="preserve"><value>＋  Lista nueva…</value></data>
+  <data name="Search_SetRenameList" xml:space="preserve"><value>✎  Renombrar esta lista…</value></data>
+  <data name="Search_ListRenameTitle" xml:space="preserve"><value>Renombrar lista</value></data>
+  <data name="Fmt_SetCount" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Search_SetDeleteList" xml:space="preserve"><value>🗑  Borrar esta lista…</value></data>
   <data name="Cell_ListTip" xml:space="preserve"><value>Agregar/quitar de la lista activa</value></data>
   <!-- ═══════ Exportar el mazo a PDF para imprimir (proxies) ═══════ -->

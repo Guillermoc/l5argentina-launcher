@@ -172,10 +172,10 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el
   archivo: no hay nada que corregir acá. Al tester le alcanza con refrescar (2026-12-24).
-- ⬜ Contador de cartas en el selector de conjunto (hoy solo se ve en la solapa Listas del editor).
-- ⬜ Renombrar una lista desde la barra del Buscador (hoy hay que ir a la ventana de Mazos).
-- ⬜ `Ctrl+click` para agregar también desde la vista de tabla (hoy solo en la grilla, donde el
-  overlay se puede leer; en la tabla sigue el doble click) — ver [ADR-041](DECISIONS.md#adr-041).
+- ⏳ Contador de cartas en el selector de conjunto. Hecho el 2026-12-24; falta mirarlo.
+- ⏳ Renombrar una lista desde el selector de conjunto del Buscador. Hecho el 2026-12-24; falta mirarlo.
+- ⏳ `Ctrl+click` agrega también desde la vista de tabla, además del doble click
+  ([ADR-041](DECISIONS.md#adr-041)). Hecho el 2026-12-24; falta probarlo con el mouse.
 
 **Mazos** ([index/mazos.md](index/mazos.md))
 - ✅ Listas editables con el mismo editor que los mazos, como `.txt` de `Lists\`
@@ -242,7 +242,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   bajaron a 460 para que el 30 % del layout lado a lado entre sin irse de pantalla.
 - ⏳ **Lado a lado acoplado** (`gunso:T-60`, [ADR-069](DECISIONS.md#adr-069)): al cambiar el tamaño de una
   ventana la otra la sigue; al mover una, se separan. Hecho el 2026-12-24; falta probarlo con el mouse.
-- ⬜ Previsualización con Alt en la vista de **tabla** del Buscador (hoy solo en la grilla).
+- ✅ Previsualización con Alt en la vista de **tabla** del Buscador (ya estaba hecha; `ResultsList_MouseMove`).
 
 **Launcher**
 - ✅ El acceso a Cartas y mazos salió del grupo de utilidades del header y quedó al lado de JUGAR.

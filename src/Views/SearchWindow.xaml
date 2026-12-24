@@ -636,6 +636,7 @@
                               ItemContainerStyle="{StaticResource ResultRow}"
                               GridViewColumnHeader.Click="ResultsHeader_Click"
                               MouseDoubleClick="ResultsList_MouseDoubleClick"
+                              PreviewMouseLeftButtonDown="ResultsList_PreviewMouseDown"
                               MouseMove="ResultsList_MouseMove" MouseLeave="ResultsList_MouseLeave"
                               VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"

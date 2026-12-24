@@ -98,7 +98,7 @@ namespace L5ArgentinaLauncher.Views
         /// Qué es el conjunto activo del selector de la barra. Las dos últimas no son conjuntos:
         /// son las entradas que cambian de nivel el desplegable (listas ⇄ mazos).
         /// </summary>
-        private enum SetKind { None, List, Deck, Hidden, ShowDecks, BackToLists, NewList, DeleteList }
+        private enum SetKind { None, List, Deck, Hidden, ShowDecks, BackToLists, NewList, RenameList, DeleteList }
 
         /// <summary>Ítem del selector de conjunto activo de la barra.</summary>
         private class SetChoice
@@ -116,7 +116,8 @@ namespace L5ArgentinaLauncher.Views
             /// para eso era caro. Es el mismo patrón que ya usaba "Usar mazo…".
             /// </summary>
             public bool IsAction => Kind == SetKind.ShowDecks || Kind == SetKind.BackToLists ||
-                                    Kind == SetKind.NewList || Kind == SetKind.DeleteList;
+                                    Kind == SetKind.NewList || Kind == SetKind.RenameList ||
+                                    Kind == SetKind.DeleteList;
 
             /// <summary>Solo las listas se cargan con el ≡ de las celdas.</summary>
             public bool IsToggleable => Kind == SetKind.List;
@@ -1164,6 +1165,8 @@ namespace L5ArgentinaLauncher.Views
 
         private void OnDeckContentChanged(Models.Deck deck)
         {
+            // el selector muestra cuántas cartas tiene cada conjunto que lista
+            if (_showingDecks != (deck.Type == DeckLibrary.ListType)) RefreshSetCombo();
             if (deck.Id == _library.ActiveDeckId)
             {
                 RefreshActiveDeckLabel();
@@ -1229,6 +1232,20 @@ namespace L5ArgentinaLauncher.Views
 
         private void AddToDeckBtn_Click(object sender, RoutedEventArgs e) => ApplyDeckDelta(_detailCard, +1);
         private void RemoveFromDeckBtn_Click(object sender, RoutedEventArgs e) => ApplyDeckDelta(_detailCard, -1);
+
+        /// <summary>
+        /// Ctrl+click en la tabla = agregar, como en la grilla. Se consume el click: si siguiera, Ctrl
+        /// sobre la fila elegida la deseleccionaría, y el segundo de dos seguidos sería un doble click.
+        /// </summary>
+        private void ResultsList_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) return;
+            var card = RowCardAt(e.OriginalSource as DependencyObject);
+            if (card == null) return;
+            ResultsList.SelectedItem = card;
+            ApplyDeckDelta(card, +1);
+            e.Handled = true;
+        }
 
         private void ResultsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
@@ -1315,15 +1332,19 @@ namespace L5ArgentinaLauncher.Views
 
         private SetChoice ChoiceForList(Models.Deck list) =>
             list == null ? null
-                : new SetChoice { Kind = SetKind.List, Id = list.Id, Name = list.Name, Label = list.Name };
+                : new SetChoice { Kind = SetKind.List, Id = list.Id, Name = list.Name, Label = WithCount(list.Name, list) };
 
         private SetChoice ChoiceForDeck(Models.Deck deck) =>
             deck == null ? null
                 : new SetChoice
                 {
                     Kind = SetKind.Deck, Id = deck.Id, Name = deck.Name,
-                    Label = Strings.Format("Fmt_SetDeckChoice", deck.Name),
+                    Label = WithCount(Strings.Format("Fmt_SetDeckChoice", deck.Name), deck),
                 };
+
+        /// <summary>El nombre con cuántas cartas distintas tiene, sin contar las recortadas.</summary>
+        private static string WithCount(string label, Models.Deck set) =>
+            Strings.Format("Fmt_SetCount", label, set.Cards.Count(c => c.Quantity > 0));
 
         /// <summary>
         /// Rearma el desplegable de conjuntos. Tiene dos niveles porque los mazos suelen ser
@@ -1352,6 +1373,8 @@ namespace L5ArgentinaLauncher.Views
                 items.Add(new SetChoice { Kind = SetKind.Hidden, Name = "hidden", Label = Strings.Get("Search_SetHidden") });
                 items.Add(new SetChoice { Kind = SetKind.ShowDecks, Label = Strings.Get("Search_SetUseDeck") });
                 items.Add(new SetChoice { Kind = SetKind.NewList, Label = Strings.Get("Search_SetNewList") });
+                if (_activeSet?.Kind == SetKind.List)
+                    items.Add(new SetChoice { Kind = SetKind.RenameList, Label = Strings.Get("Search_SetRenameList") });
                 if (_activeSet?.Kind == SetKind.List)
                     items.Add(new SetChoice { Kind = SetKind.DeleteList, Label = Strings.Get("Search_SetDeleteList") });
             }
@@ -1383,7 +1406,10 @@ namespace L5ArgentinaLauncher.Views
 
         private static bool SameSet(SetChoice a, SetChoice b) =>
             a != null && b != null && a.Kind == b.Kind &&
-            string.Equals(a.Name, b.Name, StringComparison.Ordinal);
+            // por id si lo hay: el nombre puede haber cambiado, acá o en otra ventana
+            (a.Id != null && b.Id != null
+                ? a.Id == b.Id
+                : string.Equals(a.Name, b.Name, StringComparison.Ordinal));
 
 
         private void SetFilterCombo_Changed(object sender, SelectionChangedEventArgs e)
@@ -1395,6 +1421,7 @@ namespace L5ArgentinaLauncher.Views
             if (choice.IsAction)
             {
                 if (choice.Kind == SetKind.NewList) { ReselectSet(); ListCreate_Click(sender, e); return; }
+                if (choice.Kind == SetKind.RenameList) { ReselectSet(); ListRename(); return; }
                 if (choice.Kind == SetKind.DeleteList) { ReselectSet(); ListDelete_Click(sender, e); return; }
 
                 _showingDecks = choice.Kind == SetKind.ShowDecks;
@@ -1447,6 +1474,18 @@ namespace L5ArgentinaLauncher.Views
             RefreshSetCombo();
             RefreshCellStates();
             UpdateDetailActions();
+        }
+
+        /// <summary>Renombra la lista activa. El combo se rearma solo, por DeckListChanged.</summary>
+        private void ListRename()
+        {
+            var list = ActiveListOrNull;
+            if (list == null) return;
+            var name = (Dialogs.Prompt(this, Strings.Get("Search_ListRenameTitle"),
+                                       Strings.Get("Search_ListCreatePrompt"), list.Name) ?? "").Trim();
+            if (name.Length == 0 || name == list.Name) return;
+            _library.RenameDeck(list.Id, name);
+            if (QuickListBtn.IsChecked == true) Recompute(); // el criterio guarda el nombre
         }
 
         /// <summary>Borra la lista activa (la elegida en la barra). Solo listas.</summary>
