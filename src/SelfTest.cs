@@ -464,6 +464,7 @@ namespace L5ArgentinaLauncher
 
             // ---------- Etiquetas: persistencia por nombre y partición por combinación ----------
             RunDeckTagTests(tempRoot);
+            RunDeckLinkTests();
 
             // ---------- Ajuste de oro por carta (el coste que se paga vs. el impreso) ----------
             RunDeckGoldTests(tempRoot);
@@ -1289,6 +1290,55 @@ namespace L5ArgentinaLauncher
         /// **por nombre de carta** y nunca al .txt del juego, y que agrupar por combinación es una
         /// partición (cada carta en una sola pila, y el cruce con entidad propia).
         /// </summary>
+        /// <summary>El link para la web. Los archivos de `compartir/` los generó `lista.js` de la web con ese mazo.</summary>
+        private static void RunDeckLinkTests()
+        {
+            var dir = FindRepoRelative(Path.Combine("tests", "fixtures", "compartir"));
+            if (dir == null) return;
+
+            Line("");
+            Line("=== Link del mazo para la web ===");
+            Func<string, string> read = f => File.ReadAllText(Path.Combine(dir, f)).Replace("\r\n", "\n").TrimEnd('\n');
+            var rows = read("mazo-cartas.tsv").Split('\n').Select(l => l.Split('\t')).ToList();
+            var catalog = new CardCatalog();
+            foreach (var r in rows)
+                catalog.Cards.Add(new Card { Id = r[1], Type = r[2], DeckGroup = r[3], Name = r[4], MaxCopies = 3 });
+            var repo = new DeckRepository(catalog);
+            Func<string, string> build = type =>
+            {
+                var id = repo.CreateDeck("Ninjas ñandú", type);
+                foreach (var r in rows) repo.SetCardQuantity(id, r[1], int.Parse(r[0]));
+                repo.GetDeckById(id).Notes = "Probar con más eventos";
+                return id;
+            };
+            Func<string, string> inflate = url =>
+            {
+                var payload = System.Text.RegularExpressions.Regex.Match(url, "=([A-Za-z0-9_-]+)&c=").Groups[1].Value
+                    .Replace('-', '+').Replace('_', '/');
+                var bytes = Convert.FromBase64String(payload.PadRight((payload.Length + 3) / 4 * 4, '='));
+                using (var z = new System.IO.Compression.DeflateStream(new MemoryStream(bytes), System.IO.Compression.CompressionMode.Decompress))
+                using (var reader = new StreamReader(z)) return reader.ReadToEnd();
+            };
+
+            var deckId = build("deck");
+            var link = DeckLink.For(repo, deckId);
+            Assert(link.StartsWith("https://l5argentina.com.ar/cartas/?mazo=") &&
+                   link.EndsWith("&c=" + rows.Single(r => r[2] == "stronghold")[1]), "Link: es de mazo y lleva el stronghold de portada");
+            Assert(inflate(link) == read("mazo-link.txt"), "Link: lleva el mismo txt que genera la web");
+            Assert(repo.ExportDeck(deckId, withProxyMarkers: true) == read("mazo-export.txt"), "Link: el export sigue igual al de la web");
+
+            repo.GetDeckById(deckId).Notes = "Otro - (40) [20]\n\n  \nOk  ";
+            Assert(inflate(DeckLink.For(repo, deckId)).StartsWith("# Ok\n# Ninjas ñandú - ("),
+                "Link: una nota con forma de conteo no se toma por el nombre del mazo");
+
+            var listLink = DeckLink.For(repo, build("list"));
+            Assert(listLink.Contains("/cartas/?lista=") && !inflate(listLink).Contains("Proxy"), "Link: una lista va como lista y sin proxy");
+
+            var empty = repo.CreateDeck("Vacío", "deck");
+            Assert(DeckLink.For(repo, empty) == null, "Link: sin cartas no hay link");
+            Line("LINK " + link);
+        }
+
         private static void RunDeckTagTests(string tempRoot)
         {
             var fixturesDir = FindRepoRelative(Path.Combine("tests", "fixtures", "deckbuilder"));

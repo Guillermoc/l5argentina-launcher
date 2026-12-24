@@ -478,7 +478,25 @@ namespace L5ArgentinaLauncher.Services.Deck
         /// reimporta con `ImportCards` (match exacto de nombre), y es el string que fija el golden.
         /// Solo lo prende el botón de copiar al portapapeles.
         /// </param>
-        public string ExportDeck(string deckId, bool withProxyMarkers = false)
+        public string ExportDeck(string deckId, bool withProxyMarkers = false) =>
+            RenderText(deckId, withProxyMarkers, counts: true).TrimEnd();
+
+        /// <summary>
+        /// El txt normalizado que viaja en el link de la web (<see cref="DeckLink"/>): el export sin las
+        /// líneas de conteo por grupo y tipo. Los prefijos de proxy van solo en un mazo.
+        /// </summary>
+        public string LinkText(string deckId) =>
+            string.Join("\n", RenderText(deckId, GetDeckById(deckId)?.Type != "list", counts: false)
+                .Split('\n').Select(l => l.TrimEnd()).Where(l => l.Length > 0 && l != "#"));
+
+        /// <summary>Posición del grupo en el export; los desconocidos, al final.</summary>
+        internal static int ExportGroupIndex(string group)
+        {
+            var i = Array.FindIndex(DeckGroups.Order, g => string.Equals(g, group, StringComparison.OrdinalIgnoreCase));
+            return i < 0 ? DeckGroups.Order.Length : i;
+        }
+
+        private string RenderText(string deckId, bool withProxyMarkers, bool counts)
         {
             var deck = GetDeckById(deckId);
             if (deck == null) return "";
@@ -487,7 +505,9 @@ namespace L5ArgentinaLauncher.Services.Deck
 
             if (!string.IsNullOrWhiteSpace(deck.Notes))
                 foreach (var line in NewlineRe.Split(deck.Notes))
-                    sb.Append("# ").Append(line).Append('\n');
+                    // En el link, una nota con forma de conteo se leería como el nombre del mazo
+                    if (counts || !HeaderRe.IsMatch(line.Trim()))
+                        sb.Append("# ").Append(line).Append('\n');
 
             var totalCards = entries.Sum(x => x.Entry.Quantity);
             var totalDistinct = entries.Count;
@@ -502,12 +522,12 @@ namespace L5ArgentinaLauncher.Services.Deck
                     .ThenBy(x => x.Card.Name, StringComparer.Ordinal)
                     .ToList();
                 if (groupEntries.Count == 0) continue;
-                sb.Append("# ").Append(Capitalize(group)).Append(" - (")
+                if (counts) sb.Append("# ").Append(Capitalize(group)).Append(" - (")
                   .Append(groupEntries.Sum(x => x.Entry.Quantity)).Append(") [")
                   .Append(groupEntries.Count).Append("]\n");
                 foreach (var typeGroup in groupEntries.GroupBy(x => x.Card.Type))
                 {
-                    sb.Append("# ").Append(Capitalize(typeGroup.Key)).Append(" - (")
+                    if (counts) sb.Append("# ").Append(Capitalize(typeGroup.Key)).Append(" - (")
                       .Append(typeGroup.Sum(x => x.Entry.Quantity)).Append(") [")
                       .Append(typeGroup.Count()).Append("]\n");
                     foreach (var entry in typeGroup)
@@ -522,7 +542,7 @@ namespace L5ArgentinaLauncher.Services.Deck
                     }
                 }
             }
-            return sb.ToString().TrimEnd();
+            return sb.ToString();
         }
 
         // ------------------------------------------------------------------ espejos de UI (specs)

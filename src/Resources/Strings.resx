@@ -365,13 +365,18 @@
   <data name="Deck_NewNamePrompt" xml:space="preserve"><value>Nombre del mazo (es el nombre del archivo .txt):</value></data>
   <data name="Deck_OpenSearch" xml:space="preserve"><value>Buscador</value></data>
   <data name="Deck_OpenSearchTip" xml:space="preserve"><value>Abre el Buscador para agregar cartas a este mazo</value></data>
-  <data name="Deck_MenuTip" xml:space="preserve"><value>Renombrar, duplicar, importar, exportar, carpeta, eliminar</value></data>
+  <data name="Deck_MenuTip" xml:space="preserve"><value>Renombrar, duplicar, compartir, importar, exportar, carpeta, eliminar</value></data>
   <data name="Deck_Import" xml:space="preserve"><value>Importar</value></data>
   <data name="Deck_ImportTip" xml:space="preserve"><value>Importa el texto del portapapeles al mazo (formato de la app Android / export)</value></data>
   <data name="Deck_Export" xml:space="preserve"><value>Exportar</value></data>
   <data name="Deck_ExportTip" xml:space="preserve"><value>Copia el mazo al portapapeles en el formato de la app Android</value></data>
   <data name="Deck_ImportMenu" xml:space="preserve"><value>Importar del portapapeles…</value></data>
   <data name="Deck_ExportMenu" xml:space="preserve"><value>Exportar al portapapeles</value></data>
+  <data name="Deck_ShareLinkMenu" xml:space="preserve"><value>Copiar link para compartir</value></data>
+  <data name="Deck_ShareLinkTip" xml:space="preserve"><value>Copia un link que abre estas cartas en el buscador de l5argentina.com.ar. El que lo recibe no necesita instalar nada.</value></data>
+  <data name="Deck_ShareLinkOk" xml:space="preserve"><value>Link copiado: pegalo en el chat</value></data>
+  <data name="Fmt_ShareLinkUnknown" xml:space="preserve"><value>Link copiado, sin las líneas no reconocidas ({0})</value></data>
+  <data name="Deck_ShareLinkFail" xml:space="preserve"><value>No se pudo copiar el link (el portapapeles está en uso)</value></data>
   <data name="Deck_OpenFolderMenu" xml:space="preserve"><value>Abrir la carpeta Decks</value></data>
   <data name="Deck_RenameMenu" xml:space="preserve"><value>Renombrar el mazo…</value></data>
   <data name="Deck_DuplicateMenu" xml:space="preserve"><value>Duplicar el mazo</value></data>
@@ -536,7 +541,7 @@ BOTONES DE LA BARRA
 Nombre del mazo ▾  —  elegir qué mazo o lista abrir, o crear uno
 Buscador  —  abrir otra ventana del Buscador
 Los dos paneles  —  acomodar Buscador y editor lado a lado
-⋯  —  renombrar, duplicar, importar, exportar, PDF, carpeta, limpiar recortadas, eliminar</value></data>
+⋯  —  renombrar, duplicar, copiar link para compartir, importar, exportar, PDF, carpeta, limpiar recortadas, eliminar</value></data>
   <data name="Cell_PlusTip" xml:space="preserve"><value>Agregar al mazo activo (Ctrl+click sobre la carta hace lo mismo)</value></data>
   <data name="Cell_MinusTip" xml:space="preserve"><value>Quitar del mazo activo</value></data>
   <data name="Cell_FavTip" xml:space="preserve"><value>Favorita</value></data>

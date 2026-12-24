@@ -745,6 +745,7 @@ namespace L5ArgentinaLauncher.Views
             var hasDeck = deck != null;
             foreach (var btn in new[] { ImportBtn, ExportBtn, DuplicateBtn, RenameBtn, DeleteBtn })
                 btn.IsEnabled = hasDeck;
+            ShareLinkBtn.IsEnabled = hasDeck && deck.Cards.Any(c => c.Quantity > 0);
             ClearTrimmedBtn.IsEnabled = hasDeck && deck.Type != DeckLibrary.ListType &&
                                         deck.Cards.Any(c => c.Quantity == 0);
             // Imprimir una lista no significa nada: es una selección para filtrar, no un mazo.
@@ -2509,6 +2510,23 @@ namespace L5ArgentinaLauncher.Views
             {
                 // portapapeles ocupado por otra app → reintento manual del usuario
             }
+        }
+
+        /// <summary>Copia el link que abre este mazo o lista en el buscador de la web.</summary>
+        private void ShareLinkBtn_Click(object sender, RoutedEventArgs e)
+        {
+            DeckMenuPopup.IsOpen = false;
+            var link = _selectedDeckId == null ? null : Services.Deck.DeckLink.For(Repo, _selectedDeckId);
+            if (link == null) return;
+            try { Clipboard.SetText(link); }
+            catch
+            {
+                ShowStatus(Strings.Get("Deck_ShareLinkFail"));
+                return;
+            }
+            // Las líneas que el catálogo no reconoce no viajan: mejor decirlo que mandar un mazo corto
+            var unknown = Repo.GetDeckById(_selectedDeckId).Unknown.Count;
+            ShowStatus(unknown == 0 ? Strings.Get("Deck_ShareLinkOk") : Strings.Format("Fmt_ShareLinkUnknown", unknown));
         }
 
         /// <summary>
