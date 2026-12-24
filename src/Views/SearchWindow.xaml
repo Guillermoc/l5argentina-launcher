@@ -508,9 +508,8 @@
                             <TextBlock Text="{loc:Loc Search_ActiveDeckLabel}" Style="{StaticResource BodySmall}"
                                        FontSize="11" VerticalAlignment="Center" Margin="0,0,7,0" />
                             <!-- Es una ETIQUETA, no un control: que el nombre abriera la ventana de
-                                 Mazos era confuso (nada lo delataba salvo el cursor). Mazos ahora se
-                                 abre siempre junto al Buscador, así que no hay nada que abrir desde
-                                 acá; para traerla al frente está Ctrl+D (ADR-052). -->
+                                 Mazos era confuso (nada lo delataba salvo el cursor). Lo que la abre
+                                 es el botón del final (ADR-067). -->
                             <TextBlock x:Name="ActiveDeckName" Style="{StaticResource Body}" FontSize="13"
                                        Foreground="{StaticResource Gold}" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" MaxWidth="220"
@@ -518,10 +517,13 @@
                             <TextBlock x:Name="ActiveDeckCounts" Style="{StaticResource BodySmall}" FontSize="11"
                                        VerticalAlignment="Center" Margin="10,0,0,0"
                                        ToolTip="{loc:Loc Search_ActiveDeckCountsTip}" />
-                            <!-- Acá había un botón "Mazos" que llamaba al MISMO handler que el
-                                 nombre del mazo, que ya es clickeable: dos controles pegados para
-                                 una sola acción. Queda el nombre (que además dice a dónde vas) y,
-                                 para cuando la barra se achica y el bloque se esconde, Ctrl+D. -->
+                            <!-- Abre o trae al frente el editor. Sin él, cerrar Mazos dejaba sin
+                                 forma visible de reabrirlo (gunso:T-59, ADR-067). Cuando la barra se
+                                 achica el bloque se esconde y queda Ctrl+D. -->
+                            <Button x:Name="OpenDecksBtn" Content="{loc:Loc Search_OpenDecks}"
+                                    Style="{StaticResource GhostButton}" Height="26" FontSize="12"
+                                    Padding="10,0" Margin="12,0,0,0" Click="DecksBtn_Click"
+                                    ToolTip="{loc:Loc Search_OpenDecksTip}" />
                         </StackPanel>
                     </Grid>
                 </Grid>

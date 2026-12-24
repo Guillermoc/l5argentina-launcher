@@ -55,10 +55,9 @@ abre el editor y después un Buscador, en ese orden para que el Buscador quede a
 **único**; de Buscadores puede haber varios (`Ctrl+N`). Los `+`/`−` escriben contra el mazo activo y
 el editor es el único lugar donde se lo ve, así que "Buscador sin editor" es un estado que preferimos
 que no exista — pero **abrir juntos no es cerrar juntos**: cerrar el editor cierra solo el editor, y el
-único dueño de la aplicación sigue siendo `MainWindow`. Por eso en la barra del Buscador **no hay
-ningún control** para llegar a Mazos —ya está abierta— y el nombre del mazo activo es una **etiqueta**,
-no un botón: que fuera clickeable era confuso porque nada lo delataba salvo el cursor. Queda `Ctrl+D`,
-que además la **reabre** en el mismo mazo si se la cerró.
+único dueño de la aplicación sigue siendo `MainWindow`. El nombre del mazo activo es una **etiqueta**;
+al lado, el botón **Mazos** (o `Ctrl+D`) trae el editor al frente, o lo **reabre** en el mismo mazo si se
+lo cerró. El botón del launcher también reabre el editor si falta ([ADR-067](../DECISIONS.md#adr-067)).
 
 **Sin ningún mazo abierto** (instalación nueva, o se borraron todos): las pestañas Filtros/Stats se
 apagan —no hay nada que filtrar ni medir—, el panel explica qué hacer y **el picker se abre solo**,

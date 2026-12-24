@@ -987,9 +987,8 @@ namespace L5ArgentinaLauncher.Views
             }
             else if (e.Key == Key.D && Keyboard.Modifiers == ModifierKeys.Control)
             {
-                // El botón "Mazos" salió de la barra (era el gemelo del nombre del mazo, que ya
-                // abre la ventana). Esto cubre el caso en que la barra está achicada y el bloque
-                // del mazo activo no se ve.
+                // Lo mismo que el botón "Mazos" de la barra; cubre también el caso en que la barra
+                // está achicada y ese bloque no se ve.
                 DecksBtn_Click(sender, e);
                 e.Handled = true;
             }
@@ -1282,7 +1281,11 @@ namespace L5ArgentinaLauncher.Views
             _feedbackTimer.Start();
         }
 
-        private void DecksBtn_Click(object sender, RoutedEventArgs e) =>
+        private void DecksBtn_Click(object sender, RoutedEventArgs e) => OpenDecks();
+
+        /// <summary>Abre o trae al frente el editor, con el catálogo de esta ventana (el launcher
+        /// puede haber descartado el suyo al bajar una base nueva).</summary>
+        public void OpenDecks() =>
             DeckWindow.Open(_catalogRef, _installPathRef, _library.ActiveDeckId);
 
         // ------------------------------------------------------------------ lista activa (filtro)

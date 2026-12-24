@@ -93,8 +93,8 @@ Limpiar filtros (**solo si hay filtros puestos**), toggles rápidos, **Solo list
 conjunto** y el **mazo activo** abajo. Crear y borrar listas viven **adentro** del desplegable de
 conjunto, como "Usar mazo…" (el nombre se pide con `Dialogs.Prompt`, y borrar confirma): son
 operaciones sobre lo que ese desplegable lista, y elegir conjunto es navegación, no un filtro más
-([ADR-050](../DECISIONS.md#adr-050)). El nombre del mazo activo es clickeable y abre la ventana de
-Mazos (`Ctrl+D` hace lo mismo); vive acá y no en el panel derecho porque colapsar el panel no debe
+([ADR-050](../DECISIONS.md#adr-050)). Al lado del nombre del mazo activo, el botón **Mazos** abre
+esa ventana (`Ctrl+D` hace lo mismo); vive acá y no en el panel derecho porque colapsar el panel no debe
 esconder el destino de los `+`/`−`. La fila 1 es un `DockPanel`: ver [ui.md](ui.md).
 
 **Contador + resumen de filtros activos** — al lado de "N resultados" va un compacto de lo que está

@@ -485,6 +485,9 @@ namespace L5ArgentinaLauncher
                 if (_searchWindow.WindowState == WindowState.Minimized)
                     _searchWindow.WindowState = WindowState.Normal;
                 _searchWindow.Activate();
+                // El botón abre las dos ventanas: si el editor se cerró, lo reabre y lo deja al
+                // frente, para que se vea qué hizo el click (ADR-067).
+                if (!Views.DeckWindow.IsOpen) _searchWindow.OpenDecks();
                 return;
             }
             if (_busy) return;

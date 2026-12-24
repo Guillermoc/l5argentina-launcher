@@ -199,12 +199,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ **Etiquetas**: clasificar las cartas del mazo y verlas agrupadas en pilas, con la carta
   compartida **en todas las suyas** (cada pila muestra el paquete completo), chips de filtro
   (unión/cruce) y puntitos de color sobre cada carta ([ADR-057](DECISIONS.md#adr-057)).
-- ⬜ **Cerrar el editor de mazos deja sin forma visible de reabrirlo** (`gunso:T-59`, tester,
-  2026-11-30). Alta, próxima versión. Con el Buscador abierto, el botón del launcher solo lo trae al
-  frente (`MainWindow.xaml.cs:483-488`) y en el Buscador la única forma es `Ctrl+D`
-  (`SearchWindow.xaml.cs:988`), que nada anuncia: el botón "Mazos" se sacó y el nombre del mazo es una
-  etiqueta (`SearchWindow.xaml:510-524`). Que el botón del launcher reabra la mitad que falte, y un
-  control visible en el Buscador para abrir Mazos (con `Ctrl+D` en el tooltip). Revisar ADR-052.
+- ⏳ **Reabrir el editor de mazos después de cerrarlo** (`gunso:T-59`, tester, 2026-11-30): botón
+  **Mazos** en la barra del Buscador, y el botón del launcher reabre el editor si falta
+  ([ADR-067](DECISIONS.md#adr-067)). Hecho el 2026-12-24; falta mirarlo en pantalla.
 - ⏸️ Goldfish (sandbox de testeo) — fuera de alcance; la spec del handoff lo cubre si se quiere.
 - ⏸️ Grupos de usuario (carpetas de mazos) — no portados. `deck_card_groups` (un grupo excluyente por
   carta) queda descartado: las etiquetas cubren el caso con un modelo mejor.

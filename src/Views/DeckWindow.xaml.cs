@@ -126,6 +126,9 @@ namespace L5ArgentinaLauncher.Views
 
         private DeckRepository Repo => _library.Repo;
 
+        /// <summary>¿Está abierto el editor? Lo pregunta el launcher para reabrir la mitad que falte.</summary>
+        public static bool IsOpen => _instance != null;
+
         /// <summary>Abre (o trae al frente) la ventana única del editor, opcionalmente en un mazo.</summary>
         public static void Open(CardCatalog catalog, string installPath, string selectDeckId = null)
         {

@@ -2158,3 +2158,20 @@ mismo canal que las cartas que describe.
 - Los paquetes del manifest de transición se validan al bajar contra el origen del principal: como
   está en el mismo directorio, es el mismo origen.
 - Si el pool deja de publicar la ayuda, la que haya en caché sigue usándose (no se borra).
+
+<a id="adr-067"></a>
+## ADR-067 — El Buscador vuelve a tener un botón para abrir Mazos
+
+**Fecha:** 2026-12-24 · **Estado:** vigente. Corrige la "consecuencia buscada" de [ADR-052](#adr-052).
+
+**El contexto.** ADR-052 sacó de la barra del Buscador todo control para llegar a Mazos, porque las dos
+ventanas abren juntas. Pero cerrar el editor cierra solo el editor, y ahí la única vuelta era `Ctrl+D`,
+que nada anunciaba. Un tester se quedó sin forma de reabrirlo (`gunso:T-59`).
+
+**La decisión.**
+- Un botón **Mazos** al lado del mazo activo, con `Ctrl+D` en el tooltip. El nombre del mazo sigue
+  siendo una etiqueta: ahora hay un solo control, y se ve que lo es.
+- El botón del launcher **reabre la mitad que falte**: con el Buscador abierto y el editor cerrado, abre
+  el editor y lo deja al frente. Con los dos abiertos trae el Buscador, como antes.
+
+**Lo que sigue igual.** Abren juntas y se cierran por separado; el dueño de la aplicación es `MainWindow`.

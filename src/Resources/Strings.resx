@@ -390,6 +390,8 @@
   <!-- ═══════ Buscador v4.1: lista activa como filtro, tabs Carta/Mazo, acciones en celda ═══════ -->
   <data name="Search_ActiveDeckTip" xml:space="preserve"><value>Es el mazo abierto en la ventana de Mazos, donde se cambia (Ctrl+D la trae al frente).</value></data>
   <data name="Search_ActiveDeckCountsTip" xml:space="preserve"><value>Total de cartas · Dynasty · Fate (en rojo si no llegan a 40)</value></data>
+  <data name="Search_OpenDecks" xml:space="preserve"><value>Mazos</value></data>
+  <data name="Search_OpenDecksTip" xml:space="preserve"><value>Abre la ventana de Mazos, o la trae al frente (Ctrl+D)</value></data>
   <data name="Search_ActiveDeckLabel" xml:space="preserve"><value>Mazo activo:</value></data>
   <data name="Search_ListFilterAll" xml:space="preserve"><value>Conjunto: (ninguno)</value></data>
   <data name="Search_ListFilterTip" xml:space="preserve"><value>Conjunto activo: puede ser una lista, un mazo ("Usar mazo…"), tus favoritas o tus ocultas. "Solo conjunto" filtra los resultados a sus cartas, y el ≡ de las cartas carga la lista activa (p. ej. armá una lista de ninjas y filtrá por ella al armar el mazo)</value></data>
