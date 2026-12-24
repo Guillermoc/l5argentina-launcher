@@ -427,6 +427,7 @@ namespace L5ArgentinaLauncher
 
             // ---------- Buscador: paridad con la app Android (golden tests) ----------
             RunGoldenSearchTests();
+            RunSharedSearchTests();
 
             // ---------- Deckbuilder: paridad con la app Android (golden tests) ----------
             RunGoldenDeckTests();
@@ -555,6 +556,42 @@ namespace L5ArgentinaLauncher
                         }
                     }
                     Assert(ok, "Golden " + caseName + detail);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Los casos que también corren la app y la web (gunso:BUSQ-1). El archivo no se edita acá: lo
+        /// arma gunso/especificaciones/busqueda/armar.py, que lo copia a los tres.
+        /// </summary>
+        private static void RunSharedSearchTests()
+        {
+            var dir = FindRepoRelative(Path.Combine("tests", "fixtures", "buscador"));
+            if (dir == null)
+            {
+                Line("SKIP: casos compartidos del Buscador (fixtures no encontrados junto al repo)");
+                return;
+            }
+
+            Line("");
+            Line("=== Buscador: casos compartidos con la app y la web ===");
+            using (var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "casos-busqueda.json"))))
+            {
+                var root = doc.RootElement;
+                var engine = new Services.Search.CardSearchEngine(Services.Search.CatalogImporter.Import(
+                    root.GetProperty("cards").GetRawText(), root.GetProperty("rules").GetRawText(),
+                    root.GetProperty("filters").GetRawText()));
+                foreach (var c in root.GetProperty("cases").EnumerateArray())
+                {
+                    var criteria = JsonSerializer.Deserialize<Services.Search.CardSearchCriteria>(
+                        c.GetProperty("filters").GetRawText());
+                    var expected = c.GetProperty("ids").EnumerateArray().Select(e => e.GetString()).ToList();
+                    var got = engine.Search(criteria, new Services.Search.UserCardData()).Select(x => x.Id).ToList();
+                    var ordered = c.TryGetProperty("ordered", out var o) && o.GetBoolean();
+                    var ok = ordered ? got.SequenceEqual(expected)
+                        : got.OrderBy(x => x, StringComparer.Ordinal).SequenceEqual(expected.OrderBy(x => x, StringComparer.Ordinal));
+                    Assert(ok, "Compartido " + c.GetProperty("name").GetString() + (ok ? ""
+                        : $" (esperaba [{string.Join(",", expected)}], dio [{string.Join(",", got)}])"));
                 }
             }
         }
@@ -2409,6 +2446,13 @@ namespace L5ArgentinaLauncher
                 "Catálogo: rechaza versiones con separadores, '..', unidad, espacios o vacías");
             Assert(LauncherEngine.CatalogLocalPath("rules", "1.0", "https://x.example/rules.js%20on") == null,
                 "Catálogo: rechaza una extensión con caracteres raros");
+
+            Assert(LauncherEngine.PackZipPath("samuraiEx", "1.6")
+                   == Path.Combine(Path.GetFullPath(AppConstants.CacheDir), "packs", "samuraiEx-1.6.zip")
+                   && LauncherEngine.PackZipPath("samuraiEx", "..\\..\\x") == null
+                   && LauncherEngine.PackZipPath("../x", "1.0") == null
+                   && LauncherEngine.PackZipPath(null, "1.0") == null,
+                "Packs: el zip se baja adentro de cache/packs, con el id y la versión validados");
 
             var evilDir = Path.Combine(tempRoot, "pool-version-mala");
             Directory.CreateDirectory(evilDir);

@@ -1,0 +1,1852 @@
+{
+ "about": "Casos compartidos de los tres buscadores (gunso:BUSQ-1). No se edita: lo arma gunso/especificaciones/busqueda/armar.py",
+ "cards": [
+  {
+   "id": "GoC023",
+   "type": "personality",
+   "name": "Asahina Shigemitsu - exp",
+   "rarity": "U",
+   "clan": "crane",
+   "text": "Crane Clan • Air • Favored of the Air Dragon • <b>Cavalry • Experienced • Shugenja • Unique</b> <br><b>Open, [BOW]:</b> Target one or two of your Provinces. After the first time this turn a Personality attacks one of those Provinces, gain 2 Honor.",
+   "force": "2",
+   "chi": "5",
+   "personal_honor": "4",
+   "cost": "8",
+   "honor_req": "10",
+   "keywords": [
+    "Crane Clan",
+    "Air",
+    "Favored of the Air Dragon",
+    "Cavalry",
+    "Experienced",
+    "Shugenja",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "GoC023",
+     "edition": "GoC",
+     "image": "images/cards/GoC/GoC023.jpg",
+     "legalities": [
+      "emperor",
+      "ivory"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TNO050",
+   "type": "personality",
+   "name": "Isawa Nomura",
+   "rarity": "R",
+   "clan": "phoenix",
+   "text": "Fire • Scion of Flame • <b>Shugenja</b> <br><b>Fire Interrupt:</b> After the action resolves, if it was Fire and bowed or destroyed any enemy cards, give your target Shugenja +2F.",
+   "force": "2",
+   "chi": "2",
+   "personal_honor": "2",
+   "cost": "5",
+   "honor_req": "6",
+   "keywords": [
+    "Fire",
+    "Scion of Flame",
+    "Shugenja"
+   ],
+   "printings": [
+    {
+     "id": "TNO050",
+     "edition": "TNO",
+     "image": "images/cards/TNO/TNO050.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TNO022",
+   "type": "personality",
+   "name": "Hiruma Toshi",
+   "rarity": "C",
+   "clan": "crab",
+   "text": "Ninja • Samurai • Scout • The Masked Crab <br>Toshi enters play for 1 less Gold if you are a Scorpion Clan player.",
+   "force": "2",
+   "chi": "3",
+   "personal_honor": "0",
+   "cost": "3",
+   "honor_req": "-",
+   "keywords": [
+    "Ninja",
+    "Samurai",
+    "Scout",
+    "The Masked Crab"
+   ],
+   "printings": [
+    {
+     "id": "TNO022",
+     "edition": "TNO",
+     "image": "images/cards/TNO/TNO022.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "EoW055",
+   "type": "personality",
+   "name": "Soshi Yoshihara - exp",
+   "rarity": "R",
+   "clan": "scorpion",
+   "text": "<b>Scorpion Clan • Air • Courtier • Shugenja • Magistrate • Experienced • Unique • Advisor to the Jade Champion</b> <br><b>Political Open:</b> Target a Holding or Personality: Its base abilities may not be used. <br><b>Political Open:</b> Bow Yoshihara and target a Personality: Dishonor him. If you are a Scorpion Clan or Crab Clan player, his controller loses 1 Honor.",
+   "force": "2",
+   "chi": "5",
+   "personal_honor": "1",
+   "cost": "8",
+   "honor_req": "-",
+   "keywords": [
+    "Scorpion Clan",
+    "Air",
+    "Courtier",
+    "Shugenja",
+    "Magistrate",
+    "Experienced",
+    "Unique",
+    "Advisor to the Jade Champion"
+   ],
+   "printings": [
+    {
+     "id": "EoW055",
+     "edition": "EoW",
+     "image": "images/cards/EoW/EoW055.jpg",
+     "legalities": [
+      "emperor"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "AM040",
+   "type": "personality",
+   "name": "Kitsune Merihiko - exp",
+   "rarity": "R",
+   "clan": "mantis",
+   "text": "Mantis Clan • Earth • Ivory Champion's Advisor • <b>Experienced • Shugenja • Unique</b> <br>Your Nonhuman Spirits have the ability, \"<b>Battle, [BOW]:</b> Ranged 3 Attack.\"",
+   "force": "3",
+   "chi": "4",
+   "personal_honor": "3",
+   "cost": "7",
+   "honor_req": "5",
+   "keywords": [
+    "Mantis Clan",
+    "Earth",
+    "Ivory Champion's Advisor",
+    "Experienced",
+    "Shugenja",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "AM040",
+     "edition": "AM",
+     "image": "images/cards/AM/AM040.jpg",
+     "legalities": [
+      "emperor",
+      "ivory"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TDoW008",
+   "type": "holding",
+   "name": "Dark Oracle of Fire - exp2",
+   "rarity": "R",
+   "text": "<b>Shadowlands • Fire • Dark Oracle • Retainer • Experienced 2 • Unique</b> <br>After this card enters play: Lose 6 Honor and straighten it. <br><b>Battle:</b> Bow this card: Ranged 5 Attack; negate any reduction of its strength.",
+   "cost": "2",
+   "keywords": [
+    "Shadowlands",
+    "Fire",
+    "Dark Oracle",
+    "Retainer",
+    "Experienced 2",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "TDoW008",
+     "edition": "TDoW",
+     "image": "images/cards/TDoW/TDoW008.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TH063",
+   "type": "personality",
+   "name": "Daigotsu Koneru",
+   "rarity": "C",
+   "clan": "spider",
+   "text": "<b>Spider Clan • Shadowlands • Samurai • Paragon • Dark Ambition</b> <br>After Koneru enters play: Lose 4 Honor. <br>After a battle's resolution, if Koneru was ever at its battlefield during the battle, and you did not destroy any enemy players' cards or provinces during that battle: Destroy Koneru.",
+   "force": "4",
+   "chi": "1",
+   "personal_honor": "0",
+   "cost": "5",
+   "honor_req": "-",
+   "keywords": [
+    "Spider Clan",
+    "Shadowlands",
+    "Samurai",
+    "Paragon",
+    "Dark Ambition"
+   ],
+   "printings": [
+    {
+     "id": "TH063",
+     "edition": "TH",
+     "image": "images/cards/TH/TH063.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Emperor271",
+   "type": "strategy",
+   "name": "At Any Cost",
+   "rarity": "R",
+   "text": "<b>Dark Virtue • Will</b> <br><b>Battle:</b> If you control any units at the current battlefield, choose your performing dead Samurai: Bring him into play at the current battlefield, paying all costs.",
+   "cost": "0",
+   "focus": "1",
+   "keywords": [
+    "Dark Virtue",
+    "Will"
+   ],
+   "printings": [
+    {
+     "id": "Emperor271",
+     "edition": "Emperor",
+     "image": "images/cards/Emperor/Emperor271.jpg",
+     "legalities": [
+      "emperor"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Samurai186",
+   "type": "personality",
+   "name": "Obsidian Dragon",
+   "rarity": "R",
+   "text": "<b>Nonhuman • Dragon • Shugenja • Cavalry • Unique</b> <br>Can not attach Items or Followers. <br>Non-Unique Personalities have a Force and Chi penalty equal to their own Personal Honor while they oppose Obsidian Dragon; this will not reduce Chi below 1.",
+   "force": "6",
+   "chi": "4",
+   "personal_honor": "0",
+   "cost": "10",
+   "honor_req": "-",
+   "keywords": [
+    "Nonhuman",
+    "Dragon",
+    "Shugenja",
+    "Cavalry",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "Samurai186",
+     "edition": "Samurai",
+     "image": "images/cards/Samurai/Samurai186.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "KD067",
+   "type": "personality",
+   "name": "Fire Dragon - exp2",
+   "rarity": "R",
+   "clan": "phoenix",
+   "text": "<b>Phoenix Clan • Dragon • Creature • Nonhuman • Shugenja • Fire • Cavalry • Experienced 2 • Unique</b> <br>Cannot attach Followers or Items. <br><b>Battle:</b> Destroy a target Personality opposing Fire Dragon with lower Force and lower Chi. <br><b>Battle:</b> Ranged 12 Attack.",
+   "force": "7",
+   "chi": "5",
+   "personal_honor": "4",
+   "cost": "14",
+   "honor_req": "10",
+   "keywords": [
+    "Phoenix Clan",
+    "Dragon",
+    "Creature",
+    "Nonhuman",
+    "Shugenja",
+    "Fire",
+    "Cavalry",
+    "Experienced 2",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "KD067",
+     "edition": "KD",
+     "image": "images/cards/KD/KD067.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Promo276",
+   "type": "strategy",
+   "name": "Striking the Balance",
+   "rarity": "P",
+   "text": "<b>Dark Virtue • Bushido Virtue</b> <br><b>Limited:</b> One of your target Samurai Personalities permanently gains <b>Paragon</b>. After the next time he assigns, you may either give him a +1PH token and gain 1 Honor, or a +1F token and lose 3 Honor.",
+   "cost": "0",
+   "focus": "0",
+   "keywords": [
+    "Dark Virtue",
+    "Bushido Virtue"
+   ],
+   "printings": [
+    {
+     "id": "Promo276",
+     "edition": "Promo",
+     "image": "images/cards/Promo/Promo276.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TCS077",
+   "type": "personality",
+   "name": "Shinjo Ajasu, Topaz Champion",
+   "rarity": "C",
+   "clan": "unicorn",
+   "text": "Samurai • <b>Cavalry</b> <br><i>(Once per turn, as an <b>Absent Engage</b>, move your unbowed Personality in a Cavalry unit to the battle.)</i> <br><b>Battle, [BOW]:</b> Ranged 2 Attack. If Ajasu has moved this battle, straighten him.",
+   "force": "2",
+   "chi": "2",
+   "personal_honor": "2",
+   "cost": "5",
+   "honor_req": "5",
+   "keywords": [
+    "Samurai",
+    "Cavalry"
+   ],
+   "printings": [
+    {
+     "id": "TCS077",
+     "edition": "TCS",
+     "image": "images/cards/TCS/TCS077.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "CoM047",
+   "type": "personality",
+   "name": "Okazaki, Breaker of Wills",
+   "rarity": "F",
+   "clan": "mantis",
+   "text": "Mantis Clan • Monk • Water • <b>Naval • Unique</b> <br>Okazaki enters play ignoring Gold Cost if you control the Ring of Water. <br><b>Water Limited:</b> Give another target Mantis Clan Personality <b>Conqueror</b>.",
+   "force": "4",
+   "chi": "3",
+   "personal_honor": "1",
+   "cost": "6",
+   "honor_req": "0",
+   "keywords": [
+    "Mantis Clan",
+    "Monk",
+    "Water",
+    "Naval",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "CoM047",
+     "edition": "CoM",
+     "image": "images/cards/CoM/CoM047.jpg",
+     "legalities": [
+      "emperor",
+      "ivory"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "FL045",
+   "type": "personality",
+   "name": "The Dark Naga",
+   "rarity": "F",
+   "clan": "naga",
+   "text": "<b>Nonhuman • Naga • Pearl • Shugenja • Champion • Unique</b> <br>After The Dark Naga enters play: Lose 3 Honor. <br><b>Reaction:</b> After another player targets The Dark Naga with an action: You may bow one of your Forests. If you did, negate The Dark Naga's destruction from the action's effects. <br><b>Battle:</b> Target an enemy Personality: If he is Nonhuman, take control of him <i>(he joins your army)</i>. If he is human, bow his unit. Destroy him before this turn ends.",
+   "force": "9",
+   "chi": "6",
+   "personal_honor": "0",
+   "cost": "12",
+   "honor_req": "-",
+   "keywords": [
+    "Nonhuman",
+    "Naga",
+    "Pearl",
+    "Shugenja",
+    "Champion",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "FL045",
+     "edition": "FL",
+     "image": "images/cards/FL/FL045.jpg",
+     "legalities": [
+      "celestial",
+      "emperor"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "SCW051",
+   "type": "personality",
+   "name": "Togashi Yokuni, Kami - exp2CW",
+   "rarity": "F",
+   "clan": "dragon",
+   "text": "Clan Champion • Dragon • Nonhuman • Samurai • Shugenja • <b>Duelist</b> • <b>Experienced 2CW</b> • <b>Unique</b> <br>Cannot gain Corruption tokens or Shadowlands. Yokuni and your Seven Thunder cards in and out of play cannot be controlled by other players and lose Loyal. <br><b>Open, [PAY 4]:</b> If it is your turn, even if Yokuni is face-up in your Province, look at the top card of your Fate deck. You may put it at the bottom. Draw a card. <br><b>Battle:</b> Melee 4 Attack.",
+   "force": "6",
+   "chi": "6",
+   "personal_honor": "4",
+   "cost": "15",
+   "honor_req": "10",
+   "keywords": [
+    "Clan Champion",
+    "Dragon",
+    "Nonhuman",
+    "Samurai",
+    "Shugenja",
+    "Duelist",
+    "Experienced 2CW",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "SCW051",
+     "edition": "SCW",
+     "image": "images/cards/SCW/SCW051.jpg",
+     "legalities": [
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TDoW067",
+   "type": "personality",
+   "name": "Yoritomo Aranai",
+   "rarity": "U",
+   "clan": "spider",
+   "text": "<b>Spider Clan • Mantis Clan • Samurai • Infiltrator • Paragon • Dark Storm</b> <br><b>Fear Battle:</b> Bow a target enemy card with lower Gold Cost. If Aranai has performed a Dark Virtue action this turn, negate the card's straightening this turn.",
+   "force": "6",
+   "chi": "3",
+   "personal_honor": "0",
+   "cost": "9",
+   "honor_req": "-",
+   "keywords": [
+    "Spider Clan",
+    "Mantis Clan",
+    "Samurai",
+    "Infiltrator",
+    "Paragon",
+    "Dark Storm"
+   ],
+   "printings": [
+    {
+     "id": "TDoW067",
+     "edition": "TDoW",
+     "image": "images/cards/TDoW/TDoW067.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TCS102",
+   "type": "sensei",
+   "name": "Aranai Sensei",
+   "rarity": "U",
+   "text": "<b>Crab • Lion • Mantis • Spider • Unicorn</b> <br>Your Personalities with 3 or more Chi have <b>Tactician</b>. Unless they have the printed Tactician keyword, they do not have the Tactical Advantage ability.",
+   "province_strength": "-1",
+   "gold_production": "+0",
+   "starting_honor": "-1",
+   "keywords": [
+    "Crab Clan",
+    "Lion Clan",
+    "Mantis Clan",
+    "Spider Clan",
+    "Unicorn Clan"
+   ],
+   "printings": [
+    {
+     "id": "TCS102",
+     "edition": "TCS",
+     "image": "images/cards/TCS/TCS102.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "KD047",
+   "type": "personality",
+   "name": "Tamori Nakamuro - exp2",
+   "rarity": "R",
+   "clan": "phoenix",
+   "text": "<b>Phoenix Clan • Elemental Master • Shugenja • Air • Isawa Nakamuro Experienced 2 • Unique</b> <br>Your Air Shugenja need not bow as a cost of Air actions on Spells or Kihos they performed. <br><b>Battle:</b> Discard one or more Spells or Kihos from your hand: For each card you discarded, you may either straighten a Personality in Nakamuro's army, or bow a target card without attachments opposing him.",
+   "force": "3",
+   "chi": "4",
+   "personal_honor": "3",
+   "cost": "8",
+   "honor_req": "4",
+   "keywords": [
+    "Phoenix Clan",
+    "Elemental Master",
+    "Shugenja",
+    "Air",
+    "Isawa Nakamuro Experienced 2",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "KD047",
+     "edition": "KD",
+     "image": "images/cards/KD/KD047.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Samurai142",
+   "type": "personality",
+   "name": "Bayushi Saya",
+   "rarity": "C",
+   "clan": "scorpion",
+   "text": "<b>Scorpion Clan • Samurai • Courtier</b> <br><b>Political Open:</b> Target a Personality. After the next time this turn his controller assigns him or an action resolves that he performed, his controller loses Honor equal to his Personal Honor, then he is dishonored.",
+   "force": "2",
+   "chi": "3",
+   "personal_honor": "1",
+   "cost": "7",
+   "honor_req": "-",
+   "keywords": [
+    "Scorpion Clan",
+    "Samurai",
+    "Courtier"
+   ],
+   "replacedBy": "Ivory141",
+   "printings": [
+    {
+     "id": "Samurai142",
+     "edition": "Samurai",
+     "image": "images/cards/Samurai/Samurai142.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Ivory141",
+   "type": "personality",
+   "name": "Bayushi Shizuka",
+   "rarity": "U",
+   "clan": "scorpion",
+   "text": "Scorpion Clan • Courtier • Samurai • Soul of Bayushi Saya <br><b>Political Open:</b> Target a Personality. After the next time <i>(this turn)</i> his controller assigns him, targets him, or resolves an action on a card in his unit, his controller loses Honor equal to his Personal Honor, then dishonor him.",
+   "force": "2",
+   "chi": "3",
+   "personal_honor": "1",
+   "cost": "5",
+   "honor_req": "-",
+   "keywords": [
+    "Scorpion Clan",
+    "Courtier",
+    "Samurai",
+    "Soul of Bayushi Saya"
+   ],
+   "printings": [
+    {
+     "id": "Ivory141",
+     "edition": "Ivory",
+     "image": "images/cards/Ivory/Ivory141.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Emperor115",
+   "type": "personality",
+   "name": "Matsu Hana",
+   "rarity": "R",
+   "clan": "lion",
+   "text": "<b>Lion Clan • Samurai • Paragon • Unique • Soul of Matsu Fumiyo Experienced</b> <br><b>Fear Battle:</b> Target an enemy unit: Bow each card in it with equal or lower Force than Hana. Gain 1 Honor for each card this bowed.",
+   "force": "5",
+   "chi": "3",
+   "personal_honor": "4",
+   "cost": "9",
+   "honor_req": "6",
+   "keywords": [
+    "Lion Clan",
+    "Samurai",
+    "Paragon",
+    "Unique",
+    "Soul of Matsu Fumiyo Experienced"
+   ],
+   "printings": [
+    {
+     "id": "Emperor115",
+     "edition": "Emperor",
+     "image": "images/cards/Emperor/Emperor115.jpg",
+     "legalities": [
+      "emperor"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "HaT002",
+   "type": "holding",
+   "name": "Border Keep - inexp",
+   "rarity": "F",
+   "text": "<b>Winter • Inexperienced • Unique</b> <br>Bow this card: Produce 2 Gold. <br><b>Limited:</b> If it is your first turn: Put one or more cards in your provinces at the bottom of your deck, refilling the provinces face-up.",
+   "cost": "0",
+   "keywords": [
+    "Winter",
+    "Inexperienced",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "HaT002",
+     "edition": "HaT",
+     "image": "images/cards/HaT/HaT002.jpg",
+     "legalities": [
+      "emperor"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Promo575",
+   "type": "sensei",
+   "name": "Keigo Sensei",
+   "rarity": "P",
+   "text": "<b>All Clans</b> <br>Your Starting Family Honor is 0. <br><b>Limited:</b> Bow your Stronghold to search your discard pile and Fate deck for a Fudo Ring, show it, and put it in your hand. Discard a card. <br><b>Open:</b> If you control five Fudo Rings, destroy a target Province.",
+   "cost": null,
+   "focus": null,
+   "keywords": [
+    "All Clans"
+   ],
+   "printings": [
+    {
+     "id": "Promo575",
+     "edition": "Promo",
+     "image": "images/cards/Promo/Promo575.jpg",
+     "legalities": [
+      "ivory"
+     ],
+     "current": true
+    }
+   ],
+   "province_strength": "-1",
+   "gold_production": "-1",
+   "starting_honor": "+0"
+  },
+  {
+   "id": "Ivory256",
+   "type": "sensei",
+   "name": "Hojatsu Sensei",
+   "rarity": "U",
+   "text": "<b>Dragon Clan</b> <br><b>Interrupt, [BOW]:</b> Challenges created by the action and issued by your Personality with a Weapon bow the other Personality after he loses the duel or refuses the challenge.",
+   "province_strength": "+0",
+   "gold_production": "+0",
+   "starting_honor": "-1",
+   "keywords": [
+    "Dragon Clan"
+   ],
+   "printings": [
+    {
+     "id": "Ivory256",
+     "edition": "Ivory",
+     "image": "images/cards/Ivory/Ivory256.jpg",
+     "legalities": [
+      "ivory"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Samurai369",
+   "type": "item",
+   "name": "Tsi Blade",
+   "rarity": "C",
+   "text": "<b>Weapon</b> <br><b>Reaction:</b> After this Personality assigns, bow this card: Draw a card.",
+   "force": "+2",
+   "chi": "+1",
+   "cost": "4",
+   "focus": "3",
+   "keywords": [
+    "Weapon"
+   ],
+   "printings": [
+    {
+     "id": "Samurai369",
+     "edition": "Samurai",
+     "image": "images/cards/Samurai/Samurai369.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TNO091",
+   "type": "item",
+   "name": "Akumato",
+   "rarity": "U",
+   "text": "One-Handed • Sword • <b>Expendable • Weapon</b> <br>This Weapon's Force Modifier is equal to the number of dishonorable Personalities you control, to a maximum of +3F. <br><b>Battle, [BOW]:</b> Dishonor your target honorable Personality. Straighten a target Personality.",
+   "force": "+*",
+   "chi": "+0",
+   "cost": "3",
+   "focus": "3",
+   "keywords": [
+    "One-Handed",
+    "Sword",
+    "Expendable",
+    "Weapon"
+   ],
+   "printings": [
+    {
+     "id": "TNO091",
+     "edition": "TNO",
+     "image": "images/cards/TNO/TNO091.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Promo273",
+   "type": "personality",
+   "name": "Seppun Goharu",
+   "rarity": "P",
+   "text": "<b>Imperial • Samurai • Yojimbo</b> <br>Goharu's base Force equals the highest Personal Honor among all Personalities at his location. <br><b>Battle:</b> Bow and move home a target Personality who is Spider Clan, Unicorn Clan, or dishonorable.",
+   "force": "*",
+   "chi": "3",
+   "personal_honor": "3",
+   "cost": "5",
+   "honor_req": "8",
+   "focus": null,
+   "keywords": [
+    "Imperial",
+    "Samurai",
+    "Yojimbo"
+   ],
+   "printings": [
+    {
+     "id": "Promo273",
+     "edition": "Promo",
+     "image": "images/cards/Promo/Promo273.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Samurai247",
+   "type": "strategy",
+   "name": "Hired Killer",
+   "rarity": "U",
+   "text": "<b>Limited:</b> Pay Gold equal to the target's unit's total Gold Cost plus 2: Lose 3 Honor. Destroy a target Personality.",
+   "cost": "*",
+   "focus": "3",
+   "printings": [
+    {
+     "id": "Samurai247",
+     "edition": "Samurai",
+     "image": "images/cards/Samurai/Samurai247.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    },
+    {
+     "id": "Tomorrow026",
+     "edition": "Tomorrow",
+     "image": "images/cards/Tomorrow/Tomorrow026.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": false
+    }
+   ]
+  },
+  {
+   "id": "TTT074",
+   "type": "personality",
+   "name": "Etsushi",
+   "rarity": "R",
+   "clan": "ronin",
+   "text": "<b>Ronin • Samurai • Brother • Unique • Advisor from the Shogun</b> <br>Other Ronin Personalities in Etsushi's army have +1F. <br><b>Battle:</b> Bow a target Unaligned Human Personality opposing Etsushi.",
+   "force": "5",
+   "chi": "4",
+   "personal_honor": "2",
+   "cost": "6",
+   "honor_req": "-",
+   "keywords": [
+    "Ronin",
+    "Samurai",
+    "Brother",
+    "Unique",
+    "Advisor from the Shogun"
+   ],
+   "printings": [
+    {
+     "id": "TTT074",
+     "edition": "TTT",
+     "image": "images/cards/TTT/TTT074.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "EP001",
+   "type": "event",
+   "name": "Battle of the First Seal",
+   "rarity": "U",
+   "text": "<b>Open:</b> <i>Dark times are coming.</i> Personalities with 3 or more Personal Honor have -1F. Personalities with 0 Personal Honor have +1F.",
+   "printings": [
+    {
+     "id": "EP001",
+     "edition": "EP",
+     "image": "images/cards/EP/EP001.jpg",
+     "legalities": [
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "ALitS117",
+   "type": "strategy",
+   "name": "A Kensai's Art",
+   "rarity": "C",
+   "text": "<b>Battle:</b> Target your unbowed Personality. Remove an ability and a boldface keyword <i>(if able)</i> on a card in a target enemy unit. If your Personality is a Kensai, you may bow one of his Weapons to either draw a card, or search your deck for a A Kensai's Will, show it, and put it in your hand. You may take an additional action to play a A Kensai's Will.",
+   "focus": "1",
+   "printings": [
+    {
+     "id": "ALitS117",
+     "edition": "ALitS",
+     "image": "images/cards/ALitS/ALitS117.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Ivory312",
+   "type": "strategy",
+   "name": "Final Sacrifice",
+   "text": "<b>Interrupt:</b> Target your Yojimbo. The action must target him, if legal.",
+   "focus": "4",
+   "rarity": "F",
+   "printings": [
+    {
+     "id": "WaD103",
+     "edition": "WaD",
+     "image": "images/cards/WaD/WaD103.jpg",
+     "legalities": [
+      "samurai"
+     ],
+     "current": false
+    },
+    {
+     "id": "Celestial231",
+     "edition": "Celestial",
+     "image": "images/cards/Celestial/Celestial231.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": false
+    },
+    {
+     "id": "Ivory312",
+     "edition": "Ivory",
+     "image": "images/cards/Ivory/Ivory312.jpg",
+     "legalities": [
+      "ivory",
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "SEx003",
+   "type": "holding",
+   "name": "Household Library",
+   "rarity": "F",
+   "text": "<b>Household • Unique</b> <br>Bow this card: Produce 2 Gold. <br><b>Limited:</b> If it is your first turn, up to two times per turn: Put one or more cards in your provinces at the bottom of your deck, refilling the provinces face-up. <br><b>Limited:</b> Once per game: Put one to three cards in your hand at the bottom of your deck. Draw cards equal to the number you put at the bottom.",
+   "cost": "0",
+   "keywords": [
+    "Household",
+    "Unique"
+   ],
+   "printings": [
+    {
+     "id": "SEx003",
+     "edition": "SEx",
+     "image": "images/cards/SEx/SEx003.png",
+     "legalities": [
+      "TwentyFestivals"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "Celestial022",
+   "type": "holding",
+   "name": "Barley Farm",
+   "rarity": "U",
+   "text": "<b>Farm</b> <br>Bow this card: Produce 1 Gold. <br><b>Reaction:</b> When paying a Gold cost: Produce 1 Gold. <i>(This can be used together with bowing this card to produce Gold).</i>",
+   "cost": "2",
+   "keywords": [
+    "Farm"
+   ],
+   "printings": [
+    {
+     "id": "Celestial022",
+     "edition": "Celestial",
+     "image": "images/cards/Celestial/Celestial022.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": true
+    }
+   ]
+  },
+  {
+   "id": "TDoW109",
+   "type": "strategy",
+   "name": "1,000 Cuts Technique",
+   "rarity": "R",
+   "text": "<b>Battle:</b> Choose your performing unbowed Kensai and bow two of his Weapons: Destroy a target enemy unit.",
+   "cost": "0",
+   "focus": "2",
+   "printings": [
+    {
+     "id": "TDoW109",
+     "edition": "TDoW",
+     "image": "images/cards/TDoW/TDoW109.jpg",
+     "legalities": [
+      "celestial"
+     ],
+     "current": true
+    }
+   ]
+  }
+ ],
+ "filters": {
+  "sets": [
+   {
+    "code": "KD",
+    "name": "Khan's Defiance"
+   },
+   {
+    "code": "Tomorrow",
+    "name": "Tomorrow"
+   },
+   {
+    "code": "TTT",
+    "name": "The True Test"
+   },
+   {
+    "code": "CotM",
+    "name": "CotM"
+   },
+   {
+    "code": "Samurai",
+    "name": "Samurai Edition"
+   },
+   {
+    "code": "STS",
+    "name": "Stronger than Steel"
+   },
+   {
+    "code": "EJC",
+    "name": "Test of the Emerald and Jade Championships"
+   },
+   {
+    "code": "HV",
+    "name": "Honor's Veil"
+   },
+   {
+    "code": "WaD",
+    "name": "Words and Deeds"
+   },
+   {
+    "code": "THW",
+    "name": "The Heaven's Will"
+   },
+   {
+    "code": "GotE",
+    "name": "Glory of the Empire"
+   },
+   {
+    "code": "IG1",
+    "name": "The Imperial Gift 1"
+   },
+   {
+    "code": "DaK",
+    "name": "Death at Koten"
+   },
+   {
+    "code": "Celestial",
+    "name": "Celestial Edition"
+   },
+   {
+    "code": "CE15",
+    "name": "Celestial Edition 15"
+   },
+   {
+    "code": "CE15MRP",
+    "name": "Celestial 15th Aniv."
+   },
+   {
+    "code": "IG2",
+    "name": "The Imperial Gift 2"
+   },
+   {
+    "code": "PotD",
+    "name": "Path of the Destroyer"
+   },
+   {
+    "code": "TH",
+    "name": "The Harbinger"
+   },
+   {
+    "code": "TPW",
+    "name": "The Plague War"
+   },
+   {
+    "code": "IG3",
+    "name": "The Imperial Gift 3"
+   },
+   {
+    "code": "EaW",
+    "name": "Empire at War"
+   },
+   {
+    "code": "TDoW",
+    "name": "The Dead of Winter"
+   },
+   {
+    "code": "BtD",
+    "name": "Before the Dawn"
+   },
+   {
+    "code": "WoH",
+    "name": "War of Honor"
+   },
+   {
+    "code": "FL",
+    "name": "Forgotten Legacy"
+   },
+   {
+    "code": "SC",
+    "name": "Second City"
+   },
+   {
+    "code": "Emperor",
+    "name": "Emperor Edition"
+   },
+   {
+    "code": "EmperorMRP",
+    "name": "Emperor Edition MRP"
+   },
+   {
+    "code": "EoW",
+    "name": "Embers of War"
+   },
+   {
+    "code": "TSE",
+    "name": "The Shadow's Embrace"
+   },
+   {
+    "code": "SoD",
+    "name": "Seeds of Decay"
+   },
+   {
+    "code": "HaT",
+    "name": "Honor and Treachery"
+   },
+   {
+    "code": "EEGempukku",
+    "name": "Emperor Edition: Gempukku"
+   },
+   {
+    "code": "TA",
+    "name": "Torn Asunder"
+   },
+   {
+    "code": "CoM",
+    "name": "Coils of Madness"
+   },
+   {
+    "code": "GoC",
+    "name": "Gates of Chaos"
+   },
+   {
+    "code": "AM",
+    "name": "Aftermath"
+   },
+   {
+    "code": "AMoH",
+    "name": "A Matter of Honor"
+   },
+   {
+    "code": "Ivory",
+    "name": "Ivory Edition"
+   },
+   {
+    "code": "TCS",
+    "name": "The Coming Storm"
+   },
+   {
+    "code": "ALitS",
+    "name": "A Line in the Sand"
+   },
+   {
+    "code": "TNO",
+    "name": "The New Order"
+   },
+   {
+    "code": "TCW",
+    "name": "The Currency of War"
+   },
+   {
+    "code": "TwentyFestivals",
+    "name": "Twenty Festivals"
+   },
+   {
+    "code": "ThA",
+    "name": "Thunderous Acclaim"
+   },
+   {
+    "code": "EP",
+    "name": "Evil Portents"
+   },
+   {
+    "code": "SExMRP",
+    "name": "Samurai Extended MRP"
+   },
+   {
+    "code": "SEx",
+    "name": "Samurai Extended"
+   },
+   {
+    "code": "BfN",
+    "name": "Battle for Naishou"
+   },
+   {
+    "code": "Promo",
+    "name": "Promotional Cards"
+   },
+   {
+    "code": "SCW",
+    "name": "Siege: Clan War"
+   }
+  ],
+  "formats": [
+   {
+    "code": "samurai",
+    "name": "Samurai",
+    "initialHoldingSlots": [
+     {
+      "id": "boon",
+      "label": "Boon",
+      "required": true,
+      "eligibleCards": [
+       "A Favor Harvested",
+       "A Merchant's Favor",
+       "A Sage's Favor"
+      ]
+     },
+     {
+      "id": "household",
+      "label": "Household",
+      "required": true,
+      "eligibleCards": [
+       "Household Armory",
+       "Household Karo",
+       "Household Library",
+       "Household Savings"
+      ]
+     }
+    ]
+   },
+   {
+    "code": "celestial",
+    "name": "Celestial",
+    "initialHoldingSlots": []
+   },
+   {
+    "code": "emperor",
+    "name": "Emperor",
+    "initialHoldingSlots": []
+   },
+   {
+    "code": "ivory",
+    "name": "Ivory",
+    "initialHoldingSlots": []
+   },
+   {
+    "code": "20F",
+    "name": "Twenty Festivals",
+    "initialHoldingSlots": []
+   }
+  ],
+  "keywords": [
+   {
+    "code": "Dark",
+    "name": "Dark",
+    "cards": 30
+   },
+   {
+    "code": "Dragon",
+    "name": "Dragon",
+    "cards": 18
+   },
+   {
+    "code": "Samurai",
+    "name": "Samurai",
+    "cards": 1365
+   }
+  ],
+  "keywordsFrequentOver": 5
+ },
+ "rules": {
+  "rules": [
+   {
+    "title": "A Kensai's Art",
+    "banned": true,
+    "label": {
+     "text": "BANNED",
+     "color": "#FF0000"
+    },
+    "highlight": {
+     "color": "#FF0000"
+    }
+   },
+   {
+    "title": "Border Keep - inexp",
+    "banned": true,
+    "label": {
+     "text": "BANNED",
+     "color": "#ff0000"
+    },
+    "highlight": {
+     "color": "#ff0000"
+    }
+   },
+   {
+    "title": "Final Sacrifice",
+    "preferredPrinting": "Celestial"
+   },
+   {
+    "title": "Keigo Sensei",
+    "banned": true,
+    "label": {
+     "text": "BANNED",
+     "color": "#FF0000"
+    },
+    "highlight": {
+     "color": "#FF0000"
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "keyword-exacta",
+   "filters": {
+    "keywords": [
+     "Dragon"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "Samurai186",
+    "KD067",
+    "SCW051"
+   ],
+   "note": "Dragon es una keyword: no trae a los de Dragon Clan"
+  },
+  {
+   "name": "keyword-de-clan-en-un-sensei",
+   "filters": {
+    "keywords": [
+     "Crab Clan"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TCS102"
+   ],
+   "note": "La carta imprime \"Crab\", el dato lleva \"Crab Clan\""
+  },
+  {
+   "name": "keyword-sin-clan-no-existe",
+   "filters": {
+    "keywords": [
+     "Crab"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": []
+  },
+  {
+   "name": "familia-experienced",
+   "filters": {
+    "keywords": [
+     "Experienced"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "GoC023",
+    "EoW055",
+    "AM040",
+    "TDoW008",
+    "KD067",
+    "SCW051",
+    "KD047"
+   ],
+   "note": "Con nivel, y también \"Isawa Nakamuro Experienced 2\"; ni Inexperienced ni \"Soul of X Experienced\""
+  },
+  {
+   "name": "familia-experienced-excluida",
+   "filters": {
+    "negativeKeywords": [
+     "Experienced"
+    ],
+    "keywords": [
+     "Unique"
+    ],
+    "includeBanned": true,
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "Samurai186",
+    "CoM047",
+    "FL045",
+    "Emperor115",
+    "HaT002",
+    "TTT074",
+    "SEx003"
+   ],
+   "note": "Con las baneadas: Border Keep - inexp lo está"
+  },
+  {
+   "name": "familia-soul-of",
+   "filters": {
+    "keywords": [
+     "Soul of"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "Ivory141",
+    "Emperor115"
+   ]
+  },
+  {
+   "name": "familia-favored-of",
+   "filters": {
+    "keywords": [
+     "Favored of"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "GoC023"
+   ]
+  },
+  {
+   "name": "familia-scion-of",
+   "filters": {
+    "keywords": [
+     "Scion of"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TNO050"
+   ]
+  },
+  {
+   "name": "familia-the-masked",
+   "filters": {
+    "keywords": [
+     "The Masked"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TNO022"
+   ]
+  },
+  {
+   "name": "familia-advisor-to",
+   "filters": {
+    "keywords": [
+     "Advisor to"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "EoW055",
+    "AM040"
+   ],
+   "note": "También \"Ivory Champion's Advisor\"; no \"Advisor from the Shogun\""
+  },
+  {
+   "name": "familia-dark",
+   "filters": {
+    "keywords": [
+     "Dark"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TH063",
+    "TDoW067"
+   ],
+   "note": "Los títulos; ni Dark Virtue ni Dark Oracle"
+  },
+  {
+   "name": "familia-sin-distinguir-mayusculas",
+   "filters": {
+    "keywords": [
+     "dark"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TH063",
+    "TDoW067"
+   ]
+  },
+  {
+   "name": "familia-no-mira-el-subtitulo",
+   "filters": {
+    "keywords": [
+     "Advisor to"
+    ]
+   },
+   "ids": [
+    "EoW055",
+    "AM040"
+   ]
+  },
+  {
+   "name": "dark-virtue-es-una-keyword-sola",
+   "filters": {
+    "keywords": [
+     "Dark Virtue"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "Emperor271",
+    "Promo276"
+   ]
+  },
+  {
+   "name": "subtitulo-palabra-completa",
+   "filters": {
+    "keywords": [
+     "Will"
+    ]
+   },
+   "ids": [
+    "Emperor271"
+   ],
+   "note": "No trae a \"Okazaki, Breaker of Wills\""
+  },
+  {
+   "name": "subtitulo-suma",
+   "filters": {
+    "keywords": [
+     "Champion"
+    ]
+   },
+   "ids": [
+    "FL045",
+    "TCS077"
+   ],
+   "note": "La keyword, y \"Shinjo Ajasu, Topaz Champion\""
+  },
+  {
+   "name": "subtitulo-apagado",
+   "filters": {
+    "keywords": [
+     "Champion"
+    ],
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "FL045"
+   ]
+  },
+  {
+   "name": "subtitulo-varias-palabras",
+   "filters": {
+    "keywords": [
+     "Breaker of Wills"
+    ]
+   },
+   "ids": [
+    "CoM047"
+   ]
+  },
+  {
+   "name": "subtitulo-no-empieza-en-un-millar",
+   "filters": {
+    "keywords": [
+     "Technique"
+    ]
+   },
+   "ids": [],
+   "note": "La coma de \"1,000 Cuts Technique\" no abre un subtítulo"
+  },
+  {
+   "name": "keywords-todas",
+   "filters": {
+    "keywords": [
+     "Shugenja",
+     "Fire"
+    ],
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TNO050",
+    "KD067"
+   ]
+  },
+  {
+   "name": "keywords-alguna",
+   "filters": {
+    "keywords": [
+     "Dark Oracle",
+     "Ronin"
+    ],
+    "keywordMatchAll": false,
+    "includeActionKeywords": false,
+    "includeSubtitleKeywords": false
+   },
+   "ids": [
+    "TDoW008",
+    "TTT074"
+   ]
+  },
+  {
+   "name": "clan-incluye-sensei",
+   "filters": {
+    "clans": [
+     "dragon"
+    ],
+    "types": [
+     "sensei"
+    ],
+    "includeBanned": true
+   },
+   "ids": [
+    "Promo575",
+    "Ivory256"
+   ],
+   "note": "Por \"Dragon Clan\" y por \"All Clans\""
+  },
+  {
+   "name": "clan-sensei-con-varios",
+   "filters": {
+    "clans": [
+     "mantis"
+    ],
+    "types": [
+     "sensei"
+    ],
+    "includeBanned": true
+   },
+   "ids": [
+    "TCS102",
+    "Promo575"
+   ]
+  },
+  {
+   "name": "sin-clan-incluye-menores",
+   "filters": {
+    "clans": [
+     "noclan"
+    ],
+    "types": [
+     "personality"
+    ]
+   },
+   "ids": [
+    "Samurai186",
+    "FL045",
+    "Promo273",
+    "TTT074"
+   ]
+  },
+  {
+   "name": "soul-of-reemplaza",
+   "filters": {
+    "name": "saya"
+   },
+   "ids": [
+    "Ivory141"
+   ],
+   "note": "Por el nombre viejo aparece la nueva, y la vieja no"
+  },
+  {
+   "name": "soul-of-suma-ediciones",
+   "filters": {
+    "sets": [
+     "Samurai"
+    ],
+    "types": [
+     "personality"
+    ]
+   },
+   "ids": [
+    "Samurai186",
+    "Ivory141"
+   ]
+  },
+  {
+   "name": "soul-of-usa-los-stats-nuevos",
+   "filters": {
+    "name": "bayushi",
+    "costMin": 7
+   },
+   "ids": []
+  },
+  {
+   "name": "modificador-cuenta-como-numero",
+   "filters": {
+    "forceMin": 2,
+    "forceMax": 2,
+    "types": [
+     "item"
+    ]
+   },
+   "ids": [
+    "Samurai369"
+   ],
+   "note": "\"+2\" cuenta como 2, a propósito"
+  },
+  {
+   "name": "fuerza-especial-aparte",
+   "filters": {
+    "forceMin": 6,
+    "forceMax": 6
+   },
+   "ids": [
+    "Samurai186",
+    "SCW051",
+    "TDoW067"
+   ]
+  },
+  {
+   "name": "fuerza-especial-incluida",
+   "filters": {
+    "includeSpecialForce": true
+   },
+   "ids": [
+    "TNO091",
+    "Promo273"
+   ]
+  },
+  {
+   "name": "costo-especial-incluido",
+   "filters": {
+    "costMin": 14,
+    "includeSpecialCost": true
+   },
+   "ids": [
+    "KD067",
+    "SCW051",
+    "Samurai247"
+   ]
+  },
+  {
+   "name": "honor-guion",
+   "filters": {
+    "includeNegativeHonorReq": true,
+    "costMax": 5
+   },
+   "ids": [
+    "TNO022",
+    "TH063",
+    "Ivory141"
+   ]
+  },
+  {
+   "name": "honor-rango",
+   "filters": {
+    "honorReqMin": 10
+   },
+   "ids": [
+    "GoC023",
+    "KD067",
+    "SCW051"
+   ]
+  },
+  {
+   "name": "baneada-no-aparece",
+   "filters": {
+    "name": "kensai"
+   },
+   "ids": []
+  },
+  {
+   "name": "baneada-incluida",
+   "filters": {
+    "name": "kensai",
+    "includeBanned": true
+   },
+   "ids": [
+    "ALitS117"
+   ]
+  },
+  {
+   "name": "holdings-iniciales",
+   "filters": {
+    "onlyInitialHoldings": true
+   },
+   "ids": [
+    "SEx003"
+   ]
+  },
+  {
+   "name": "nombre-por-palabras",
+   "filters": {
+    "name": "yokuni togashi"
+   },
+   "ids": [
+    "SCW051"
+   ]
+  },
+  {
+   "name": "orden-por-costo",
+   "filters": {
+    "types": [
+     "personality"
+    ],
+    "clans": [
+     "mantis",
+     "dragon"
+    ],
+    "sortField": "COST",
+    "sortAscending": false
+   },
+   "ids": [
+    "SCW051",
+    "AM040",
+    "CoM047"
+   ],
+   "ordered": true
+  },
+  {
+   "name": "orden-por-nombre",
+   "filters": {
+    "types": [
+     "sensei"
+    ],
+    "includeBanned": true
+   },
+   "ids": [
+    "TCS102",
+    "Ivory256",
+    "Promo575"
+   ],
+   "ordered": true
+  }
+ ]
+}

@@ -447,7 +447,8 @@ namespace L5ArgentinaLauncher.Services
                 throw new InvalidOperationException("El manifest del pool no está cargado.");
 
             var uri = ManifestService.ResolveSameOriginUrl(_poolManifestUrl, pack.Url);
-            var zipPath = Path.Combine(AppConstants.CacheDir, "packs", $"{pack.Id}-{pack.Version}.zip");
+            var zipPath = PackZipPath(pack.Id, pack.Version)
+                ?? throw new InvalidOperationException("El manifest del pool trae un pack con un nombre o una versión inválidos.");
 
             await _downloadService.DownloadAndVerifyAsync(uri, pack.Sha256, zipPath, progress, ct)
                 .ConfigureAwait(false);
@@ -580,9 +581,24 @@ namespace L5ArgentinaLauncher.Services
             if (string.IsNullOrEmpty(ext)) ext = ".json";
             if (!SafeCatalogExtension.IsMatch(ext)) return null;
 
-            var root = Path.GetFullPath(AppConstants.CatalogDir)
-                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-            var full = Path.GetFullPath(Path.Combine(root, baseName + "-" + version + ext));
+            return PathInside(AppConstants.CatalogDir, baseName + "-" + version + ext);
+        }
+
+        /// <summary>
+        /// Dónde se baja el zip de un pack antes de extraerlo, o null si el id o la versión, que salen
+        /// del manifest, no sirven como nombre de archivo. Pública por el SelfTest.
+        /// </summary>
+        public static string PackZipPath(string id, string version)
+        {
+            if (new[] { id, version }.Any(s => s == null || !SafeCatalogVersion.IsMatch(s) || s.Contains(".."))) return null;
+            return PathInside(Path.Combine(AppConstants.CacheDir, "packs"), id + "-" + version + ".zip");
+        }
+
+        /// <summary>La ruta completa de un archivo de esa carpeta, o null si quedaría afuera.</summary>
+        private static string PathInside(string dir, string fileName)
+        {
+            var root = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var full = Path.GetFullPath(Path.Combine(root, fileName));
             return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full : null;
         }
 

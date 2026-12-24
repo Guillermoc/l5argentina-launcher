@@ -376,8 +376,11 @@ namespace L5ArgentinaLauncher.Services.Search
         private static string ExtractSubtitle(string name)
         {
             if (name == null) return null;
-            var idx = name.IndexOf(',');
-            return idx == -1 ? null : name.Substring(idx + 1).Trim();
+            // la coma de "1,000 Cuts Technique" separa miles: no abre un subtítulo
+            for (var idx = name.IndexOf(','); idx != -1; idx = name.IndexOf(',', idx + 1))
+                if (idx + 1 >= name.Length || name[idx + 1] < '0' || name[idx + 1] > '9')
+                    return name.Substring(idx + 1).Trim();
+            return null;
         }
 
         private static string ExtractActionKeywords(string text, List<string> legalities)
