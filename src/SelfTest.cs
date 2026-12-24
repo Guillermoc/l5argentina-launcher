@@ -2084,6 +2084,34 @@ namespace L5ArgentinaLauncher
                    && !badEngine.Config.CachedCatalogFiles.ContainsKey("ayuda")
                    && badEngine.Config.CachedCatalogFiles.ContainsKey("cards"),
                 "Transición: ayuda con hash malo → se descarta en silencio, el resto del catálogo baja");
+
+            // La versión del manifest termina en un nombre de archivo: no puede sacar la escritura
+            // de cache/catalog/.
+            const string okUrl = "https://x.example/pool/rules.json";
+            Assert(LauncherEngine.CatalogLocalPath("rules", "3.5.0-beta_1", okUrl)
+                   == Path.Combine(Path.GetFullPath(AppConstants.CatalogDir), "rules-3.5.0-beta_1.json"),
+                "Catálogo: una versión normal da un nombre versionado adentro de cache/catalog");
+            Assert(new[] { null, "", "..", "1..2", "..\\..\\x", "../../x", "1/2", "C:\\x", "1:x", "1.0\n", "1 0" }
+                       .All(v => LauncherEngine.CatalogLocalPath("rules", v, okUrl) == null),
+                "Catálogo: rechaza versiones con separadores, '..', unidad, espacios o vacías");
+            Assert(LauncherEngine.CatalogLocalPath("rules", "1.0", "https://x.example/rules.js%20on") == null,
+                "Catálogo: rechaza una extensión con caracteres raros");
+
+            var evilDir = Path.Combine(tempRoot, "pool-version-mala");
+            Directory.CreateDirectory(evilDir);
+            var evilMain = Path.Combine(evilDir, "manifest.json");
+            File.WriteAllText(evilMain, "{\"packages\":[" +
+                poolPkg("cards_db", "database", "9.9", cardsZip) + "," +
+                poolPkg("rules", "rules", "x/../../escapado", rulesPath) + "," +
+                poolPkg("filters", "filters", "9.9", filtersPath) + "]}");
+            var evilEngine = new LauncherEngine(new UserConfig { ManifestUrl = manifestUrl, SunAndMoonPath = install });
+            evilEngine.LoadPoolManifestAsync(new Uri(evilMain).AbsoluteUri).GetAwaiter().GetResult();
+            evilEngine.SyncCatalogFromPoolAsync(null).GetAwaiter().GetResult();
+            Assert(!File.Exists(Path.Combine(AppConstants.CacheDir, "escapado.json"))
+                   && !evilEngine.Config.CachedCatalogFiles.ContainsKey("rules")
+                   && evilEngine.Config.CachedCatalogFiles.ContainsKey("cards")
+                   && !evilEngine.CatalogNeedsSyncFromPool(),
+                "Catálogo: un archivo con versión maliciosa se saltea, el resto baja y no queda pendiente");
         }
 
         private static void Assert(bool cond, string name)

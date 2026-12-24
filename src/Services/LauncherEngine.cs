@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using L5ArgentinaLauncher.Models;
@@ -537,18 +538,34 @@ namespace L5ArgentinaLauncher.Services
 
         private bool CatalogPoolFileNeedsSync(string key, string baseName, PoolPackage pkg)
         {
-            var path = Path.Combine(AppConstants.CatalogDir, CatalogLocalName(baseName, pkg));
+            var path = CatalogLocalPath(baseName, pkg.Version, pkg.Url);
+            if (path == null) return false; // versión inutilizable: ese archivo se saltea
             if (!File.Exists(path)) return true;
             return !Config.CachedCatalogFiles.TryGetValue(key, out var cached)
                    || !HashUtil.HashesEqual(cached.Sha256, pkg.Sha256);
         }
 
-        private static string CatalogLocalName(string baseName, PoolPackage pkg)
+        private static readonly Regex SafeCatalogVersion = new Regex(@"^[0-9A-Za-z._-]+\z");
+        private static readonly Regex SafeCatalogExtension = new Regex(@"^\.[0-9A-Za-z]+\z");
+
+        /// <summary>
+        /// Ruta de <c>cache/catalog/</c> para un archivo del pool, o null si no se puede armar una
+        /// segura. La versión y la extensión salen del manifest: sin validarlas, un <c>..\</c> en la
+        /// versión escribiría fuera de la carpeta. Pública por el SelfTest.
+        /// </summary>
+        public static string CatalogLocalPath(string baseName, string version, string url)
         {
+            if (version == null || !SafeCatalogVersion.IsMatch(version) || version.Contains("..")) return null;
+
             // Una URL inválida no tira acá: la rechaza ResolveSameOriginUrl al bajar.
-            var ext = Uri.TryCreate(pkg.Url, UriKind.Absolute, out var u) ? Path.GetExtension(u.AbsolutePath) : null;
+            var ext = Uri.TryCreate(url, UriKind.Absolute, out var u) ? Path.GetExtension(u.AbsolutePath) : null;
             if (string.IsNullOrEmpty(ext)) ext = ".json";
-            return baseName + "-" + pkg.Version + ext;
+            if (!SafeCatalogExtension.IsMatch(ext)) return null;
+
+            var root = Path.GetFullPath(AppConstants.CatalogDir)
+                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var full = Path.GetFullPath(Path.Combine(root, baseName + "-" + version + ext));
+            return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full : null;
         }
 
         /// <summary>
@@ -566,8 +583,9 @@ namespace L5ArgentinaLauncher.Services
                 var pkg = FindPoolPackage(part.Item2);
                 if (pkg == null || !CatalogPoolFileNeedsSync(part.Item1, part.Item3, pkg)) continue;
 
-                var localName = CatalogLocalName(part.Item3, pkg);
-                var destPath = Path.Combine(AppConstants.CatalogDir, localName);
+                // no es null: CatalogPoolFileNeedsSync ya salteó las versiones inutilizables
+                var destPath = CatalogLocalPath(part.Item3, pkg.Version, pkg.Url);
+                var localName = Path.GetFileName(destPath);
                 try
                 {
                     var uri = ManifestService.ResolveSameOriginUrl(_poolManifestUrl, pkg.Url);

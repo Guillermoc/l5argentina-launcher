@@ -43,6 +43,12 @@ dominios ajenos y los escapes con `../`. Apuntar el manifest a otro origen cambi
 datos de forma coherente y visible; no permite mezclar.
 ([ADR-007](../DECISIONS.md#adr-007))
 
+**Nombres de archivo del catálogo.** `cache/catalog/` guarda cada archivo como
+`<base>-<versión><ext>`, y la versión viene del manifest del pool. `LauncherEngine.CatalogLocalPath`
+solo acepta versiones `[0-9A-Za-z._-]+` sin `..`, extensiones alfanuméricas y una ruta resuelta que
+quede dentro de la carpeta. Lo que no cumple **se saltea** (ni se baja ni cuenta como pendiente) y el
+resto del catálogo sigue. (`gunso:T-48`)
+
 **Protección zip-slip.** Al extraer un pack, por cada entrada se resuelve la ruta destino final y se
 verifica que caiga **dentro** de `<SunAndMoon>\images\` antes de escribir; se rechazan `..\`, rutas
 absolutas y cualquier escape. La comparación usa la raíz canónica con separador final, para que
@@ -82,7 +88,8 @@ el SHA-256 del exe en un segundo canal: falsificarlo exige comprometer dos canal
 ## Verificación
 
 El self-test cubre exactamente lo crítico y corre en CI: hash correcto / hash inválido que aborta /
-sin archivo residual, rechazo de origen ajeno y de `../`, zip-slip rechazado, base `.zip` con un solo
+sin archivo residual, rechazo de origen ajeno y de `../`, versión del catálogo
+que intenta salir de su carpeta, zip-slip rechazado, base `.zip` con un solo
 `.xml`, backups (Original + timestamped) y validación same-origin del pool.
 Ver [../index/build-verificacion.md](../index/build-verificacion.md).
 
