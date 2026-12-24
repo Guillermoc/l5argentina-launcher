@@ -49,7 +49,7 @@ src/bin/Debug/net48/L5ArgentinaLauncher.exe --selftest C:\ruta\reporte.txt
 `SelfTest.Run` setea `L5A_DATA_ROOT` a una carpeta temporal y monta un **bucket falso + instalación
 falsa** en `%TEMP%`: ejercita el pipeline real sin tocar nada del usuario, y limpia al terminar.
 
-**447 checks** ([ADR-011](../DECISIONS.md#adr-011)):
+**453 checks** ([ADR-011](../DECISIONS.md#adr-011)):
 
 | Bloque | Cubre |
 |---|---|
