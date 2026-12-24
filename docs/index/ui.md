@@ -100,12 +100,12 @@ La segunda fila de la barra del Buscador es un **`WrapPanel`, no un `Grid`**: po
 sus grupos no entran en una línea, y bajar a la siguiente se lee mejor que recortarse. Cada grupo es
 un `StackPanel`, así que la envoltura corta entre grupos y nunca separa un control de su etiqueta.
 
-**Íconos que no son glifos.** El botón de lado a lado dibuja su ícono con dos `Border` de anchos
+**Íconos que no son glifos.** El botón de lado a lado dibuja su ícono (`SideBySideIcon`) con dos `Border` de anchos
 desiguales (el 70/30) en vez de usar un carácter: `⫞` (U+2ADE) **no está en Segoe UI** y caía a un
 fallback ilegible, y los bloques `▊▎` se fusionan en una mancha. Para cualquier ícono que no sea de los
 básicos, dibujarlo ([ADR-052](../DECISIONS.md#adr-052)).
 
-**Lado a lado** — el botón de los dos paneles en la barra del editor (estuvo brevemente en el menú `⋯`,
+**Lado a lado** — el botón de los dos paneles en las barras del Buscador y del editor (estuvo brevemente en el menú `⋯`,
 ver [ADR-052](../DECISIONS.md#adr-052)) acomoda las dos ventanas sobre el área de trabajo:
 Buscador al 70 % izquierdo con su panel de detalle cerrado, editor al 30 % derecho en vista Lista y
 con los dos paneles cerrados. Si no hay Buscador abierto, lo abre. Es el layout de armar: se busca
@@ -113,6 +113,9 @@ en una ventana y se ve el mazo crecer en la otra. El reparto **no es un 70/30 ci
 ancho del editor primero (acotado por su mínimo) y el Buscador se queda con el resto, así la suma da
 siempre el área de trabajo y ninguna ventana se va de pantalla — en 1366 el editor pide 460 y el
 Buscador queda en 906.
+
+Acomodadas, quedan **acopladas** (`Views/SideBySideLink.cs`, [ADR-069](../DECISIONS.md#adr-069)): achicar una
+agranda la otra. Se sueltan al mover, maximizar, minimizar o cerrar cualquiera.
 
 **Dimensionado de `SearchWindow`/`DeckWindow`:** `Views/WindowSizingFix.cs` las acota al **área de
 trabajo** del monitor, en dos momentos que con `WindowStyle=None` fallaban por separado — al

@@ -258,7 +258,7 @@ el filtro y el `✓` del subtítulo. Una carta recortada no cubre slot ni suma a
   **Stats**. Colapsarlo esconde una sola cosa; antes se llevaba el selector de mazo también.
 - **Editor, panel derecho**: la **carta seleccionada**, sin pestañas, con sus **etiquetas** al pie
   (fuera del scroll del detalle, que es un control compartido con el Buscador y no sabe de mazos).
-- **Lado a lado** (botón de los dos paneles en la barra; estuvo brevemente en el menú `⋯`, ver
+- **Lado a lado** (botón de los dos paneles en esta barra y en la del Buscador; estuvo brevemente en el menú `⋯`, ver
   [ADR-052](../DECISIONS.md#adr-052)): acomoda Buscador y editor sobre el área de trabajo, 70 % / 30 %,
   con el editor en vista Lista y todo colapsado. Es el layout de armar — ver
   [ui.md](ui.md).

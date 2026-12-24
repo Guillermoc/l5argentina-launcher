@@ -542,6 +542,9 @@
                                     Style="{StaticResource GhostButton}" Height="26" FontSize="12"
                                     Padding="10,0" Margin="12,0,0,0" Click="DecksBtn_Click"
                                     ToolTip="{loc:Loc Search_OpenDecksTip}" />
+                            <Button Style="{StaticResource IconButton}" Margin="8,0,0,0" Content=""
+                                    ContentTemplate="{StaticResource SideBySideIcon}"
+                                    ToolTip="{loc:Loc Deck_SideBySideTip}" Click="SideBySide_Click" />
                         </StackPanel>
                     </Grid>
                 </Grid>

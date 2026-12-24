@@ -462,7 +462,7 @@
   <data name="Search_ZoomLarge" xml:space="preserve"><value>Grandes</value></data>
   <data name="Search_SortTip" xml:space="preserve"><value>Orden de los resultados. La flecha es parte de la opción: ↑ ascendente, ↓ descendente.</value></data>
   <data name="Pane_TooNarrow" xml:space="preserve"><value>La ventana es muy angosta para abrir los paneles: agrandala y vuelven a habilitarse</value></data>
-  <data name="Deck_SideBySideTip" xml:space="preserve"><value>Acomodar las ventanas para armar: el Buscador a la izquierda (70 %) y este editor a la derecha (30 %), en vista Lista y con los paneles cerrados</value></data>
+  <data name="Deck_SideBySideTip" xml:space="preserve"><value>Acomodar las ventanas para armar: el Buscador a la izquierda (70 %) y el editor de Mazos a la derecha (30 %). Si cambiás el tamaño de una, la otra la sigue; al mover una, se separan</value></data>
   <!-- ═══════ Ayuda: atajos de teclado y mouse ═══════ -->
   <data name="Help_Tip" xml:space="preserve"><value>Atajos de teclado y mouse</value></data>
   <data name="Help_ShortcutsTitle" xml:space="preserve"><value>Atajos</value></data>

@@ -229,12 +229,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   abre el menú.
 
 **Ventanas**
-- ⬜ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`, usuario, 2026-08-12;
-  triado el 2026-12-15). Alta. Hoy está solo en el editor (`src/Views/DeckWindow.xaml:275`, handler en
-  `DeckWindow.xaml.cs:627`), aunque acomoda las dos ventanas con
-  `SearchWindow.ApplySideBySideLayout()` (`SearchWindow.xaml.cs:553`): desde el Buscador no hay cómo
-  dispararlo. Es chico: el mismo botón y la misma llamada en la otra barra. Cruza con el lado a lado
-  acoplado (`gunso:T-60`, abajo).
+- ⏳ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`): acomoda ese Buscador y
+  abre el editor si estaba cerrado. Hecho el 2026-12-24; falta mirarlo en pantalla.
 - ✅ Mínimos bajados a 720×520 y **modo angosto**: bajo 1000 DIP los paneles laterales se cierran y
   los rieles se apagan.
 - ✅ Zoom en cuatro tamaños (`－`/`＋` y **Ctrl + rueda**) y previsualización con **Alt** en las
@@ -242,11 +238,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Botón `?` con el listado de atajos de teclado y mouse en ambas ventanas.
 - ✅ Segundo escalón de angostura: bajo 900 DIP se esconde lo accesorio de la barra, y los mínimos
   bajaron a 460 para que el 30 % del layout lado a lado entre sin irse de pantalla.
-- ⬜ **Lado a lado acoplado** (`gunso:T-60`, tester, 2026-11-30). Media, después de la próxima versión,
-  con un ADR. Hoy `⫞` pone las ventanas a 70 % / 30 % una vez y después cada una es libre: si se achica
-  el Buscador, el editor no lo sigue. Dos caminos: (a) en modo lado a lado, una ventana escucha el
-  cambio de tamaño de la otra y mantiene el borde pegado; (b) una sola ventana con divisor, que choca
-  con ADR-052.
+- ⏳ **Lado a lado acoplado** (`gunso:T-60`, [ADR-069](DECISIONS.md#adr-069)): al cambiar el tamaño de una
+  ventana la otra la sigue; al mover una, se separan. Hecho el 2026-12-24; falta probarlo con el mouse.
 - ⬜ Previsualización con Alt en la vista de **tabla** del Buscador (hoy solo en la grilla).
 
 **Launcher**

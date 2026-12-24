@@ -269,23 +269,10 @@
                                     Height="32" FontSize="14" Padding="14,0"
                                     Content="{loc:Loc Deck_OpenSearch}"
                                     ToolTip="{loc:Loc Deck_OpenSearchTip}" Click="OpenSearchBtn_Click" />
-                            <!-- El ícono se DIBUJA en vez de ser un glifo: ⫞ (U+2ADE) no está en
-                                 Segoe UI y caía a un fallback ilegible, y los bloques ▊▎ se fusionan
-                                 en una mancha. Dos rectángulos de anchos desiguales dibujan el 70/30
-                                 del reparto y no dependen de la cobertura de ninguna fuente. -->
                             <Button x:Name="SideBySideBtn" Style="{StaticResource IconButton}"
-                                    Margin="8,0,0,0" ToolTip="{loc:Loc Deck_SideBySideTip}"
-                                    Click="SideBySide_Click">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Width="10" Height="13" BorderThickness="1.4" CornerRadius="1.5"
-                                            BorderBrush="{Binding Foreground,
-                                                RelativeSource={RelativeSource AncestorType=Button}}" />
-                                    <Border Width="5" Height="13" Margin="2,0,0,0" BorderThickness="1.4"
-                                            CornerRadius="1.5"
-                                            BorderBrush="{Binding Foreground,
-                                                RelativeSource={RelativeSource AncestorType=Button}}" />
-                                </StackPanel>
-                            </Button>
+                                    Margin="8,0,0,0" ToolTip="{loc:Loc Deck_SideBySideTip}" Content=""
+                                    ContentTemplate="{StaticResource SideBySideIcon}"
+                                    Click="SideBySide_Click" />
                             <Button x:Name="DeckMenuBtn" Style="{StaticResource IconButton}"
                                     Margin="8,0,0,0" Content="⋯" FontSize="17"
                                     ToolTip="{loc:Loc Deck_MenuTip}" Click="DeckMenuBtn_Click" />

@@ -761,4 +761,17 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- Ícono de "lado a lado", compartido por las dos barras. Se DIBUJA en vez de ser un glifo:
+         ⫞ (U+2ADE) no está en Segoe UI y caía a un fallback ilegible, y los bloques ▊▎ se fusionan
+         en una mancha. Dos rectángulos de anchos desiguales dibujan el 70/30 del reparto y no
+         dependen de la cobertura de ninguna fuente. -->
+    <DataTemplate x:Key="SideBySideIcon">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="10" Height="13" BorderThickness="1.4" CornerRadius="1.5"
+                    BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <Border Width="5" Height="13" Margin="2,0,0,0" BorderThickness="1.4" CornerRadius="1.5"
+                    BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+        </StackPanel>
+    </DataTemplate>
 </ResourceDictionary>

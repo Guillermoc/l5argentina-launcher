@@ -452,6 +452,7 @@ namespace L5ArgentinaLauncher
 
             // ---------- Ubicación de la previsualización con Alt (el cursor nunca queda adentro) ----------
             RunHoverPreviewTests();
+            RunSideBySideTests();
 
             // ---------- Opcional: e2e con archivos REALES del bucket ----------
             // Se activa pasando L5A_SELFTEST_BUCKET=<carpeta con manifest.json + zips reales>.
@@ -1692,6 +1693,31 @@ namespace L5ArgentinaLauncher
                 "Reemplazada: adentro de favoritas y de un mazo se sigue viendo");
             Assert(new Services.Deck.DeckRepository(catalog).GetCardByName("Bayushi Saya")?.Id == "S1",
                 "Reemplazada: un mazo que la nombra la sigue encontrando");
+        }
+
+        /// <summary>Lado a lado acoplado (ADR-069): quién sigue a quién. Geometría pura, sin ventanas.</summary>
+        private static void RunSideBySideTests()
+        {
+            Line("");
+            Line("=== Lado a lado acoplado ===");
+            var l = new System.Windows.Rect(0, 0, 1000, 800);
+            var r = new System.Windows.Rect(1000, 0, 500, 800);
+            bool Follow(System.Windows.Rect l2, System.Windows.Rect r2, out System.Windows.Rect nl, out System.Windows.Rect nr) =>
+                Views.SideBySideLink.Follow(l, l2, r, r2, 460, 460, out nl, out nr);
+
+            Assert(Follow(new System.Windows.Rect(0, 0, 900, 800), r, out var nl1, out var nr1)
+                   && nr1.Left == 900 && nr1.Right == 1500 && nl1.Width == 900,
+                "Lado a lado: achicar el Buscador agranda el editor hasta el borde");
+            Assert(Follow(l, new System.Windows.Rect(800, 0, 700, 800), out var nl2, out var nr2)
+                   && nl2.Width == 800 && nr2.Left == 800,
+                "Lado a lado: agrandar el editor achica el Buscador");
+            Assert(Follow(new System.Windows.Rect(0, 0, 1200, 800), r, out _, out var nr3)
+                   && nr3.Width == 460 && nr3.Right == 1500,
+                "Lado a lado: ninguna baja de su mínimo ni se va de pantalla");
+            Assert(!Follow(new System.Windows.Rect(40, 0, 1000, 800), r, out _, out _),
+                "Lado a lado: mover una ventana las separa");
+            Assert(Follow(new System.Windows.Rect(0, 0, 1000, 700), r, out _, out var nr4) && nr4 == r,
+                "Lado a lado: cambiar solo el alto no toca a la otra");
         }
 
         /// <summary>

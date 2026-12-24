@@ -675,10 +675,19 @@ namespace L5ArgentinaLauncher.Views
         /// que importa acá es ver qué cartas tiene el mazo mientras se busca.
         /// Si no hay Buscador abierto, se abre uno.
         /// </summary>
-        private void SideBySide_Click(object sender, RoutedEventArgs e)
+        private void SideBySide_Click(object sender, RoutedEventArgs e) =>
+            ArrangeSideBySide(Application.Current.Windows.OfType<SearchWindow>().FirstOrDefault()
+                              ?? new SearchWindow(_catalog, _installPath));
+
+        /// <summary>Lo mismo, pedido desde un Buscador: usa ESE, y abre el editor si estaba cerrado.</summary>
+        public static void ArrangeWith(SearchWindow search, CardCatalog catalog, string installPath)
         {
-            var search = Application.Current.Windows.OfType<SearchWindow>().FirstOrDefault()
-                         ?? new SearchWindow(_catalog, _installPath);
+            Open(catalog, installPath);
+            _instance.ArrangeSideBySide(search);
+        }
+
+        private void ArrangeSideBySide(SearchWindow search)
+        {
             if (!search.IsVisible) search.Show();
 
             var area = SystemParameters.WorkArea;
@@ -705,6 +714,11 @@ namespace L5ArgentinaLauncher.Views
             SidePaneBtn.IsChecked = false;
             ApplyPanes();
             RebuildIfReady();
+
+            // Con las dos ya medidas, quedan acopladas por el borde del medio (ADR-069)
+            search.UpdateLayout();
+            UpdateLayout();
+            SideBySideLink.Couple(search, this);
 
             search.Activate();
         }

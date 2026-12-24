@@ -2198,3 +2198,20 @@ listas, y en Solo favoritas / Solo ocultas: ahí esconderla la haría parecer pe
 
 **Falta** (`gunso:SOUL-1`): avisar en el mazo que la carta fue reemplazada, y que las dos compartan el
 límite de copias.
+
+<a id="adr-069"></a>
+## ADR-069 — Lado a lado, las dos ventanas quedan pegadas por el borde
+
+**Fecha:** 2026-12-24 · **Estado:** vigente. Extiende [ADR-052](#adr-052).
+
+**El contexto.** `⫞` repartía la pantalla 70/30 una vez; si después se achicaba el Buscador, el editor no
+lo seguía y quedaba un hueco (`gunso:T-60`).
+
+**La decisión.** Después de `⫞`, cada ventana sigue el cambio de tamaño de la otra. Se separan al **mover**,
+maximizar, minimizar o cerrar cualquiera; `⫞` las vuelve a juntar. Ninguna baja de su mínimo: pasado ese
+punto se superponen.
+
+**Lo descartado.** Una sola ventana con divisor: choca con ADR-052, y hay quien usa dos monitores.
+
+**El detalle que muerde.** Al arrastrar el borde izquierdo, WPF avisa la posición antes que el tamaño. Por
+eso se evalúa diferido: en el momento, parecería un movimiento y las separaría.

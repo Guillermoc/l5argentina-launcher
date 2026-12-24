@@ -1283,6 +1283,10 @@ namespace L5ArgentinaLauncher.Views
 
         private void DecksBtn_Click(object sender, RoutedEventArgs e) => OpenDecks();
 
+        /// <summary>El mismo acomodo que ofrece el editor, desde acá (gunso:T-7).</summary>
+        private void SideBySide_Click(object sender, RoutedEventArgs e) =>
+            DeckWindow.ArrangeWith(this, _catalogRef, _installPathRef);
+
         /// <summary>Abre o trae al frente el editor, con el catálogo de esta ventana (el launcher
         /// puede haber descartado el suyo al bajar una base nueva).</summary>
         public void OpenDecks() =>
