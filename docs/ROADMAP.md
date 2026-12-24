@@ -266,14 +266,10 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   ([ADR-064](DECISIONS.md#adr-064)).
 - ✅ **"Descargar novedades (N)"** al lado del botón de packs: baja de una todos los pendientes, con
   confirmación y el total en MB ([ADR-065](DECISIONS.md#adr-065)).
-- ⬜ **El launcher se cierra al terminar el primer arranque** (v0.11.0). Prioridad Alta: es lo primero
-  que ve un usuario nuevo (`gunso:T-52`, 2026-11-29). Al tocar CONTINUAR guarda la configuración y la
-  base Original, pero se cierra en vez de abrir la ventana principal; al abrirlo de nuevo anda. Causa
-  probable, leyendo el código (no se depuró): `App.xaml.cs:58` abre `FirstRunWindow` con `ShowDialog()`
-  como única ventana y, con `ShutdownMode` por defecto (`OnLastWindowClose`), la app se cierra antes del
-  `new MainWindow(config).Show()`. Arreglo posible: `OnExplicitShutdown` durante el primer arranque y
-  `OnMainWindowClose` después de mostrar `MainWindow`. Sumar una prueba del primer arranque. **Al
-  publicar el arreglo, sacar el recuadro rojo del bug del instructivo del launcher en `web/recursos/`.**
+- ✅ **El launcher se cerraba al terminar el primer arranque** (v0.11.0, `gunso:T-52`), 2026-12-24, sin
+  publicar: la ventana de primer arranque era la única y, al cerrarla, WPF terminaba la app. Reproducido
+  y verificado con una instalación falsa. **Al publicar, sacar el recuadro rojo del bug del instructivo
+  del launcher en `web/recursos/`.**
 - ⬜ El aviso de novedades podría abrir el listado de packs con un click (hoy hay que ir al botón).
 - ⬜ Cancelar una descarga de packs a mitad de camino (ni el pack suelto ni la tanda tienen cómo).
 - ⬜ El zip del pack recomendado que dejaba JUGAR en `cache\` ya no se usa: limpiarlo. Verificado el

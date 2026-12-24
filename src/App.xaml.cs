@@ -55,6 +55,9 @@ namespace L5ArgentinaLauncher
             // capturar la base "Original" antes de tocar nada (spec §4.1.1, §7).
             if (!InstallationService.IsValidInstall(config.SunAndMoonPath))
             {
+                // La de primer arranque es la única ventana: con el cierre por defecto ("al cerrar la
+                // última"), la app terminaba al cerrarla, antes de abrir la principal (gunso:T-52).
+                ShutdownMode = ShutdownMode.OnExplicitShutdown;
                 var firstRun = new FirstRunWindow(config);
                 if (firstRun.ShowDialog() != true)
                 {
@@ -63,7 +66,10 @@ namespace L5ArgentinaLauncher
                 }
             }
 
-            new MainWindow(config).Show();
+            // Explícita: WPF toma como principal a la primera ventana creada, que fue la otra.
+            MainWindow = new MainWindow(config);
+            MainWindow.Show();
+            ShutdownMode = ShutdownMode.OnLastWindowClose;
         }
     }
 }
