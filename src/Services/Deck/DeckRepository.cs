@@ -99,6 +99,9 @@ namespace L5ArgentinaLauncher.Services.Deck
         public List<InitialHoldingSlot> RequiredSlots =>
             _catalog.InitialHoldingSlots.Where(s => s.Required).ToList();
 
+        /// <summary>Otro repositorio vacío con el mismo catálogo: para probar un import sin guardarlo.</summary>
+        internal DeckRepository Scratch() => new DeckRepository(_catalog);
+
         // ------------------------------------------------------------------ deck CRUD
 
         public IReadOnlyList<Models.Deck> Decks => _decks;

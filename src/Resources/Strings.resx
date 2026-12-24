@@ -367,11 +367,24 @@
   <data name="Deck_OpenSearchTip" xml:space="preserve"><value>Abre el Buscador para agregar cartas a este mazo</value></data>
   <data name="Deck_MenuTip" xml:space="preserve"><value>Renombrar, duplicar, compartir, importar, exportar, carpeta, eliminar</value></data>
   <data name="Deck_Import" xml:space="preserve"><value>Importar</value></data>
-  <data name="Deck_ImportTip" xml:space="preserve"><value>Importa el texto del portapapeles al mazo (formato de la app Android / export)</value></data>
+  <data name="Deck_ImportTip" xml:space="preserve"><value>Si copiaste un link de un mazo, te muestra qué trae y lo guarda aparte. Si copiaste un texto, suma esas cartas al mazo abierto.</value></data>
   <data name="Deck_Export" xml:space="preserve"><value>Exportar</value></data>
   <data name="Deck_ExportTip" xml:space="preserve"><value>Copia el mazo al portapapeles en el formato de la app Android</value></data>
   <data name="Deck_ImportMenu" xml:space="preserve"><value>Importar del portapapeles…</value></data>
   <data name="Deck_ExportMenu" xml:space="preserve"><value>Exportar al portapapeles</value></data>
+  <data name="Deck_LinkInvalid" xml:space="preserve"><value>Ese link no trae un mazo ni una lista, o llegó cortado. Copialo entero y probá de nuevo.</value></data>
+  <data name="Deck_ReceivedEmpty" xml:space="preserve"><value>No encontré ninguna carta en lo que copiaste.</value></data>
+  <data name="Deck_ReceivedDeck" xml:space="preserve"><value>Mazo recibido</value></data>
+  <data name="Deck_ReceivedList" xml:space="preserve"><value>Lista recibida</value></data>
+  <data name="Fmt_Received" xml:space="preserve"><value>{0}
+{1} cartas, {2} distintas</value></data>
+  <data name="Fmt_ReceivedMissing" xml:space="preserve"><value>No se van a guardar ({0}):</value></data>
+  <data name="Fmt_ReceivedOverLimit" xml:space="preserve"><value>Copias de más, que pasan el tope de su carta: {0}</value></data>
+  <data name="Deck_ReceivedPartial" xml:space="preserve"><value>Guardado, pero no entró todo.</value></data>
+  <data name="Deck_ReceivedHint" xml:space="preserve"><value>Se guarda aparte: no cambia nada de lo que ya tenés. Una lista lleva una sola copia de cada carta.</value></data>
+  <data name="Deck_SaveAsDeck" xml:space="preserve"><value>Guardar como mazo</value></data>
+  <data name="Deck_SaveAsList" xml:space="preserve"><value>Guardar como lista</value></data>
+  <data name="Fmt_ReceivedSaved" xml:space="preserve"><value>Guardado: {0}</value></data>
   <data name="Deck_ShareLinkMenu" xml:space="preserve"><value>Copiar link para compartir</value></data>
   <data name="Deck_ShareLinkTip" xml:space="preserve"><value>Copia un link que abre estas cartas en el buscador de l5argentina.com.ar. El que lo recibe no necesita instalar nada.</value></data>
   <data name="Deck_ShareLinkOk" xml:space="preserve"><value>Link copiado: pegalo en el chat</value></data>

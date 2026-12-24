@@ -158,6 +158,9 @@ namespace L5ArgentinaLauncher.Models
         public int Imported;
         public int NotFound;
         public List<string> NotFoundNames = new List<string>();
+
+        /// <summary>Copias que no entraron por pasar el tope de la carta. Solo lo llena <c>DeckLink.Fill</c>.</summary>
+        public int OverLimit;
     }
 
     /// <summary>

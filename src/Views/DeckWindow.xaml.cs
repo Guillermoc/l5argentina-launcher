@@ -743,7 +743,7 @@ namespace L5ArgentinaLauncher.Views
         {
             var deck = _selectedDeckId != null ? Repo.GetDeckById(_selectedDeckId) : null;
             var hasDeck = deck != null;
-            foreach (var btn in new[] { ImportBtn, ExportBtn, DuplicateBtn, RenameBtn, DeleteBtn })
+            foreach (var btn in new[] { ExportBtn, DuplicateBtn, RenameBtn, DeleteBtn })
                 btn.IsEnabled = hasDeck;
             ShareLinkBtn.IsEnabled = hasDeck && deck.Cards.Any(c => c.Quantity > 0);
             ClearTrimmedBtn.IsEnabled = hasDeck && deck.Type != DeckLibrary.ListType &&
@@ -2476,7 +2476,6 @@ namespace L5ArgentinaLauncher.Views
         private void ImportBtn_Click(object sender, RoutedEventArgs e)
         {
             DeckMenuPopup.IsOpen = false;
-            if (_selectedDeckId == null) return;
             string text = null;
             try { text = Clipboard.GetText(); } catch { }
             if (string.IsNullOrWhiteSpace(text))
@@ -2484,17 +2483,69 @@ namespace L5ArgentinaLauncher.Views
                 Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_ImportEmptyClipboard"));
                 return;
             }
+            // Un link crea un mazo o una lista nuevos, nunca toca el abierto. Un txt sin nada abierto, igual.
+            Services.Deck.SharedDeck shared;
+            if (Services.Deck.DeckLink.TryRead(text, out shared))
+            {
+                if (shared == null) Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_LinkInvalid"));
+                else ReceiveDeck(shared);
+                return;
+            }
+            if (_selectedDeckId == null)
+            {
+                ReceiveDeck(Services.Deck.DeckLink.FromText(text));
+                return;
+            }
             // el texto se adapta en el BORDE (prefijo de proxy fuera, "Nx" a "N"): ImportCards
             // porta el match exacto de nombre de la app y no se toca (ADR-023 / ADR-060)
             var result = Repo.ImportCards(_selectedDeckId, Services.Deck.SunAndMoonDeckFile.NormalizeForImport(text));
-            var message = Strings.Format("Fmt_DeckImportResult", result.Imported, result.NotFound);
-            if (result.NotFoundNames.Count > 0)
+            Dialogs.Info(this, Strings.Get("Deck_Import"),
+                Strings.Format("Fmt_DeckImportResult", result.Imported, result.NotFound) + MissingLines(result));
+        }
+
+        private static string MissingLines(ImportResult result)
+        {
+            var names = result.NotFoundNames.Take(10).ToList();
+            return string.Concat(names.Select(n => "\n" + n)) + (result.NotFoundNames.Count > names.Count ? "\n…" : "");
+        }
+
+        /// <summary>Lo que no entra, un párrafo por motivo.</summary>
+        private static string LeftOut(ImportResult result) =>
+            (result.NotFound > 0 ? "\n\n" + Strings.Format("Fmt_ReceivedMissing", result.NotFound) + MissingLines(result) : "") +
+            (result.OverLimit > 0 ? "\n\n" + Strings.Format("Fmt_ReceivedOverLimit", result.OverLimit) : "");
+
+        /// <summary>Muestra qué trae un mazo recibido y lo guarda como mazo o como lista, si se acepta.</summary>
+        private void ReceiveDeck(Services.Deck.SharedDeck shared)
+        {
+            // Se arma primero en un repositorio aparte: hasta que se acepta no se escribe nada
+            var scratch = Repo.Scratch();
+            var trialId = scratch.CreateDeck("", shared.IsList ? DeckLibrary.ListType : DeckLibrary.DeckType);
+            var trial = Services.Deck.DeckLink.Fill(scratch, trialId, shared);
+            if (trial.Imported == 0)
             {
-                var names = result.NotFoundNames.Take(10).ToList();
-                message += "\n" + string.Join("\n", names);
-                if (result.NotFoundNames.Count > names.Count) message += "\n…";
+                Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_ReceivedEmpty"));
+                return;
             }
-            Dialogs.Info(this, Strings.Get("Deck_Import"), message);
+
+            var name = shared.Name.Length > 0 ? shared.Name : Strings.Get(shared.IsList ? "Deck_ReceivedList" : "Deck_ReceivedDeck");
+            var message = Strings.Format("Fmt_Received", name, trial.Imported, scratch.GetDeckById(trialId).Cards.Count);
+            message += LeftOut(trial);
+            message += "\n\n" + Strings.Get("Deck_ReceivedHint");
+
+            var asDeck = Strings.Get("Deck_SaveAsDeck");
+            var asList = Strings.Get("Deck_SaveAsList");
+            var choice = Dialogs.Choose(this, Strings.Get("Deck_Import"), message,
+                shared.IsList ? asList : asDeck, shared.IsList ? asDeck : asList);
+            if (choice == null) return;
+
+            var saveAsList = shared.IsList == (choice == 0);
+            var id = saveAsList ? _library.CreateList(name) : _library.CreateDeck(name);
+            var result = Services.Deck.DeckLink.Fill(Repo, id, shared);
+            RefreshDeckList(id);
+            // Una lista guardada como mazo pasa por las reglas del mazo y puede perder cartas
+            if (result.NotFound > trial.NotFound || result.OverLimit > trial.OverLimit)
+                Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_ReceivedPartial") + LeftOut(result));
+            else ShowStatus(Strings.Format("Fmt_ReceivedSaved", Repo.GetDeckById(id).Name));
         }
 
         private void ExportBtn_Click(object sender, RoutedEventArgs e)

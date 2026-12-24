@@ -1334,6 +1334,30 @@ namespace L5ArgentinaLauncher
             var listLink = DeckLink.For(repo, build("list"));
             Assert(listLink.Contains("/cartas/?lista=") && !inflate(listLink).Contains("Proxy"), "Link: una lista va como lista y sin proxy");
 
+            // Leer uno recibido
+            Services.Deck.SharedDeck got;
+            repo.GetDeckById(deckId).Notes = "Probar con más eventos";
+            link = DeckLink.For(repo, deckId);
+            Assert(DeckLink.TryRead("Mirá este mazo:\r\n" + link + "\r\n", out got) && got != null && !got.IsList && got.Name == "Ninjas ñandú",
+                "Link recibido: se encuentra adentro de un mensaje, con su nombre");
+            var copyId = repo.CreateDeck("Copia", "deck");
+            var filled = DeckLink.Fill(repo, copyId, got);
+            Assert(filled.NotFound == 0 && repo.LinkText(copyId).Replace("Copia", "Ninjas ñandú") == read("mazo-link.txt"),
+                "Link recibido: guardado como mazo queda igual al original, con las notas");
+            Assert(DeckLink.TryRead(listLink, out got) && got.IsList, "Link recibido: una lista se reconoce como lista");
+            var listCopy = repo.CreateDeck("Copia", "list");
+            Assert(DeckLink.Fill(repo, listCopy, got).Imported == rows.Count &&
+                   repo.GetDeckById(listCopy).Cards.All(c => c.Quantity == 1), "Link recibido: como lista, una copia de cada carta");
+            Assert(DeckLink.TryRead(link.Substring(0, 300), out got) && got == null, "Link recibido: cortado se rechaza, no entra a medias");
+            Assert(DeckLink.TryRead("https://l5argentina.com.ar/cartas/?c=Samurai395", out got) && got == null,
+                "Link recibido: el de una carta no es un mazo");
+            Assert(!DeckLink.TryRead("# " + link + "\n3 Rout", out got) && !DeckLink.TryRead("https://otro.example/?mazo=abc", out got),
+                "Link recibido: un txt con un link en las notas sigue siendo un txt, y otro sitio no cuenta");
+            got = DeckLink.FromText("# Otro - (6) [2]\n5x Rout\nInventada");
+            filled = DeckLink.Fill(repo, repo.CreateDeck("Txt", "deck"), got);
+            Assert(got.Name == "Otro" && filled.Imported == 3 && filled.NotFoundNames.Single() == "Inventada" && filled.OverLimit == 2,
+                "Link recibido: lo que no existe y las copias de más se informan");
+
             var empty = repo.CreateDeck("Vacío", "deck");
             Assert(DeckLink.For(repo, empty) == null, "Link: sin cartas no hay link");
         }

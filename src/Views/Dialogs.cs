@@ -81,6 +81,32 @@ namespace L5ArgentinaLauncher.Views
             return dialog.ShowDialog() == true;
         }
 
+        /// <summary>
+        /// Elegir entre dos acciones, o cancelar. Devuelve 0 (la primera, que es el default), 1 o
+        /// null si se canceló.
+        /// </summary>
+        public static int? Choose(Window owner, string title, string message, string first, string second)
+        {
+            var body = new StackPanel();
+            body.Children.Add(Label(owner, message, wrap: true));
+
+            StackPanel buttons;
+            var dialog = Shell(owner, title, body, out buttons);
+            dialog.MaxWidth = 560; // tres botones no entran en el ancho de los otros
+            int? choice = null;
+            var options = new[] { Action(owner, first, isDefault: true), Action(owner, second, isDefault: false) };
+            for (var i = 0; i < options.Length; i++)
+            {
+                var index = i;
+                options[i].Margin = new Thickness(i == 0 ? 0 : 8, 0, 0, 0);
+                options[i].Click += (s, e) => { choice = index; dialog.DialogResult = true; };
+                buttons.Children.Add(options[i]);
+            }
+            buttons.Children.Add(Cancel(owner, Strings.Get("Deck_PromptCancel")));
+            dialog.ShowDialog();
+            return choice;
+        }
+
         /// <summary>Aviso de un solo botón (resultado de importar, portapapeles vacío…).</summary>
         public static void Info(Window owner, string title, string message)
         {
