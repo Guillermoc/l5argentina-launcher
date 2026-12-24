@@ -24,7 +24,7 @@ dotnet build src/L5ArgentinaLauncher.csproj -c Release    # exe único en src/bi
   `ZipUtil`/`ImagePackService`/`CatalogStore` (`ZipArchive`, `ZipFile`). Si aparece un `CS1069` o un
   `CS0012` hablando de un ensamblado "reenviado", es esto: se agrega la fachada, no se cambia el
   código.
-- **Costura.Fody** embebe los DLLs → un solo `.exe` (~7 MB). Se distribuye **solo el exe**; los
+- **Costura.Fody** embebe los DLLs → un solo `.exe` (~8 MB, sin comprimir: ADR-073). Se distribuye **solo el exe**; los
   `.dll`/`.pdb`/`.exe.config` que quedan al lado no hacen falta ([ADR-003](../DECISIONS.md#adr-003)).
 - `nuget.config` (raíz) fija nuget.org explícitamente porque el config global de la máquina de dev
   estaba vacío.
@@ -84,7 +84,7 @@ sin fallar (aparece `SKIP` en el reporte) — al validar un cambio, verificar qu
 
 ### Costo y cadencia
 
-Medido en la máquina de dev: build Debug incremental ≈ **1 s**, selftest ≈ **3 s**, reporte de ~180
+Medido en la máquina de dev: build Debug incremental ≈ **1 s**, selftest ≈ **3 s** (solo existe en Debug: un Release con `--selftest` abre la ventana normal, con la configuración real), reporte de ~180
 líneas. El costo no es el reloj sino el ida y vuelta repetido: por eso la verificación se agrupa al
 cierre de un desarrollo en vez de correrse después de cada edición.
 

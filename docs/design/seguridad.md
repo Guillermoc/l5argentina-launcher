@@ -48,7 +48,8 @@ datos de forma coherente y visible; no permite mezclar.
 `<base>-<versión><ext>`, y la versión viene del manifest del pool. `LauncherEngine.CatalogLocalPath`
 solo acepta versiones `[0-9A-Za-z._-]+` sin `..`, extensiones alfanuméricas y una ruta resuelta que
 quede dentro de la carpeta. Lo que no cumple **se saltea** (ni se baja ni cuenta como pendiente) y el
-resto del catálogo sigue. (`gunso:T-48`)
+resto del catálogo sigue. (`gunso:T-48`) El zip de un pack de imágenes pasa por lo mismo
+(`PackZipPath`, con el id y la versión): si no cumple, no se baja y se avisa.
 
 **Protección zip-slip.** Al extraer un pack, por cada entrada se resuelve la ruta destino final y se
 verifica que caiga **dentro** de `<SunAndMoon>\images\` antes de escribir; se rechazan `..\`, rutas

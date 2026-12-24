@@ -528,9 +528,13 @@ namespace L5ArgentinaLauncher
             }
         }
 
-        private void UpdateLinkButton_Click(object sender, RoutedEventArgs e)
+        private void UpdateLinkButton_Click(object sender, RoutedEventArgs e) => OpenInBrowser(AppConstants.ReleasesPageUrl);
+
+        private void TournamentsButton_Click(object sender, RoutedEventArgs e) => OpenInBrowser(AppConstants.TournamentsUrl);
+
+        private static void OpenInBrowser(string url)
         {
-            try { Process.Start(new ProcessStartInfo(AppConstants.ReleasesPageUrl) { UseShellExecute = true }); }
+            try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
             catch { /* navegador no disponible */ }
         }
 

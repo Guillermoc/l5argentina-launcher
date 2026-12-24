@@ -13,6 +13,9 @@
     <Product>L5Argentina Launcher</Product>
     <Company>L5Argentina</Company>
     <AssemblyTitle>L5Argentina Launcher</AssemblyTitle>
+    <Description>Launcher de L5Argentina para Sun and Moon: base de cartas, imágenes, buscador y mazos</Description>
+    <Copyright>L5Argentina</Copyright>
+    <NeutralLanguage>es-AR</NeutralLanguage>
     <!-- net48 needs binding redirects for the System.Text.Json dependency chain.
          Costura also resolves embedded assemblies at runtime; both together keep the
          single-exe working. -->

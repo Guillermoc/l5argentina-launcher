@@ -2247,3 +2247,32 @@ reglas ni caché. El dominio propio es `cdn.l5argentina.com.ar`.
 **Por qué no se cambian los manifests.** La 0.11.0 rechaza toda URL que no sea del host de su manifest: con
 las URLs nuevas se quedaría sin catálogo y sin packs. Mientras esté en uso, los manifests siguen igual y
 `r2.dev` sigue prendido.
+
+<a id="adr-072"></a>
+## ADR-072 — Torneos: un botón que abre la web, sin noticias adentro del launcher
+
+**Fecha:** 2026-12-24 · **Estado:** vigente. Reemplaza al placeholder de Noticias.
+
+**La decisión.** La pantalla inicial tiene una sección *Torneos* con un botón que abre
+`l5argentina.com.ar/torneos/` en el navegador. La URL va fija en el exe, como la de las releases.
+
+**Por qué.** La web ya tiene los torneos al día, y nadie iba a escribir lo mismo dos veces. La app los trae
+adentro para que se lean sin conexión; en la PC no hace falta.
+
+**Lo descartado.** El borrador de noticias en Markdown con su sección `news` en el manifest
+(`functional/noticias-v2-borrador.md`), y los paquetes web de la app, que piden un WebView. `NewsService` y
+`NewsEntry` quedan en el código sin uso.
+
+<a id="adr-073"></a>
+## ADR-073 — El exe lleva las DLLs sin comprimir
+
+**Fecha:** 2026-12-24 · **Estado:** vigente (SEC-6). Ajusta [ADR-003](#adr-003).
+
+**La decisión.** `<Costura DisableCompression="true" />`, y el exe completa sus metadatos (descripción,
+copyright, idioma). Pasa de 7,5 a 8,3 MB.
+
+**Por qué.** Defender marcó la 0.11.0 en la PC de un usuario por heurística (`Bearfoos.A!ml`). Un exe sin
+firmar que trae DLLs comprimidas y las abre en memoria se parece a un empaquetador de malware.
+
+**Lo que no se sabe.** Si alcanza. Medido el 2026-12-24 con las firmas del 23/12, Defender no marca ni el
+exe comprimido ni el nuevo, así que la prueba no los distingue. No saca el aviso de SmartScreen.

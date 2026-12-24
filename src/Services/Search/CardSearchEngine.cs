@@ -56,23 +56,42 @@ namespace L5ArgentinaLauncher.Services.Search
             return Sort(result, c).ToList();
         }
 
-        // "Experienced", "Experienced 2 Moto Chaozhu" y también "Isawa Nakamuro Experienced 2"
-        // (impresa en ese orden). "Soul of X Experienced" no: habla de la carta original.
-        private static readonly Regex ExperiencedFamilyRe = new Regex(
-            @"\|(?:Experienced[^|]*|(?!Soul of )[^|]* Experienced(?: \d+)?)\|", RegexOptions.IgnoreCase);
+        /// <summary>
+        /// Familias: DB junta las variantes de cada una en una sola opción del filtro (familyOf de
+        /// derive.mjs), así que esa opción tiene que encontrarlas a todas. Las mismas están en la app y
+        /// en la web, y las cuidan los casos compartidos (gunso:BUSQ-1). "Experienced" también con el
+        /// nombre adelante ("Isawa Nakamuro Experienced 2"), pero "Soul of X Experienced" habla de la
+        /// carta original.
+        /// </summary>
+        private static readonly Dictionary<string, Regex> Families =
+            new Dictionary<string, Regex>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "Experienced", FamilyRe(@"\|(?:Experienced[^|]*|(?!Soul of )[^|]* Experienced(?: \d+)?)\|") },
+                { "Soul of", FamilyRe(@"\|Soul of ") },
+                { "Favored of", FamilyRe(@"\|Favored of ") },
+                { "Scion of", FamilyRe(@"\|Scion of ") },
+                { "The Masked", FamilyRe(@"\|The Masked ") },
+                { "Advisor to", FamilyRe(@"\|Advisor to | Champion's Advisor\|") },
+                { "Dark", FamilyRe(@"\|Dark (?!Virtue\||Oracle\|)") },
+            };
+
+        private static Regex FamilyRe(string pattern) =>
+            new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>Keyword exacta entre pipes, o cualquiera de su familia.</summary>
+        private static bool HasKeyword(Card card, string kw) =>
+            Families.TryGetValue(kw, out var family)
+                ? card.Keywords != null && family.IsMatch(card.Keywords)
+                : LikeContains(card.Keywords, "|" + kw + "|");
 
         /// <summary>
-        /// Keyword exacta, salvo "Experienced" y "Soul of": DB junta las variantes de cada una en esa
-        /// sola opción del filtro (familyOf de derive.mjs), así que acá encuentran a toda la familia.
+        /// En el subtítulo, la palabra completa: "Will" no encuentra "Breaker of Wills". Una familia es
+        /// una opción del filtro, no una palabra: no se busca ahí.
         /// </summary>
-        private static bool HasKeyword(Card card, string kw)
-        {
-            if (string.Equals(kw, "Experienced", StringComparison.OrdinalIgnoreCase))
-                return card.Keywords != null && ExperiencedFamilyRe.IsMatch(card.Keywords);
-            if (string.Equals(kw, "Soul of", StringComparison.OrdinalIgnoreCase))
-                return LikeContains(card.Keywords, "|Soul of ");
-            return LikeContains(card.Keywords, "|" + kw + "|");
-        }
+        private static bool InSubtitle(Card card, string kw) =>
+            card.Subtitle != null && !Families.ContainsKey(kw)
+            && LikeContains(NormalizeTextForWordSearch(card.Subtitle),
+                            " " + NormalizeTextForWordSearch(kw).Trim() + " ");
 
         private bool Matches(Card card, CardSearchCriteria c, UserCardData user)
         {
@@ -93,7 +112,7 @@ namespace L5ArgentinaLauncher.Services.Search
                 bool KwMatch(string kw) =>
                     HasKeyword(card, kw)
                     || (c.IncludeActionKeywords && LikeContains(card.ActionKeywords, "|" + kw + "|"))
-                    || (c.IncludeSubtitleKeywords && LikeContains(card.Subtitle, kw)); // ⚠️ substring sin pipes
+                    || (c.IncludeSubtitleKeywords && InSubtitle(card, kw));
 
                 var ok = c.KeywordMatchAll ? c.Keywords.All(KwMatch) : c.Keywords.Any(KwMatch);
                 if (!ok) return false;
