@@ -67,11 +67,15 @@ namespace L5ArgentinaLauncher.Services.Search
                         }
                     }
                 }
-                foreach (var k in AsArray(filters?["keywords"]))
-                {
-                    var code = Str(k?["code"]);
-                    if (code != null) catalog.KeywordCodes.Add(code);
-                }
+                // Primero las frecuentes y después el resto, cada grupo alfabético. La cantidad y el
+                // umbral los pone DB (gunso:KW-1); un filters anterior no los trae y queda alfabético.
+                var over = Num(filters?["keywordsFrequentOver"]) ?? int.MaxValue;
+                catalog.KeywordCodes.AddRange(AsArray(filters?["keywords"])
+                    .Select(k => new { Code = Str(k?["code"]), Cards = Num(k?["cards"]) ?? 0 })
+                    .Where(k => k.Code != null)
+                    .OrderBy(k => k.Cards > over ? 0 : 1)
+                    .ThenBy(k => k.Code, StringComparer.OrdinalIgnoreCase)
+                    .Select(k => k.Code));
             }
 
             // ----- rules.json: mapa título → regla (para preferredPrinting en el import) -----
@@ -450,6 +454,8 @@ namespace L5ArgentinaLauncher.Services.Search
             node is JsonArray arr ? arr.Where(n => n != null) : Enumerable.Empty<JsonNode>();
 
         /// <summary>String laxo: valores no-string (número/bool) se leen como su texto crudo.</summary>
+        private static int? Num(JsonNode node) => int.TryParse(Str(node), out var n) ? n : (int?)null;
+
         private static string Str(JsonNode node)
         {
             if (node is JsonValue v)

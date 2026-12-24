@@ -9,6 +9,7 @@ y con Sun and Moon.
 |---|---|
 | [manifest.example.json](manifest.example.json) | Ejemplo real del `manifest.json` del bucket, con hashes de verdad. |
 | Manifest del pool | Documentado abajo; no tiene archivo de ejemplo propio (hay una copia en `../../../tests/fixtures/buscador/data/manifest-production-2026-07-06.json`). |
+| [catalogo.md](catalogo.md) | Qué puede cambiar en `cards_db`, `rules` y `filters` sin romper el estado del usuario ni a un launcher ya instalado. |
 | [formato-txt-sun-and-moon.md](formato-txt-sun-and-moon.md) | El `.txt` de la carpeta `Decks\` del juego: gramática de la línea, proxies, ediciones, cantidades y las trampas del parser (leído del `Assembly-CSharp.dll`), lo que escribe el launcher, y el **otro** formato de texto de un mazo — el del portapapeles, que es el de la app Android y no acepta lo mismo. |
 
 ---

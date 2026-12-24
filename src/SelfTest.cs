@@ -1671,6 +1671,14 @@ namespace L5ArgentinaLauncher
                    == "inexp,soul", "Experienced: excluirla saca a toda la familia");
             Assert(Ids(new Services.Search.CardSearchCriteria { Keywords = new List<string> { "Experienced 2" } })
                    == "exp2", "Experienced: las demás keywords siguen siendo exactas");
+
+            // Orden de las sugerencias (gunso:KW-1): el umbral lo dice DB, no el launcher
+            string Order(string extra, string counts) => string.Join(",", Services.Search.CatalogImporter.Import("[]", null,
+                "{" + extra + "\"keywords\":[" + string.Join(",", counts.Split(',').Select(k =>
+                    "{\"code\":\"" + k.Split(':')[0] + "\",\"cards\":" + k.Split(':')[1] + "}")) + "]}").KeywordCodes);
+            Assert(Order("\"keywordsFrequentOver\":5,", "Zombie:90,actor:5,Bushi:6,Advisor:1") == "Bushi,Zombie,actor,Advisor"
+                   && Order("", "Zombie:90,actor:5,Bushi:6") == "actor,Bushi,Zombie",
+                "Keywords: primero las más usadas; sin umbral, todo alfabético");
         }
 
         /// <summary>Un MRP con otro nombre ("Soul of") se comporta como cualquier MRP (ADR-068).</summary>

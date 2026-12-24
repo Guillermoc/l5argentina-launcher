@@ -172,6 +172,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el
   archivo: no hay nada que corregir acá. Al tester le alcanza con refrescar (2026-12-24).
+- ✅ **Las sugerencias de keywords, primero las más usadas** (`gunso:KW-1`, paso 4), 2026-12-24, sin
+  publicar. La cantidad y el umbral vienen de `filters.json`: con el publicado sigue siendo alfabético.
 - ⏳ Contador de cartas en el selector de conjunto. Hecho el 2026-12-24; falta mirarlo.
 - ⏳ Renombrar una lista desde el selector de conjunto del Buscador. Hecho el 2026-12-24; falta mirarlo.
 - ⏳ `Ctrl+click` agrega también desde la vista de tabla, además del doble click
@@ -274,8 +276,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 **Estado del usuario**
 - ✅ Las favoritas y ocultas que la base nueva no trae **se conservan** en `usercards.json` y el Buscador lo
   avisa al abrir; antes se perdían al guardar ([ADR-044](DECISIONS.md#adr-044)). 2026-12-24, sin publicar.
-- ⬜ Escribir el contrato del `cards_db.json` en `technical/contratos/` (qué puede cambiar entre
-  versiones sin romper el estado del usuario: los `id` sí, los **nombres no**).
+- ✅ Contrato del `cards_db` y del `filters`: [catalogo.md](technical/contratos/catalogo.md) (2026-12-24).
 
 **URLs / operación**
 - ⬜ `DefaultManifestUrl` apunta al subdominio `r2.dev` del bucket: pasarlo a un dominio propio. Cruza

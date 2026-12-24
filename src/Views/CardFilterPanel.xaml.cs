@@ -89,7 +89,7 @@ namespace L5ArgentinaLauncher.Views
             BuildSetChecks(catalog);
             BuildStatsRows();
 
-            _allKwCodes = catalog.KeywordCodes.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
+            _allKwCodes = catalog.KeywordCodes; // ya viene ordenado: las más usadas primero
             KwCombo.ItemsSource = _allKwCodes;
             NegKwCombo.ItemsSource = _allKwCodes;
             // Autocomplete estilo app: matching por "contiene" mientras se tipea
