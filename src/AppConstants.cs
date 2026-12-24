@@ -42,6 +42,10 @@ namespace L5ArgentinaLauncher
         // como ReleasesPageUrl: del ayuda_reglas.json salen solo la ruta y el ancla, nunca el host.
         public const string RulesSiteBaseUrl = "https://l5argentina.com.ar";
 
+        // Los torneos se miran en la web, no adentro del launcher (nunca un WebView). HARDCODEADA como
+        // ReleasesPageUrl.
+        public const string TournamentsUrl = "https://l5argentina.com.ar/torneos/";
+
         // ----- Rutas de estado/caché del usuario (spec §13) -----
 
         /// <summary>

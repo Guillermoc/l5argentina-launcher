@@ -191,14 +191,19 @@
                         </Grid>
                     </Border>
 
-                    <!-- Noticias (placeholder v2) -->
+                    <!-- Torneos: un botón que abre la web -->
                     <TextBlock Text="{loc:Loc Section_News}" Style="{StaticResource SectionHeader}" Margin="0,20,0,8" />
                     <Border Background="#55241409" CornerRadius="9">
-                        <Grid>
-                            <Rectangle RadiusX="9" RadiusY="9" Fill="Transparent" Stroke="{StaticResource GoldDim}"
-                                       StrokeThickness="1.2" StrokeDashArray="5 4" />
-                            <TextBlock x:Name="NewsPlaceholder" Style="{StaticResource Body}" Margin="18,16"
-                                       Text="{loc:Loc News_Placeholder}" />
+                        <Grid Margin="18,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       Margin="0,0,14,0" Text="{loc:Loc News_Body}" />
+                            <Button x:Name="TournamentsButton" Grid.Column="1" Content="{loc:Loc Btn_Tournaments}"
+                                    Style="{StaticResource GhostButton}" Height="32" FontSize="15"
+                                    ToolTip="{loc:Loc Btn_TournamentsTip}" Click="TournamentsButton_Click" />
                         </Grid>
                     </Border>
                 </StackPanel>

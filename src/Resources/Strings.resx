@@ -41,8 +41,10 @@
   <data name="Card_OriginalDesc" xml:space="preserve"><value>Base Kamisasori sin nuestras modificaciones</value></data>
   <data name="Card_OriginalStatusDefault" xml:space="preserve"><value>Respaldo local del primer arranque</value></data>
   <data name="Label_ImagePacks" xml:space="preserve"><value>Imágenes de cartas:</value></data>
-  <data name="Section_News" xml:space="preserve"><value>Noticias y torneos</value></data>
-  <data name="News_Placeholder" xml:space="preserve"><value>Próximamente: novedades de la comunidad e info de torneos.</value></data>
+  <data name="Section_News" xml:space="preserve"><value>Torneos</value></data>
+  <data name="News_Body" xml:space="preserve"><value>Fechas, reglas e historia de cada torneo, en la web.</value></data>
+  <data name="Btn_Tournaments" xml:space="preserve"><value>Ver torneos</value></data>
+  <data name="Btn_TournamentsTip" xml:space="preserve"><value>Abre l5argentina.com.ar en el navegador</value></data>
   <data name="Btn_Play" xml:space="preserve"><value>JUGAR</value></data>
   <data name="Status_Initializing" xml:space="preserve"><value>Inicializando…</value></data>
   <data name="Value_Dash" xml:space="preserve"><value>—</value></data>
