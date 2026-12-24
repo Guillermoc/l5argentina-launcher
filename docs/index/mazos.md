@@ -263,8 +263,9 @@ el filtro y el `✓` del subtítulo. Una carta recortada no cubre slot ni suma a
   con el editor en vista Lista y todo colapsado. Es el layout de armar — ver
   [ui.md](ui.md).
 - **Vista Grilla**: mismos cuatro tamaños de celda que el Buscador (`－`/`＋` o **Ctrl + rueda**) y la
-  misma previsualización con **Alt**. Click derecho abre el menú de la carta (etiquetas + copiar el
-  arte, [ADR-057](../DECISIONS.md#adr-057)). Las miniaturas salen del mismo
+  misma previsualización con **Alt**. Click derecho abre el menú de la carta (copiar el arte,
+  favorita, ocultar, quitar, oro y etiquetas, [ADR-057](../DECISIONS.md#adr-057)). Una carta **reemplazada**
+  por su MRP lleva el aviso con un click para cambiarla ([ADR-070](../DECISIONS.md#adr-070)). Las miniaturas salen del mismo
   `GridCell` que el Buscador, así que comparte su caché y su cola de decodificación
   ([ADR-053](../DECISIONS.md#adr-053)) — y compartía también su defecto. En el tamaño más chico los
   `−`/`+`/`✕` no entran y queda solo la cantidad, que es lo único que no se deduce mirando la carta;

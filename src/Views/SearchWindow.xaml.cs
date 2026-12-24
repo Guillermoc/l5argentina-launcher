@@ -134,7 +134,8 @@ namespace L5ArgentinaLauncher.Views
             _library = DeckLibrary.GetOrLoad(catalog, installPath);
             // después del library: la migración v1 de usercards.json necesita el catálogo para
             // traducir ids a nombres, y la carpeta Lists para volcar ahí las listas viejas
-            _store = UserCardDataStore.Load(_library);
+            _store = UserCardDataStore.Shared(_library);
+            _store.Changed += OnUserCardsChanged;
 
             Title = Strings.Format("Fmt_SearchWindowTitle", catalog.CardsVersion ?? "?");
 
@@ -211,6 +212,7 @@ namespace L5ArgentinaLauncher.Views
                 _library.ActiveListChanged -= OnActiveListChanged;
                 _library.Repo.DeckListChanged -= OnDeckListChanged;
                 _library.Repo.DeckChanged -= OnDeckContentChanged;
+                _store.Changed -= OnUserCardsChanged;
             };
 
             // el conjunto activo arranca en la lista que quedó activa la última vez
@@ -268,13 +270,7 @@ namespace L5ArgentinaLauncher.Views
             if (_initializing) return;
 
             _lastCriteria = BuildCriteria();
-            // El conjunto activo se materializa acá, en la copia que va al motor: para el motor
-            // sigue siendo "una lista con estos ids" (lo que verifican los golden), venga de una
-            // lista, de un mazo o de las favoritas.
-            var user = _lastCriteria.ListId == null
-                ? _store.Data
-                : _store.Data.WithList(_lastCriteria.ListId, ActiveSetCardIds());
-            _results = _engine.Search(_lastCriteria, user);
+            _results = _engine.Search(_lastCriteria, CurrentUserData());
 
             var selectedId = (ResultsList.SelectedItem as Card)?.Id ?? _selectedCell?.Card.Id;
             ResultsList.ItemsSource = _results;
@@ -294,6 +290,15 @@ namespace L5ArgentinaLauncher.Views
                 }
             }
         }
+
+        /// <summary>
+        /// El conjunto activo se materializa acá, en la copia que va al motor: para el motor sigue
+        /// siendo "una lista con estos ids" (lo que verifican los golden), venga de una lista, de un
+        /// mazo o de las favoritas.
+        /// </summary>
+        private UserCardData CurrentUserData() => _lastCriteria.ListId == null
+            ? _store.Data
+            : _store.Data.WithList(_lastCriteria.ListId, ActiveSetCardIds());
 
         /// <summary>
         /// El criteria que va al motor: lo del panel compartido (Filters.Fill) más lo que solo
@@ -1253,7 +1258,7 @@ namespace L5ArgentinaLauncher.Views
                         ShowDeckFeedback(Strings.Get("Deck_AddBanned"), error: true);
                         break;
                     case AddCardResultKind.LimitReached:
-                        ShowDeckFeedback(Strings.Format("Fmt_DeckLimit", result.Max), error: true);
+                        ShowDeckFeedback(DeckWindow.LimitMessage(result), error: true);
                         break;
                     case AddCardResultKind.SlotAlreadyCovered:
                         ShowDeckFeedback(Strings.Get("Deck_AddSlotCovered"), error: true);
@@ -1478,26 +1483,26 @@ namespace L5ArgentinaLauncher.Views
 
         private void ToggleFavorite(Card card)
         {
-            if (card == null) return;
-            _store.ToggleFavorite(card.Id);
-            UpdateDetailActions();
-            RefreshCellStates();
-            // Solo si el filtro depende de esto: recalcular siempre reconstruía la grilla y la
-            // movía de lugar con cada ★ (gunso:T-63).
-            if (QuickFavBtn.IsChecked == true) RecomputeInPlace();
+            if (card != null) _store.ToggleFavorite(card.Id);
         }
 
         private void ToggleHidden(Card card)
         {
-            if (card == null) return;
-            _store.ToggleHidden(card.Id);
+            if (card != null) _store.ToggleHidden(card.Id);
+        }
+
+        /// <summary>
+        /// Cambió una favorita o una oculta, acá o en otra ventana. Solo se recalcula si el resultado
+        /// cambia: hacerlo siempre reconstruía la grilla y la movía de lugar con cada ★ (gunso:T-63).
+        /// </summary>
+        private void OnUserCardsChanged()
+        {
             UpdateDetailActions();
             RefreshCellStates();
-            // Por default las ocultas desaparecen del resultado. Con "Ver ocultas" y sin filtrar por
-            // ellas, ocultar una carta no cambia la lista.
-            if (_lastCriteria == null || !_lastCriteria.IncludeHidden || _lastCriteria.OnlyHidden
-                || (QuickListBtn.IsChecked == true && _activeSet?.Kind == SetKind.Hidden))
-                RecomputeInPlace();
+            if (_lastCriteria == null) return;
+            var before = _results.Select(c => c.Id);
+            var after = _engine.Search(_lastCriteria, CurrentUserData()).Select(c => c.Id);
+            if (!before.SequenceEqual(after)) RecomputeInPlace();
         }
 
         /// <summary>

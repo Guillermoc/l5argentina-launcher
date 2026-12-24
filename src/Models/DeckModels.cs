@@ -141,13 +141,15 @@ namespace L5ArgentinaLauncher.Models
         public AddCardResultKind Kind;
         /// <summary>Solo para LimitReached: el máximo alcanzado.</summary>
         public int Max;
+        /// <summary>Solo para LimitReached: con qué otra carta comparte el tope (un MRP con otro nombre).</summary>
+        public string SharedWith;
 
         public static readonly AddCardResult Success = new AddCardResult { Kind = AddCardResultKind.Success };
         public static readonly AddCardResult Banned = new AddCardResult { Kind = AddCardResultKind.Banned };
         public static readonly AddCardResult NoActiveDeck = new AddCardResult { Kind = AddCardResultKind.NoActiveDeck };
         public static readonly AddCardResult SlotAlreadyCovered = new AddCardResult { Kind = AddCardResultKind.SlotAlreadyCovered };
-        public static AddCardResult LimitReached(int max) =>
-            new AddCardResult { Kind = AddCardResultKind.LimitReached, Max = max };
+        public static AddCardResult LimitReached(int max, string sharedWith = null) =>
+            new AddCardResult { Kind = AddCardResultKind.LimitReached, Max = max, SharedWith = sharedWith };
     }
 
     /// <summary>Resultado de ImportCards (port de ImportResult.kt).</summary>

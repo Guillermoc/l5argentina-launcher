@@ -181,7 +181,8 @@ namespace L5ArgentinaLauncher.Views
             _engine = new CardSearchEngine(catalog);
             // después del library, como en el Buscador: la migración v1 de usercards.json necesita
             // el catálogo para traducir ids a nombres
-            _store = UserCardDataStore.Load(_library);
+            _store = UserCardDataStore.Shared(_library);
+            _store.Changed += RebuildIfReady; // los filtros de carta miran favoritas y ocultas
 
             // Mismo panel que el Buscador, sobre las cartas del mazo (ADR-058). Arranca plegado:
             // acá comparte lugar con los filtros del mazo y las etiquetas.
@@ -249,6 +250,7 @@ namespace L5ArgentinaLauncher.Views
                 _library.Repo.DeckListChanged -= OnDeckListChanged;
                 _library.ActiveDeckChanged -= OnActiveDeckChanged;
                 _library.ActiveListChanged -= OnActiveDeckChanged;
+                _store.Changed -= RebuildIfReady;
             };
 
             RefreshDeckList(_library.ActiveDeckId ?? Repo.Decks.FirstOrDefault()?.Id);
@@ -1248,7 +1250,14 @@ namespace L5ArgentinaLauncher.Views
                 DockPanel.SetDock(marks, Dock.Left);
                 dock.Children.Add(marks);
             }
-            dock.Children.Add(name);
+            // Debajo del nombre y no al lado: en el 30 % del lado a lado no entraría.
+            var replaced = ReplacedMark(deck, card, null);
+            if (replaced == null) dock.Children.Add(name);
+            else dock.Children.Add(new StackPanel
+            {
+                VerticalAlignment = VerticalAlignment.Center,
+                Children = { name, replaced },
+            });
 
             row.Child = dock;
             return row;
@@ -1337,6 +1346,19 @@ namespace L5ArgentinaLauncher.Views
                     VerticalAlignment = VerticalAlignment.Top,
                     Margin = new Thickness(5),
                     Child = marks,
+                });
+
+            var replaced = ReplacedMark(deck, card, Strings.Get("Deck_ReplacedShort"));
+            if (replaced != null)
+                imgHost.Children.Add(new Border
+                {
+                    Background = new SolidColorBrush(Color.FromArgb(0xE0, 0x14, 0x0A, 0x05)),
+                    CornerRadius = new CornerRadius(6),
+                    Padding = new Thickness(6, 2, 6, 3),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    Margin = new Thickness(4, 0, 4, 6),
+                    Child = replaced,
                 });
 
             // Ajuste de oro (ADR-059): pastilla discreta contra el borde derecho y a media altura.
@@ -1745,6 +1767,20 @@ namespace L5ArgentinaLauncher.Views
                 ShowStatus(ok ? Strings.Format("Fmt_CopiedImage", card.Name)
                               : Strings.Get("Detail_CopyImageFail"));
             }));
+            if (CanSwap(card, out var current))
+                CardMenuItems.Children.Add(MenuRow(Strings.Format("Fmt_DeckSwap", current.Name),
+                                                   () => SwapReplaced(deck, card)));
+            CardMenuItems.Children.Add(MenuSeparator());
+
+            // Lo de la carta en general, igual que en el Buscador (gunso:T-2)
+            CardMenuItems.Children.Add(MenuRow(
+                Strings.Get(_store.Data.Favorites.Contains(card.Id) ? "Deck_MenuUnfavorite" : "Deck_MenuFavorite"),
+                () => _store.ToggleFavorite(card.Id)));
+            CardMenuItems.Children.Add(MenuRow(
+                Strings.Get(_store.Data.Hidden.Contains(card.Id) ? "Deck_MenuUnhide" : "Deck_MenuHide"),
+                () => _store.ToggleHidden(card.Id)));
+            CardMenuItems.Children.Add(MenuRow(Strings.Get("Deck_RemoveEntryTip"),
+                () => Repo.DeleteCardEntry(deck.Id, card.Id), error: true));
             CardMenuItems.Children.Add(MenuSeparator());
 
             if (deck.GoldAdjustOn)
@@ -1764,6 +1800,41 @@ namespace L5ArgentinaLauncher.Views
             }
             CardMenuItems.Children.Add(MenuRow(Strings.Get("Deck_NewTagChip"), () => CreateTagFor(card.Id)));
             CardMenuPopup.IsOpen = true;
+        }
+
+        // ------------------------------------------------------------------ reemplazadas (ADR-070)
+
+        private bool CanSwap(Card card, out Card current)
+        {
+            current = Repo.ReplacementOf(card);
+            return current != null && !current.Banned;
+        }
+
+        private void SwapReplaced(Models.Deck deck, Card card)
+        {
+            var current = Repo.SwapReplaced(deck.Id, card.Id);
+            if (current == null) return;
+            SelectCard(current);
+            ShowStatus(Strings.Format("Fmt_DeckSwapped", card.Name, current.Name));
+        }
+
+        /// <summary>El aviso de una carta reemplazada: se lee cuál es la nueva, y un click la cambia.</summary>
+        private TextBlock ReplacedMark(Models.Deck deck, Card card, string text)
+        {
+            if (!CanSwap(card, out var current)) return null;
+            var mark = new TextBlock
+            {
+                Text = text ?? Strings.Format("Fmt_DeckReplacedTag", current.Name),
+                FontFamily = (FontFamily)FindResource("BodyFont"),
+                FontSize = 11,
+                Foreground = (Brush)FindResource("Gold"),
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Cursor = Cursors.Hand,
+                ToolTip = Strings.Format("Fmt_DeckReplacedTip", current.Name),
+            };
+            mark.MouseLeftButtonUp += (s, e) => { e.Handled = true; SwapReplaced(deck, card); };
+            return mark;
         }
 
         private Rectangle MenuSeparator() => new Rectangle
@@ -2162,11 +2233,16 @@ namespace L5ArgentinaLauncher.Views
             switch (result.Kind)
             {
                 case AddCardResultKind.Banned: ShowStatus(Strings.Get("Deck_AddBanned")); break;
-                case AddCardResultKind.LimitReached: ShowStatus(Strings.Format("Fmt_DeckLimit", result.Max)); break;
+                case AddCardResultKind.LimitReached: ShowStatus(LimitMessage(result)); break;
                 case AddCardResultKind.SlotAlreadyCovered: ShowStatus(Strings.Get("Deck_AddSlotCovered")); break;
                 case AddCardResultKind.NoActiveDeck: ShowStatus(Strings.Get("Deck_AddNotFound")); break;
             }
         }
+
+        /// <summary>El tope, y con quién lo comparte si la que lo llena es la otra versión de la carta.</summary>
+        internal static string LimitMessage(AddCardResult result) => result.SharedWith == null
+            ? Strings.Format("Fmt_DeckLimit", result.Max)
+            : Strings.Format("Fmt_DeckLimitShared", result.Max, result.SharedWith);
 
         private void ShowStatus(string message)
         {

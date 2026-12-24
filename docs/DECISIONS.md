@@ -2215,3 +2215,17 @@ punto se superponen.
 
 **El detalle que muerde.** Al arrastrar el borde izquierdo, WPF avisa la posición antes que el tamaño. Por
 eso se evalúa diferido: en el momento, parecería un movimiento y las separaría.
+
+<a id="adr-070"></a>
+## ADR-070 — En el mazo, una carta reemplazada avisa y se cambia con un click
+
+**Fecha:** 2026-12-24 · **Estado:** vigente (`gunso:SOUL-1`). Completa [ADR-068](#adr-068).
+
+**La decisión.**
+- La fila (y la celda) de una carta reemplazada dice cuál es la nueva; un click la cambia y se lleva las
+  copias, el lugar, las etiquetas y el ajuste de oro.
+- Las dos versiones **comparten el tope de copias**, al agregar y al importar: son la misma carta.
+- **No se cambia sola.** El `.txt` es del usuario y lo lee el juego: el launcher avisa, no lo reescribe.
+
+**Lo que se acepta.** Un mazo ya guardado con las dos versiones por encima del tope se carga igual; el tope
+frena recién al agregar.

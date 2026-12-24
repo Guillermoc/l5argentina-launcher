@@ -165,8 +165,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   variantes en una sola opción y el motor la buscaba exacta.
 - ✅ **Las "Soul of" se agrupan con su original** (`gunso:SOUL-1`, [ADR-068](DECISIONS.md#adr-068)),
   2026-12-24, sin publicar. Necesita una `cards_db` con `replacedBy`: con la actual no cambia nada.
-- ⬜ **Mazos con una carta reemplazada** (`gunso:SOUL-1`): avisar cuál la reemplaza y ofrecer el cambio, y
-  que las dos compartan el límite de copias.
+- ⏳ **Mazos con una carta reemplazada** (`gunso:SOUL-1`, [ADR-070](DECISIONS.md#adr-070)): el editor dice
+  cuál la reemplaza y un click la cambia; las dos comparten el tope de copias. Hecho el 2026-12-24; falta
+  mirarlo en pantalla, y necesita la `cards_db` con `replacedBy`.
 - ✅ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1):
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el
@@ -223,10 +224,11 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⬜ Favoritas y ocultas **dentro** del editor. Hoy se filtran desde el Buscador y se copian a una
   lista con `⎘`; editarlas ahí adentro pediría una capa de indirección sobre todo `DeckWindow` para
   algo que no es un archivo.
-- ⬜ **Menú contextual en el editor de mazos** (`gunso:T-2`, Guillermo, 2026-08-12; triado el
-  2026-12-15). Media. Click derecho sobre las cartas del editor con copiar y las opciones de la carta
-  en general. En el Buscador el click derecho ya copia el arte: decidir si el editor hace lo mismo o
-  abre el menú.
+- ⏳ **Menú contextual en el editor de mazos** (`gunso:T-2`): al que ya había (copiar el arte, oro,
+  etiquetas) se suman favorita, ocultar, quitar del mazo y cambiar una reemplazada. En el Buscador el click
+  derecho sigue copiando el arte. Hecho el 2026-12-24; falta mirarlo en pantalla.
+- ✅ **Las favoritas de una ventana ya no pisan las de otra**, 2026-12-24, sin publicar: cada ventana tenía
+  su copia y guardaba el archivo entero.
 
 **Ventanas**
 - ⏳ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`): acomoda ese Buscador y

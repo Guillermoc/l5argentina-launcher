@@ -1693,6 +1693,29 @@ namespace L5ArgentinaLauncher
                 "Reemplazada: adentro de favoritas y de un mazo se sigue viendo");
             Assert(new Services.Deck.DeckRepository(catalog).GetCardByName("Bayushi Saya")?.Id == "S1",
                 "Reemplazada: un mazo que la nombra la sigue encontrando");
+
+            // En el mazo son la misma carta: comparten tope, y el cambio se lleva todo (ADR-070)
+            var repo = new Services.Deck.DeckRepository(catalog);
+            var deckId = repo.CreateDeck("Reemplazadas");
+            var deck = repo.GetDeckById(deckId);
+            repo.AddCard(deckId, "S1"); repo.AddCard(deckId, "S1"); repo.AddCard(deckId, "I1");
+            var full = repo.AddCard(deckId, "I1");
+            Assert(full.Kind == Models.AddCardResultKind.LimitReached && full.SharedWith == "Bayushi Saya"
+                   && repo.AddCard(deckId, "S1").SharedWith == "Bayushi Shizuka",
+                "Reemplazada: las dos versiones comparten el tope de copias, y el aviso dice con cuál");
+            Services.Deck.DeckTags.Add(deck, "pila");
+            Services.Deck.DeckTags.Set(deck, "S1", "pila", true);
+            Services.Deck.DeckGold.Set(deck, "S1", 2);
+            var swapped = repo.SwapReplaced(deckId, "S1");
+            Assert(swapped?.Id == "I1" && deck.Cards.Count == 1 && deck.Cards[0].Quantity == 3
+                   && Services.Deck.DeckTags.Has(deck, "I1", "pila")
+                   && Services.Deck.DeckGold.OverrideOf(deck, "I1") == 2 && !deck.CardTags.ContainsKey("S1"),
+                "Reemplazada: el cambio suma las copias y se lleva etiquetas y ajuste de oro");
+            Assert(repo.SwapReplaced(deckId, "I1") == null && repo.SwapReplaced(deckId, "S2") == null,
+                "Reemplazada: una carta vigente no tiene por qué cambiarse");
+            var imported = repo.CreateDeck("Importado");
+            repo.ImportCards(imported, "3 Bayushi Saya\n3 Bayushi Shizuka");
+            Assert(repo.TotalCardCount(imported) == 3, "Reemplazada: al importar también comparten el tope");
         }
 
         /// <summary>Lado a lado acoplado (ADR-069): quién sigue a quién. Geometría pura, sin ventanas.</summary>

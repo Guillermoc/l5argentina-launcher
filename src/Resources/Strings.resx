@@ -331,6 +331,16 @@
   <data name="Deck_NoSelection" xml:space="preserve"><value>No hay mazo activo — elegí uno en la ventana de Mazos</value></data>
   <data name="Deck_AddBanned" xml:space="preserve"><value>Baneada: no se puede agregar</value></data>
   <data name="Fmt_DeckLimit" xml:space="preserve"><value>Tope de copias alcanzado ({0})</value></data>
+  <data name="Fmt_DeckLimitShared" xml:space="preserve"><value>Tope de copias alcanzado ({0}), contando las de {1}: es la misma carta</value></data>
+  <data name="Fmt_DeckReplacedTag" xml:space="preserve"><value>la reemplaza {0}</value></data>
+  <data name="Deck_ReplacedShort" xml:space="preserve"><value>reemplazada</value></data>
+  <data name="Fmt_DeckReplacedTip" xml:space="preserve"><value>{0} es la versión nueva de esta carta. Click para cambiarla: pasan las copias, las etiquetas y el ajuste de oro</value></data>
+  <data name="Fmt_DeckSwap" xml:space="preserve"><value>⇄  Cambiar por {0}</value></data>
+  <data name="Fmt_DeckSwapped" xml:space="preserve"><value>{0} se cambió por {1}</value></data>
+  <data name="Deck_MenuFavorite" xml:space="preserve"><value>☆  Marcar favorita</value></data>
+  <data name="Deck_MenuUnfavorite" xml:space="preserve"><value>★  Quitar de favoritas</value></data>
+  <data name="Deck_MenuHide" xml:space="preserve"><value>⊘  Ocultar en el Buscador</value></data>
+  <data name="Deck_MenuUnhide" xml:space="preserve"><value>⊙  Volver a mostrar en el Buscador</value></data>
   <data name="Deck_AddSlotCovered" xml:space="preserve"><value>Ese slot de holding inicial ya está cubierto</value></data>
   <data name="Deck_AddNotFound" xml:space="preserve"><value>Carta o mazo inexistente</value></data>
   <data name="Fmt_DeckAdded" xml:space="preserve"><value>{0} → agregada ({1})</value></data>

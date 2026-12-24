@@ -44,6 +44,26 @@ namespace L5ArgentinaLauncher.Services.Search
 
         public UserCardData Data { get; } = new UserCardData();
 
+        /// <summary>Cambió una favorita o una oculta: hay que redibujar en todas las ventanas.</summary>
+        public event Action Changed;
+
+        private static DeckLibrary _sharedFor;
+        private static UserCardDataStore _shared;
+
+        /// <summary>
+        /// El almacén de las ventanas, uno solo por biblioteca. Con uno por ventana, cada una
+        /// guardaba el archivo entero desde su copia y pisaba lo marcado en la otra.
+        /// </summary>
+        public static UserCardDataStore Shared(DeckLibrary library)
+        {
+            if (_shared == null || !ReferenceEquals(_sharedFor, library))
+            {
+                _shared = Load(library);
+                _sharedFor = library;
+            }
+            return _shared;
+        }
+
         private UserCardDataStore(DeckRepository repo)
         {
             _repo = repo;
@@ -164,6 +184,7 @@ namespace L5ArgentinaLauncher.Services.Search
             var added = Data.Favorites.Add(cardId);
             if (!added) Data.Favorites.Remove(cardId);
             Save();
+            Changed?.Invoke();
             return added;
         }
 
@@ -173,6 +194,7 @@ namespace L5ArgentinaLauncher.Services.Search
             var added = Data.Hidden.Add(cardId);
             if (!added) Data.Hidden.Remove(cardId);
             Save();
+            Changed?.Invoke();
             return added;
         }
     }

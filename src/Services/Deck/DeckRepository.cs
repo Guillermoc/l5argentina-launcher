@@ -214,12 +214,56 @@ namespace L5ArgentinaLauncher.Services.Deck
             var maxCopies = deck.Type == "list" ? 1 : card.MaxCopies;
             var existing = GetDeckCard(deckId, cardId);
             var current = existing?.Quantity ?? 0;
-            if (current >= maxCopies) return AddCardResult.LimitReached(maxCopies);
+            var twin = deck.Type == "list" ? null : OtherVersion(deck, card);
+            if (current + (twin?.Quantity ?? 0) >= maxCopies)
+                return AddCardResult.LimitReached(maxCopies, twin == null ? null : GetCardById(twin.CardId)?.Name);
 
             var sortOrder = existing == null ? MaxCardSortOrder(deck) + 1 : existing.SortOrder;
             Upsert(deck, cardId, current + 1, sortOrder);
             DeckChanged?.Invoke(deck);
             return AddCardResult.Success;
+        }
+
+        // ------------------------------------------------------------------ reemplazadas (ADR-070)
+
+        /// <summary>La carta que hoy reemplaza a esta (un MRP con otro nombre), o null.</summary>
+        public Card ReplacementOf(Card card) =>
+            card?.ReplacedBy == null ? null : GetCardById(card.ReplacedBy);
+
+        /// <summary>
+        /// Las copias que el mazo tiene de la otra versión de esta carta: son la misma, así que
+        /// comparten el tope. Null si no hay ninguna que se juegue.
+        /// </summary>
+        private DeckCardEntry OtherVersion(Models.Deck deck, Card card)
+        {
+            var family = card.ReplacedBy ?? card.Id;
+            return deck.Cards.FirstOrDefault(e =>
+                e.Quantity > 0 && e.CardId != card.Id && (GetCardById(e.CardId)?.ReplacedBy ?? e.CardId) == family);
+        }
+
+        /// <summary>
+        /// Cambia una carta reemplazada por la nueva: pasa las copias (sin exceder el tope), el lugar,
+        /// las etiquetas y el ajuste de oro puesto a mano. Devuelve la nueva, o null si no hay cambio.
+        /// </summary>
+        public Card SwapReplaced(string deckId, string cardId)
+        {
+            var deck = GetDeckById(deckId);
+            var old = GetDeckCard(deckId, cardId);
+            var current = ReplacementOf(GetCardById(cardId));
+            if (deck == null || old == null || current == null || current.Banned) return null;
+
+            var existing = GetDeckCard(deckId, current.Id);
+            var max = deck.Type == "list" ? 1 : current.MaxCopies;
+            Upsert(deck, current.Id, Math.Min(max, old.Quantity + (existing?.Quantity ?? 0)),
+                   existing?.SortOrder ?? old.SortOrder);
+            foreach (var tag in DeckTags.Of(deck, cardId)) DeckTags.Set(deck, current.Id, tag, true);
+            if (DeckGold.OverrideOf(deck, cardId) is int gold && !DeckGold.HasOverride(deck, current.Id))
+                DeckGold.Set(deck, current.Id, gold);
+            deck.Cards.Remove(old);
+            DeckTags.Prune(deck);
+            DeckGold.Prune(deck);
+            DeckChanged?.Invoke(deck);
+            return current;
         }
 
         /// <summary>
@@ -398,7 +442,8 @@ namespace L5ArgentinaLauncher.Services.Deck
                 var maxCopies = isList ? 1 : card.MaxCopies;
                 var existing = GetDeckCard(deckId, card.Id);
                 var current = existing?.Quantity ?? 0;
-                var allowed = Math.Min(qty, maxCopies - current);
+                var twin = isList ? 0 : OtherVersion(deck, card)?.Quantity ?? 0;
+                var allowed = Math.Min(qty, maxCopies - current - twin);
 
                 if (allowed > 0)
                 {
