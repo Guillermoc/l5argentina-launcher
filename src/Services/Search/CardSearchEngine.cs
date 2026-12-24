@@ -62,19 +62,30 @@ namespace L5ArgentinaLauncher.Services.Search
             @"\|(?:Experienced[^|]*|(?!Soul of )[^|]* Experienced(?: \d+)?)\|", RegexOptions.IgnoreCase);
 
         /// <summary>
-        /// Keyword exacta, salvo "Experienced": DB junta sus variantes en esa sola opción del filtro
-        /// (familyOf de derive.mjs), así que acá tiene que encontrar a toda la familia.
+        /// Keyword exacta, salvo "Experienced" y "Soul of": DB junta las variantes de cada una en esa
+        /// sola opción del filtro (familyOf de derive.mjs), así que acá encuentran a toda la familia.
         /// </summary>
-        private static bool HasKeyword(Card card, string kw) =>
-            string.Equals(kw, "Experienced", StringComparison.OrdinalIgnoreCase)
-                ? card.Keywords != null && ExperiencedFamilyRe.IsMatch(card.Keywords)
-                : LikeContains(card.Keywords, "|" + kw + "|");
+        private static bool HasKeyword(Card card, string kw)
+        {
+            if (string.Equals(kw, "Experienced", StringComparison.OrdinalIgnoreCase))
+                return card.Keywords != null && ExperiencedFamilyRe.IsMatch(card.Keywords);
+            if (string.Equals(kw, "Soul of", StringComparison.OrdinalIgnoreCase))
+                return LikeContains(card.Keywords, "|Soul of ");
+            return LikeContains(card.Keywords, "|" + kw + "|");
+        }
 
         private bool Matches(Card card, CardSearchCriteria c, UserCardData user)
         {
-            // Nombre: AND de substrings por palabra
-            foreach (var word in SplitWords(c.Name))
-                if (!LikeContains(card.Name, word)) return false;
+            // Reemplazada por un MRP con otro nombre: se muestra la nueva (ADR-068). Salvo adentro de
+            // lo que el usuario armó con ella (un mazo, una lista, sus favoritas u ocultas), donde
+            // no verla la haría parecer perdida.
+            if (card.ReplacedBy != null && !c.IncludeReplaced
+                && c.ListId == null && !c.OnlyFavorites && !c.OnlyHidden) return false;
+
+            // Nombre: AND de substrings por palabra, sobre el nombre o alguno de los anteriores
+            var words = SplitWords(c.Name).ToList();
+            bool NameMatch(string name) => words.All(word => LikeContains(name, word));
+            if (!NameMatch(card.Name) && !card.FormerNames.Any(NameMatch)) return false;
 
             // Keywords positivas: AND/OR según keywordMatchAll
             if (c.Keywords.Count > 0)

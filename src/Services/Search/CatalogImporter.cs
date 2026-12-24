@@ -91,8 +91,39 @@ namespace L5ArgentinaLauncher.Services.Search
             // ----- applyRules (reset + apply): el estado final del sync real es este -----
             ApplyRules(catalog.Cards, rulesJson);
 
+            MergeReplacedCards(catalog.Cards);
+
             return catalog;
         }
+
+        /// <summary>
+        /// Un MRP con otro nombre ("Soul of") es la misma carta: la versión nueva suma las ediciones,
+        /// formatos e impresiones de la que reemplaza, igual que las trae de fábrica una carta
+        /// reimpresa con su nombre (ADR-068). Los stats y el texto son siempre los de la nueva.
+        /// </summary>
+        private static void MergeReplacedCards(List<Card> cards)
+        {
+            var byId = new Dictionary<string, Card>(StringComparer.Ordinal);
+            foreach (var c in cards)
+                if (c.Id != null && !byId.ContainsKey(c.Id)) byId[c.Id] = c;
+
+            foreach (var old in cards.Where(c => c.ReplacedBy != null))
+            {
+                // un vínculo roto o en cadena no puede hacer desaparecer la carta
+                if (!byId.TryGetValue(old.ReplacedBy, out var current) || current.ReplacedBy != null)
+                {
+                    old.ReplacedBy = null;
+                    continue;
+                }
+                current.Sets = MergePipe(current.Sets, old.Sets);
+                current.Legality = MergePipe(current.Legality, old.Legality);
+                current.PrintingImages = MergePipe(current.PrintingImages, old.PrintingImages);
+                if (old.Name != null) current.FormerNames.Add(old.Name);
+            }
+        }
+
+        private static string MergePipe(string a, string b) => SerializeList(
+            CardSearchEngine.SplitPipe(a).Concat(CardSearchEngine.SplitPipe(b)).Distinct().ToList());
 
         // ------------------------------------------------------------------ cards
 
@@ -188,6 +219,7 @@ namespace L5ArgentinaLauncher.Services.Search
                     InitialHoldingSlot = initialHoldingSlot,
                     Subtitle = ExtractSubtitle(name),
                     ActionKeywords = ExtractActionKeywords(text, allLegalities),
+                    ReplacedBy = Str(obj["replacedBy"]),
                     NormalizedText = CardSearchEngine.NormalizeTextForWordSearch(text),
                 };
             }

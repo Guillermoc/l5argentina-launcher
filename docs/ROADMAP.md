@@ -162,8 +162,11 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   keywords, texto y flavor se seleccionan y copian (`Views/SelectableText.cs`). Hecho el 2026-12-24;
   falta probarlo a mano.
 - ✅ **La keyword `Experienced` encuentra a toda su familia** (2026-12-24, sin publicar): DB junta las
-  variantes en una sola opción y el motor la buscaba exacta. `Soul of` tiene el mismo problema y se
-  resuelve aparte, con `gunso:SOUL-1`.
+  variantes en una sola opción y el motor la buscaba exacta.
+- ✅ **Las "Soul of" se agrupan con su original** (`gunso:SOUL-1`, [ADR-068](DECISIONS.md#adr-068)),
+  2026-12-24, sin publicar. Necesita una `cards_db` con `replacedBy`: con la actual no cambia nada.
+- ⬜ **Mazos con una carta reemplazada** (`gunso:SOUL-1`): avisar cuál la reemplaza y ofrecer el cambio, y
+  que las dos compartan el límite de copias.
 - ✅ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1):
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el

@@ -55,7 +55,7 @@ memoria, nunca se escribe a disco, así que no choca con [ADR-044](../DECISIONS.
 ## Funcionalidad hoy
 
 **Búsqueda y filtros** — nombre y texto de carta; keywords incluir/excluir (exactas, salvo
-`Experienced`, que abarca todas sus variantes: `CardSearchEngine.HasKeyword`) con autocomplete
+`Experienced` y `Soul of`, que abarcan todas sus variantes: `CardSearchEngine.HasKeyword`) con autocomplete
 ("contiene", OrdinalIgnoreCase; flechas recorren, Enter o Tab confirman, Escape cierra sin elegir); tipo, clan, designador, stats, edición
 (agrupada por arcos), rareza, baneadas; quick filters (solo favoritas / ver ocultas / solo ocultas /
 solo lista). Los filtros **aplican en vivo**, sin modal ni botón Aplicar.
@@ -103,6 +103,11 @@ filtrando (`"hida" · personality/holding · Cangrejo · F≥5 · incl. baneadas
 completo. Es el `summaryOf` de la app, y acá pesa **más**: el panel de filtros colapsa
 ([ADR-035](../DECISIONS.md#adr-035)), así que sin esto se puede quedar filtrando sin ninguna señal
 de por qué.
+
+**Cartas reemplazadas** ([ADR-068](../DECISIONS.md#adr-068)) — un MRP con otro nombre ("Soul of") se agrupa
+como cualquier MRP: sale la más nueva, con las ediciones e impresiones de la vieja
+(`CatalogImporter.MergeReplacedCards`, campo `replacedBy` de DB). La vieja solo se ve en mazos, listas,
+favoritas y ocultas.
 
 **Barra de acciones por celda** — `−`/`+` contra el mazo activo (con feedback del `AddCardResult`),
 `★` favorita, `⊘` ocultar, `≡` lista activa; badge con la cantidad en el mazo ("2/3") y marca `★`

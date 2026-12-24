@@ -444,6 +444,7 @@ namespace L5ArgentinaLauncher
             // ---------- Edición e id de impresión derivados del path de imagen ----------
             RunDesignatorIconTests();
             RunExperiencedFamilyTests();
+            RunReplacedCardTests();
             RunPrintingIdTests();
 
             // ---------- Exportación a PDF: geometría de la hoja y estructura del archivo ----------
@@ -1644,6 +1645,53 @@ namespace L5ArgentinaLauncher
                    == "inexp,soul", "Experienced: excluirla saca a toda la familia");
             Assert(Ids(new Services.Search.CardSearchCriteria { Keywords = new List<string> { "Experienced 2" } })
                    == "exp2", "Experienced: las demás keywords siguen siendo exactas");
+        }
+
+        /// <summary>Un MRP con otro nombre ("Soul of") se comporta como cualquier MRP (ADR-068).</summary>
+        private static void RunReplacedCardTests()
+        {
+            Line("");
+            Line("=== Cartas reemplazadas (Soul of) ===");
+
+            string CardJson(string id, string name, string cost, string edition, string extra) =>
+                "{\"id\":\"" + id + "\",\"name\":\"" + name + "\",\"type\":\"personality\",\"cost\":\"" + cost +
+                "\"," + extra + "\"printings\":[{\"id\":\"" + id + "\",\"edition\":\"" + edition +
+                "\",\"image\":\"images/cards/" + edition + "/" + id + ".jpg\",\"legalities\":[\"" +
+                edition.ToLowerInvariant() + "\"],\"current\":true}]}";
+            var catalog = Services.Search.CatalogImporter.Import("[" + string.Join(",",
+                CardJson("S1", "Bayushi Saya", "7", "Samurai", "\"replacedBy\":\"I1\","),
+                CardJson("I1", "Bayushi Shizuka", "5", "Ivory", "\"keywords\":[\"Soul of Bayushi Saya\"],"),
+                CardJson("S2", "Rota", "3", "Samurai", "\"replacedBy\":\"no-existe\",")) + "]", null, null);
+            var engine = new Services.Search.CardSearchEngine(catalog);
+            var user = new Services.Search.UserCardData();
+            string Ids(Services.Search.CardSearchCriteria c) => string.Join(",",
+                engine.Search(c, user).Select(x => x.Id));
+            string Prints(Services.Search.CardSearchCriteria c) => string.Join(",", engine
+                .ExpandForDisplay(engine.Search(c, user), c, true)
+                .Select(v => v.Card.Id + ":" + Services.Search.CardSearchEngine.PrintingIdOf(v.ImagePath)));
+            Services.Search.CardSearchCriteria Set(string s) =>
+                new Services.Search.CardSearchCriteria { Sets = new List<string> { s } };
+
+            Assert(Ids(new Services.Search.CardSearchCriteria()) == "I1,S2",
+                "Reemplazada: sale solo la más nueva, y un vínculo roto no esconde la carta");
+            Assert(Ids(Set("Samurai")) == "I1,S2", "Reemplazada: por la edición vieja sale la nueva");
+            Assert(Prints(Set("Samurai")) == "I1:S1,S2:S2" && Prints(Set("Ivory")) == "I1:I1",
+                "Reemplazada: con todas las impresiones se ve la de la edición filtrada");
+            Assert(Prints(new Services.Search.CardSearchCriteria { Name = "saya" }).Split(',').Length == 2
+                   && Ids(new Services.Search.CardSearchCriteria { Name = "saya" }) == "I1",
+                "Reemplazada: el nombre viejo encuentra la nueva, con sus dos impresiones");
+            Assert(Ids(new Services.Search.CardSearchCriteria { CostMin = 7 }) == ""
+                   && Ids(new Services.Search.CardSearchCriteria { CostMin = 5, CostMax = 5 }) == "I1",
+                "Reemplazada: los stats que cuentan son los de la nueva");
+            Assert(Ids(new Services.Search.CardSearchCriteria { Keywords = new List<string> { "Soul of" } }) == "I1",
+                "Soul of: la opción del filtro encuentra a toda la familia");
+
+            user.Favorites.Add("S1");
+            Assert(Ids(new Services.Search.CardSearchCriteria { OnlyFavorites = true }) == "S1"
+                   && Ids(new Services.Search.CardSearchCriteria { IncludeReplaced = true }) == "S1,I1,S2",
+                "Reemplazada: adentro de favoritas y de un mazo se sigue viendo");
+            Assert(new Services.Deck.DeckRepository(catalog).GetCardByName("Bayushi Saya")?.Id == "S1",
+                "Reemplazada: un mazo que la nombra la sigue encontrando");
         }
 
         /// <summary>

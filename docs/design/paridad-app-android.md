@@ -81,6 +81,7 @@ mazo inexistente" ([ADR-027](../DECISIONS.md#adr-027)).
 | "Solo ocultas" no resetea los demás filtros | Buscador | La app sí lo hace; acá sorprende |
 | `SortField` con TYPE/CLAN/RARITY/HONOR_REQ/FOCUS | Buscador | Orden por cabecera de tabla; sin goldens ([ADR-030](../DECISIONS.md#adr-030)) |
 | La keyword `Experienced` encuentra a toda su familia (`Experienced 2`, `Experienced 2 Moto Chaozhu`…) | Buscador | DB junta las variantes en esa sola opción; buscada exacta, como en la app, faltaban 175 cartas. La app tiene que copiarlo |
+| "Soul of" agrupada con su original: sale solo la más nueva, y la opción `Soul of` encuentra a la familia | Buscador | Es un MRP con otro nombre ([ADR-068](../DECISIONS.md#adr-068)). La app tiene que copiarlo |
 | Duplicar mazo | Editor | Pedido frecuente, sale gratis ([ADR-029](../DECISIONS.md#adr-029)) |
 | Sin gracia de 2,5 s al llegar a 0 | Editor | Patrón táctil para no re-tocar un botón chico; el recorte sí está ([ADR-046](../DECISIONS.md#adr-046)) |
 | "Recortadas" arranca visible; en la app se ocultan | Editor | Sin la gracia de 2,5 s, esconder la carta en el instante en que la recortás deja al usuario sin ver lo que hizo ([ADR-046](../DECISIONS.md#adr-046)) |

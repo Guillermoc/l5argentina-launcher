@@ -51,6 +51,16 @@ namespace L5ArgentinaLauncher.Models
         public string ActionKeywords { get; set; }  // pipe
 
         /// <summary>
+        /// Id de la versión más nueva, si esta carta tiene un MRP con otro nombre (una "Soul of").
+        /// Sigue en el catálogo para los mazos que la nombran, pero el Buscador muestra la nueva
+        /// (ADR-068). null en casi todas.
+        /// </summary>
+        public string ReplacedBy { get; set; }
+
+        /// <summary>Nombres de las versiones anteriores: también se la encuentra por ellos.</summary>
+        public List<string> FormerNames { get; } = new List<string>();
+
+        /// <summary>
         /// Texto pre-normalizado para el filtro de palabra completa: ' ' + text con la
         /// puntuación/tags reemplazados por espacio + ' ' (SPEC-BUSQUEDA-TEXTO.md §4b).
         /// null si Text es null (la carta queda excluida del filtro, igual que en SQL).

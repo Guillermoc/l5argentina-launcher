@@ -86,6 +86,11 @@ namespace L5ArgentinaLauncher.Services.Search
 
         // Quick filters (datos de usuario; sin UI en el launcher por ahora — los usa el selftest)
         [JsonPropertyName("onlyFavorites")] public bool OnlyFavorites { get; set; }
+        /// <summary>
+        /// Incluir las cartas reemplazadas por un MRP con otro nombre. Lo usa el editor de Mazos,
+        /// donde esconder una carta que el mazo tiene sería un error; no es un filtro del usuario.
+        /// </summary>
+        [JsonIgnore] public bool IncludeReplaced { get; set; }
         [JsonPropertyName("includeHidden")] public bool IncludeHidden { get; set; }
         [JsonPropertyName("listId")] public string ListId { get; set; }
 

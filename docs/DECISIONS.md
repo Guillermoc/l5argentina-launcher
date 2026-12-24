@@ -2175,3 +2175,26 @@ que nada anunciaba. Un tester se quedó sin forma de reabrirlo (`gunso:T-59`).
   el editor y lo deja al frente. Con los dos abiertos trae el Buscador, como antes.
 
 **Lo que sigue igual.** Abren juntas y se cierran por separado; el dueño de la aplicación es `MainWindow`.
+
+<a id="adr-068"></a>
+## ADR-068 — Una "Soul of" es el MRP de su original: se muestra solo la más nueva
+
+**Fecha:** 2026-12-24 · **Estado:** vigente (`gunso:SOUL-1`).
+
+**El contexto.** Bayushi Shizuka (`Soul of Bayushi Saya`) es Bayushi Saya reimpresa con otro nombre. El
+Buscador mostraba las dos como cartas distintas, y de un MRP se juega solo la versión más nueva.
+
+**La decisión.** DB marca la carta vieja con `replacedBy` (ADR-019 de DB). Al importar, la nueva **suma las
+ediciones, formatos e impresiones** de la que reemplaza y la vieja sale de los resultados. Desde ahí es un
+MRP como cualquiera:
+- Con la edición Samurai aparece Shizuka; con **Ver todas las impresiones**, la impresión de Samurai (Saya).
+- Los stats y el texto son los de la nueva: por costo 7 no sale ninguna de las dos.
+- Se la encuentra también por el nombre viejo.
+
+No es un filtro nuevo: la agrupación es la misma que ya tenían los MRP con el mismo nombre.
+
+**La vieja sigue en el catálogo** para los mazos que la nombran, y se la ve en el editor de Mazos, en las
+listas, y en Solo favoritas / Solo ocultas: ahí esconderla la haría parecer perdida.
+
+**Falta** (`gunso:SOUL-1`): avisar en el mazo que la carta fue reemplazada, y que las dos compartan el
+límite de copias.

@@ -863,6 +863,7 @@ namespace L5ArgentinaLauncher.Views
             if (textMode) criteria.Text = barValue;
             criteria.IncludeBanned = true;
             criteria.IncludeHidden = true;
+            criteria.IncludeReplaced = true;
             return new HashSet<string>(
                 _engine.Search(criteria, _store.Data).Select(c => c.Id), StringComparer.Ordinal);
         }
