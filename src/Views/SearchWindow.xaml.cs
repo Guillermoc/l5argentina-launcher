@@ -435,47 +435,40 @@ namespace L5ArgentinaLauncher.Views
         // ------------------------------------------------------------------ paneles colapsables
 
         /// <summary>
-        /// Colapsa/expande los paneles laterales desde los rieles; el centro absorbe el ancho
-        /// liberado. Las columnas de los rieles no se tocan: son la única forma de reabrir.
-        /// </summary>
-        /// <summary>
-        /// Debajo de este ancho los paneles laterales se cierran solos y los rieles se apagan:
-        /// con 270 + 405 de paneles más el centro no queda una grilla usable, y dejar abrir un
-        /// panel que no entra es peor que no dejar.
-        /// </summary>
-        private const double NarrowWidth = 1000;
-
-        private bool _narrow;
-        // Lo que el usuario eligió cuando la ventana era ancha, para restaurarlo al volver.
-        private bool _wantFilters = true, _wantDetail = true;
-
-        /// <summary>
-        /// Por debajo de esto un panel deja de ser usable (los chips de filtro se parten, el
-        /// detalle no entra), así que arrastrar más allá lo colapsa en vez de dejarlo inservible.
+        /// Por debajo de esto un panel deja de ser usable (los chips se parten, el detalle no entra),
+        /// así que arrastrar más allá lo colapsa en vez de dejarlo inservible.
         /// </summary>
         private const double MinPaneWidth = 180;
 
-        // Ancho elegido por el usuario con el mouse; es lo que se restaura al reabrir el panel.
-        private double _filtersWidth = 270, _detailWidth = 405;
+        /// <summary>Qué paneles entran, cuáles eligió el usuario y con qué ancho (ADR-074).</summary>
+        private readonly SidePanes _panes = new SidePanes(270, 405);
 
+        /// <summary>
+        /// Colapsa/expande un panel desde su riel; el centro absorbe el ancho liberado. Las columnas de
+        /// los rieles no se tocan: son la única forma de reabrir.
+        /// </summary>
         private void PaneToggle_Click(object sender, RoutedEventArgs e)
         {
-            _wantFilters = FiltersPaneBtn.IsChecked == true;
-            _wantDetail = DetailPaneBtn.IsChecked == true;
+            var rail = (ToggleButton)sender;
+            _panes.Toggle(ReferenceEquals(rail, DetailPaneBtn), rail.IsChecked == true);
             ApplyPanes();
         }
 
         private void ApplyPanes()
         {
-            var filtersOn = FiltersPaneBtn.IsChecked == true;
-            FiltersPanel.Visibility = filtersOn ? Visibility.Visible : Visibility.Collapsed;
-            FiltersCol.Width = new GridLength(filtersOn ? _filtersWidth : 0);
-            FiltersSplitter.IsEnabled = filtersOn && !_narrow;
+            ApplyPane(FiltersPanel, FiltersCol, FiltersSplitter, FiltersPaneBtn, "Search_PaneFiltersTip", _panes.LeftOn, _panes.LeftFits, _panes.LeftShown);
+            ApplyPane(DetailPanelBorder, DetailCol, DetailSplitter, DetailPaneBtn, "Search_PaneDetailTip", _panes.RightOn, _panes.RightFits, _panes.RightShown);
+        }
 
-            var detailOn = DetailPaneBtn.IsChecked == true;
-            DetailPanelBorder.Visibility = detailOn ? Visibility.Visible : Visibility.Collapsed;
-            DetailCol.Width = new GridLength(detailOn ? _detailWidth : 0);
-            DetailSplitter.IsEnabled = detailOn && !_narrow;
+        private static void ApplyPane(UIElement panel, ColumnDefinition column, GridSplitter splitter,
+                                      ToggleButton rail, string tip, bool on, bool fits, double width)
+        {
+            panel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            column.Width = new GridLength(width);
+            splitter.IsEnabled = on;
+            rail.IsChecked = on;
+            rail.IsEnabled = fits;
+            rail.ToolTip = Strings.Get(fits ? tip : "Pane_TooNarrow");
         }
 
         /// <summary>
@@ -484,12 +477,12 @@ namespace L5ArgentinaLauncher.Views
         /// el arrastre, que es lo que el usuario está pidiendo cuando empuja el borde hasta el fondo.
         /// </summary>
         private void FiltersSplitter_DragDelta(object sender, DragDeltaEventArgs e) =>
-            ClampPane(FiltersCol, FiltersPaneBtn, ref _filtersWidth);
+            ClampPane(FiltersCol, FiltersPaneBtn, right: false);
 
         private void DetailSplitter_DragDelta(object sender, DragDeltaEventArgs e) =>
-            ClampPane(DetailCol, DetailPaneBtn, ref _detailWidth);
+            ClampPane(DetailCol, DetailPaneBtn, right: true);
 
-        private void ClampPane(ColumnDefinition column, ToggleButton rail, ref double remembered)
+        private void ClampPane(ColumnDefinition column, ToggleButton rail, bool right)
         {
             if (column.ActualWidth < MinPaneWidth)
             {
@@ -498,7 +491,8 @@ namespace L5ArgentinaLauncher.Views
                 PaneToggle_Click(rail, null);
                 return;
             }
-            remembered = column.ActualWidth;
+            if (right) _panes.RightWidth = column.ActualWidth;
+            else _panes.LeftWidth = column.ActualWidth;
         }
 
         /// <summary>Al soltar, la columna queda fija en píxeles: el centro (`*`) absorbe el resto.</summary>
@@ -507,11 +501,13 @@ namespace L5ArgentinaLauncher.Views
             // El GridSplitter convierte la columna central de `*` a píxeles al arrastrar, y ahí la
             // ventana deja de repartir bien el ancho al redimensionar. Se devuelve a estrella.
             CenterCol.Width = new GridLength(1, GridUnitType.Star);
+            _panes.HoldClosed();   // achicar un panel no abre el otro
+            _panes.Update(ActualWidth);
             ApplyPanes();
         }
 
         /// <summary>
-        /// Segundo escalón, más abajo que <see cref="NarrowWidth"/>: acá ya no alcanza con cerrar
+        /// Segundo escalón, más abajo que los paneles (<see cref="SidePanes"/>): acá ya no alcanza con cerrar
         /// los paneles, porque el **piso lo pone la barra de botones**. Se esconde lo accesorio
         /// —el bloque del mazo activo y el zoom— para que la ventana pueda seguir angostándose.
         /// </summary>
@@ -523,23 +519,9 @@ namespace L5ArgentinaLauncher.Views
 
         private void ApplyResponsiveChrome()
         {
-            ApplyNarrowMode();
-            ApplyCompactMode();
-        }
-
-        private void ApplyNarrowMode()
-        {
-            var narrow = ActualWidth < NarrowWidth;
-            if (narrow == _narrow) return;
-            _narrow = narrow;
-            foreach (var rail in new[] { FiltersPaneBtn, DetailPaneBtn })
-            {
-                rail.IsEnabled = !narrow;
-                rail.ToolTip = narrow ? Strings.Get("Pane_TooNarrow") : null;
-            }
-            FiltersPaneBtn.IsChecked = !narrow && _wantFilters;
-            DetailPaneBtn.IsChecked = !narrow && _wantDetail;
+            _panes.Update(ActualWidth);
             ApplyPanes();
+            ApplyCompactMode();
         }
 
         private void ApplyCompactMode()
@@ -560,15 +542,13 @@ namespace L5ArgentinaLauncher.Views
 
         /// <summary>
         /// Deja la ventana lista para trabajar al lado del editor: sin panel de detalle (el mazo
-        /// se ve en la otra ventana) y con los filtros abiertos si entran. La usa el botón de
+        /// se ve en la otra ventana) y con los filtros abiertos si entran. El detalle vuelve si la
+        /// ventana crece. La usa el botón de
         /// reacomodar del editor.
         /// </summary>
         public void ApplySideBySideLayout()
         {
-            _wantDetail = false;
-            _wantFilters = true;
-            DetailPaneBtn.IsChecked = false;
-            FiltersPaneBtn.IsChecked = !_narrow;
+            _panes.StartSideBySide(ActualWidth, keepLeft: true);
             ApplyPanes();
         }
 

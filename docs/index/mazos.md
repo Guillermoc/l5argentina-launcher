@@ -261,7 +261,8 @@ el filtro y el `✓` del subtítulo. Una carta recortada no cubre slot ni suma a
   (fuera del scroll del detalle, que es un control compartido con el Buscador y no sabe de mazos).
 - **Lado a lado** (botón de los dos paneles en esta barra y en la del Buscador; estuvo brevemente en el menú `⋯`, ver
   [ADR-052](../DECISIONS.md#adr-052)): acomoda Buscador y editor sobre el área de trabajo, 70 % / 30 %,
-  con el editor en vista Lista y todo colapsado. Es el layout de armar — ver
+  con el editor en vista Lista y todo colapsado; al agrandar una ventana, sus paneles vuelven a medida que entran
+  ([ADR-074](../DECISIONS.md#adr-074)). Es el layout de armar — ver
   [ui.md](ui.md).
 - **Vista Grilla**: mismos cuatro tamaños de celda que el Buscador (`－`/`＋` o **Ctrl + rueda**) y la
   misma previsualización con **Alt**. Click derecho abre el menú de la carta (copiar el arte,

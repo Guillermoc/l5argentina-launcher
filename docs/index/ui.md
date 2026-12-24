@@ -83,11 +83,11 @@ un colapso— y el ancho elegido se recuerda para cuando se lo reabra. Al soltar
 devuelve a `*`: el `GridSplitter` la convierte a píxeles fijos y con eso la ventana dejaba de
 repartir bien el ancho al redimensionarse.
 
-**Dos escalones de angostura.** Bajo **1000 DIP** las dos ventanas cierran sus paneles laterales y
-**apagan los rieles** (con un tooltip que lo explica): a ese ancho los paneles —270/260 y 405— no
-dejan una zona central usable, y un riel que abre algo que no entra es peor que un riel apagado. Cada
-ventana recuerda lo que el usuario tenía abierto (`_wantFilters`/`_wantDetail`,
-`_wantDecks`/`_wantSide`) y lo restaura al agrandarse.
+**Dos escalones de angostura.** Primero los paneles, **de a uno** (`Views/SidePanes.cs`,
+[ADR-074](../DECISIONS.md#adr-074)): cada uno se cierra cuando no entra con 300 DIP libres en el centro y
+vuelve cuando entra. Con los anchos de fábrica, los dos piden ~1040 DIP y el izquierdo solo, ~640. Si no
+entran los dos queda el último que abrió el usuario (de entrada, el izquierdo). El riel se apaga, con un
+tooltip que lo explica, solo si ese panel no entra ni cerrando el otro. El que cerró el usuario no vuelve solo.
 
 Bajo **900 DIP** entra el segundo escalón (`ApplyCompactMode`), porque con los paneles ya cerrados
 **el piso lo pone la barra de botones**. Se esconde lo accesorio: en el Buscador el bloque del mazo

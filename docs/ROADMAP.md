@@ -244,6 +244,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   bajaron a 460 para que el 30 % del layout lado a lado entre sin irse de pantalla.
 - ⏳ **Lado a lado acoplado** (`gunso:T-60`, [ADR-069](DECISIONS.md#adr-069)): al cambiar el tamaño de una
   ventana la otra la sigue; al mover una, se separan. Hecho el 2026-12-24; falta probarlo con el mouse.
+- ⏳ **Paneles laterales según el ancho** ([ADR-074](DECISIONS.md#adr-074)): se cierran de a uno cuando no
+  entran y vuelven al agrandar, también lado a lado. Hecho el 2026-12-24 y probado cambiando el tamaño de las
+  ventanas reales por código; falta mirarlo y arrastrar el borde con el mouse.
 - ✅ Previsualización con Alt en la vista de **tabla** del Buscador (ya estaba hecha; `ResultsList_MouseMove`).
 
 **Launcher**

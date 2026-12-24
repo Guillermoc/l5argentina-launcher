@@ -1900,6 +1900,40 @@ namespace L5ArgentinaLauncher
                 "Lado a lado: mover una ventana las separa");
             Assert(Follow(new System.Windows.Rect(0, 0, 1000, 700), r, out _, out var nr4) && nr4 == r,
                 "Lado a lado: cambiar solo el alto no toca a la otra");
+
+            // Paneles laterales según el ancho (ADR-074): "I" izquierdo, "D" derecho, "-" cerrado
+            string Ver(Views.SidePanes p, double w)
+            {
+                p.Update(w);
+                return (p.LeftOn ? "I" : "-") + (p.RightOn ? "D" : "-");
+            }
+            var panes = new Views.SidePanes(270, 405);
+            Assert(string.Join(" ", new double[] { 1323, 1000, 600, 700, 1050 }.Select(w => Ver(panes, w))) == "ID I- -- I- ID",
+                "Paneles: al achicar se cierran de a uno, y al agrandar vuelven");
+            panes.Toggle(right: false, on: false);
+            Assert(Ver(panes, 600) == "--" && Ver(panes, 1323) == "-D", "Paneles: el que cerró el usuario no vuelve solo");
+
+            panes = new Views.SidePanes(270, 405);
+            Ver(panes, 900);
+            panes.Toggle(right: true, on: true);
+            Assert(Ver(panes, 900) == "-D" && Ver(panes, 1323) == "ID", "Paneles: si no entran los dos, gana el que se abrió último");
+            Ver(panes, 900);
+            panes.Toggle(right: true, on: false);
+            Assert(Ver(panes, 900) == "--" && Ver(panes, 950) == "I-", "Paneles: cerrar uno no abre el otro hasta que la ventana crece");
+
+            panes = new Views.SidePanes(270, 405) { RightWidth = 700 };
+            Assert(Ver(panes, 1323) == "ID" && panes.RightShown < 700 && panes.LeftShown + panes.RightShown <= 1323 - Views.SidePanes.Reserved + 1
+                   && Ver(panes, 1900) == "ID" && panes.RightShown == 700,
+                "Paneles: uno agrandado se achica antes de cerrarse, y recupera su ancho");
+
+            var editor = new Views.SidePanes(260, 405);
+            editor.StartSideBySide(768, keepLeft: false);
+            Assert(!editor.LeftOn && !editor.RightOn && Ver(editor, 700) == "--" && Ver(editor, 900) == "I-" && Ver(editor, 1100) == "ID",
+                "Paneles: lado a lado arranca cerrado y se abre al agrandar");
+            var buscador = new Views.SidePanes(270, 405);
+            buscador.StartSideBySide(1344, keepLeft: true);
+            Assert(buscador.LeftOn && !buscador.RightOn && Ver(buscador, 1000) == "I-" && Ver(buscador, 1344) == "I-" && Ver(buscador, 1400) == "ID",
+                "Paneles: lado a lado, el detalle del Buscador vuelve recién al pasar su ancho inicial");
         }
 
         /// <summary>Cancelar corta en el momento, incluso con el servidor colgado a mitad de archivo.</summary>

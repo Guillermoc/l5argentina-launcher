@@ -83,8 +83,8 @@ abre otra ventana del Buscador sobre el mismo catálogo (estado de filtros indep
 (`PaneRail`, [ADR-035](../DECISIONS.md#adr-035)), con un chevron que apunta adónde se va el borde.
 Su columna (18 DIP) **nunca colapsa**: es la única forma de reabrir el panel. Cada colapso libera
 270 (Filtros) / 405 (Panel) DIP contra una celda de 226 → sigue sumando una columna de cartas.
-Anchos calibrados para 1080p a 125 % (~1530 DIP útiles). **Bajo 1000 DIP** los dos paneles se
-cierran solos y los rieles se apagan; **bajo 900** además se esconde lo accesorio de la barra (mazo
+Anchos calibrados para 1080p a 125 % (~1530 DIP útiles). Los paneles se
+cierran solos, **de a uno**, cuando no entran, y vuelven al agrandar; **bajo 900 DIP** además se esconde lo accesorio de la barra (mazo
 activo, resumen de filtros, zoom) porque el piso lo pone la barra de botones. Al volver a agrandar se
 restaura lo que el usuario tenía. Detalle en [ui.md](ui.md).
 

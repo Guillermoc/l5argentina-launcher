@@ -2258,3 +2258,19 @@ firmar que trae DLLs comprimidas y las abre en memoria se parece a un empaquetad
 
 **Lo que no se sabe.** Si alcanza. Medido el 2026-12-24 con las firmas del 23/12, Defender no marca ni el
 exe comprimido ni el nuevo, así que la prueba no los distingue. No saca el aviso de SmartScreen.
+
+<a id="adr-074"></a>
+## ADR-074 — Los paneles laterales se cierran y vuelven de a uno, según el ancho
+
+**Fecha:** 2026-12-24 · **Estado:** vigente. Reemplaza el corte único de 1000 DIP y completa [ADR-069](#adr-069).
+
+**El contexto.** Bajo 1000 DIP se cerraban los dos paneles juntos, y lado a lado (`⫞`) los dejaba cerrados
+para siempre: agrandar el editor no los devolvía.
+
+**La decisión.** Cada panel se decide por lo que mide: se cierra cuando no entra y vuelve cuando entra
+(`SidePanes`, la misma clase para las dos ventanas). Uno agrandado con el mouse primero se achica hasta su
+ancho de fábrica. `⫞` sigue arrancando igual, con los filtros abiertos y el resto cerrado, y suelta los demás
+cuando su ventana pasa el ancho inicial.
+
+**El detalle que muerde.** Cerrar un panel hace lugar, pero no abre el otro: ese espera a que crezca la ventana.
+Y lo que cerró el usuario no vuelve solo.

@@ -280,39 +280,40 @@ namespace L5ArgentinaLauncher.Views
         // ------------------------------------------------------------------ paneles colapsables
 
         /// <summary>
-        /// Colapsa/expande los paneles laterales desde los rieles; el centro absorbe el ancho
-        /// liberado. Las columnas de los rieles no se tocan: son la única forma de reabrir.
+        /// Por debajo de esto un panel deja de ser usable (los chips se parten, el detalle no entra),
+        /// así que arrastrar más allá lo colapsa en vez de dejarlo inservible.
         /// </summary>
-        /// <summary>Mismo criterio que el Buscador: bajo este ancho los paneles no entran.</summary>
-        private const double NarrowWidth = 1000;
-
-        private bool _narrow;
-        private bool _wantDecks = true, _wantSide = true;
-
-        /// <summary>Mismo mínimo que el Buscador: más angosto, el panel deja de servir.</summary>
         private const double MinPaneWidth = 180;
 
-        // Ancho elegido con el mouse; es lo que se restaura al reabrir el panel.
-        private double _decksWidth = 260, _sideWidth = 405;
+        /// <summary>Qué paneles entran, cuáles eligió el usuario y con qué ancho (ADR-074).</summary>
+        private readonly SidePanes _panes = new SidePanes(260, 405);
 
+        /// <summary>
+        /// Colapsa/expande un panel desde su riel; el centro absorbe el ancho liberado. Las columnas de
+        /// los rieles no se tocan: son la única forma de reabrir.
+        /// </summary>
         private void PaneToggle_Click(object sender, RoutedEventArgs e)
         {
-            _wantDecks = DecksPaneBtn.IsChecked == true;
-            _wantSide = SidePaneBtn.IsChecked == true;
+            var rail = (ToggleButton)sender;
+            _panes.Toggle(ReferenceEquals(rail, SidePaneBtn), rail.IsChecked == true);
             ApplyPanes();
         }
 
         private void ApplyPanes()
         {
-            var decksOn = DecksPaneBtn.IsChecked == true;
-            DecksPanel.Visibility = decksOn ? Visibility.Visible : Visibility.Collapsed;
-            DecksCol.Width = new GridLength(decksOn ? _decksWidth : 0);
-            DecksSplitter.IsEnabled = decksOn && !_narrow;
+            ApplyPane(DecksPanel, DecksCol, DecksSplitter, DecksPaneBtn, "Deck_PaneDecksTip", _panes.LeftOn, _panes.LeftFits, _panes.LeftShown);
+            ApplyPane(SidePanel, SideCol, SideSplitter, SidePaneBtn, "Deck_PaneSideTip", _panes.RightOn, _panes.RightFits, _panes.RightShown);
+        }
 
-            var sideOn = SidePaneBtn.IsChecked == true;
-            SidePanel.Visibility = sideOn ? Visibility.Visible : Visibility.Collapsed;
-            SideCol.Width = new GridLength(sideOn ? _sideWidth : 0);
-            SideSplitter.IsEnabled = sideOn && !_narrow;
+        private static void ApplyPane(UIElement panel, ColumnDefinition column, GridSplitter splitter,
+                                      ToggleButton rail, string tip, bool on, bool fits, double width)
+        {
+            panel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            column.Width = new GridLength(width);
+            splitter.IsEnabled = on;
+            rail.IsChecked = on;
+            rail.IsEnabled = fits;
+            rail.ToolTip = Strings.Get(fits ? tip : "Pane_TooNarrow");
         }
 
         /// <summary>
@@ -320,20 +321,22 @@ namespace L5ArgentinaLauncher.Views
         /// inservible: empujar el borde hasta el fondo es justo lo que pide un colapso.
         /// </summary>
         private void DecksSplitter_DragDelta(object sender, DragDeltaEventArgs e) =>
-            ClampPane(DecksCol, DecksPaneBtn, ref _decksWidth);
+            ClampPane(DecksCol, DecksPaneBtn, right: false);
 
         private void SideSplitter_DragDelta(object sender, DragDeltaEventArgs e) =>
-            ClampPane(SideCol, SidePaneBtn, ref _sideWidth);
+            ClampPane(SideCol, SidePaneBtn, right: true);
 
-        private void ClampPane(ColumnDefinition column, ToggleButton rail, ref double remembered)
+        private void ClampPane(ColumnDefinition column, ToggleButton rail, bool right)
         {
             if (column.ActualWidth < MinPaneWidth)
             {
+                // se recuerda el último ancho *válido*, no el pisado: al reabrir vuelve a algo usable
                 rail.IsChecked = false;
                 PaneToggle_Click(rail, null);
                 return;
             }
-            remembered = column.ActualWidth;
+            if (right) _panes.RightWidth = column.ActualWidth;
+            else _panes.LeftWidth = column.ActualWidth;
         }
 
         private void Splitter_DragCompleted(object sender, DragCompletedEventArgs e)
@@ -341,6 +344,8 @@ namespace L5ArgentinaLauncher.Views
             // El GridSplitter convierte la columna central de `*` a píxeles al arrastrar, y ahí la
             // ventana deja de repartir bien el ancho al redimensionar. Se devuelve a estrella.
             CenterCol.Width = new GridLength(1, GridUnitType.Star);
+            _panes.HoldClosed();   // achicar un panel no abre el otro
+            _panes.Update(ActualWidth);
             ApplyPanes();
         }
 
@@ -358,23 +363,9 @@ namespace L5ArgentinaLauncher.Views
 
         private void ApplyResponsiveChrome()
         {
-            ApplyNarrowMode();
-            ApplyCompactMode();
-        }
-
-        private void ApplyNarrowMode()
-        {
-            var narrow = ActualWidth < NarrowWidth;
-            if (narrow == _narrow) return;
-            _narrow = narrow;
-            foreach (var rail in new[] { DecksPaneBtn, SidePaneBtn })
-            {
-                rail.IsEnabled = !narrow;
-                rail.ToolTip = narrow ? Strings.Get("Pane_TooNarrow") : null;
-            }
-            DecksPaneBtn.IsChecked = !narrow && _wantDecks;
-            SidePaneBtn.IsChecked = !narrow && _wantSide;
+            _panes.Update(ActualWidth);
             ApplyPanes();
+            ApplyCompactMode();
         }
 
         private void ApplyCompactMode()
@@ -703,18 +694,18 @@ namespace L5ArgentinaLauncher.Views
             Place(search, area.Left, area.Top, searchWidth, area.Height);
             Place(this, area.Left + searchWidth, area.Top, deckWidth, area.Height);
 
+            // Con las medidas nuevas ya aplicadas: los paneles se deciden por el ancho
+            search.UpdateLayout();
+            UpdateLayout();
             search.ApplySideBySideLayout();
+            _panes.StartSideBySide(ActualWidth, keepLeft: false);
+            ApplyPanes();
 
-            // editor: vista Lista y paneles cerrados
+            // editor: vista Lista y paneles cerrados (vuelven cuando la ventana crece)
             _syncing = true;
             ViewListBtn.IsChecked = true;
             ViewGridBtn.IsChecked = false;
             _syncing = false;
-            _wantDecks = false;
-            _wantSide = false;
-            DecksPaneBtn.IsChecked = false;
-            SidePaneBtn.IsChecked = false;
-            ApplyPanes();
             RebuildIfReady();
 
             // Con las dos ya medidas, quedan acopladas por el borde del medio (ADR-069)
