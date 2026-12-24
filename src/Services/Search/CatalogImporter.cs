@@ -30,6 +30,8 @@ namespace L5ArgentinaLauncher.Services.Search
 
         // <b>Term:</b> o <b>Term</b>:  (labels de action keywords en el texto)
         private static readonly Regex BoldColonRe = new Regex("<b>([^<]+):</b>|<b>([^<]+)</b>:");
+        // Íconos de costo adentro de la negrita: "Battle, [BOW]" o "Open, [BOW], [PAY *]" (gunso:T-58)
+        private static readonly Regex TrailingIconsRe = new Regex(@"(?:,\s*\[[^\]]*\])+\s*$");
         private static readonly Regex FirstBoldRe = new Regex("<b>([^<]+)</b>");
         private static readonly string[] BulletSeparators = { "&#8226;", "•" };
 
@@ -351,7 +353,7 @@ namespace L5ArgentinaLauncher.Services.Search
                 var raw = (match.Groups[1].Value.Length > 0 ? match.Groups[1].Value : match.Groups[2].Value).Trim();
                 foreach (var part in raw.Split(BulletSeparators, StringSplitOptions.None))
                 {
-                    var words = part.Trim().TrimEnd(':').Trim()
+                    var words = TrailingIconsRe.Replace(part.Trim().TrimEnd(':').Trim(), "")
                         .Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
                     if (words.Length == 0 || !ActionDesignators.Contains(words[words.Length - 1])) continue;
                     var remaining = words.Take(words.Length - 1).ToList();

@@ -146,11 +146,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   con link al sitio, desde el `ayuda_reglas` del manifest de transición del pool
   ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). `ayuda_reglas` 3.6.0 ya está en production
   (2026-11-29): falta la prueba manual y sacar la versión.
-- ⬜ **Filtro por designador con el ícono adentro de la negrita** (`<b>Battle, [BOW]:</b>`, también
-  `[PAY n]`; unas 547 cartas desde la próxima `cards_db`): sumar el patrón `Designador, [` en
-  `CardSearchEngine.cs:89-90` y, en `CatalogImporter.cs:32`, cortar en la coma antes del ícono. Con un
-  golden de esa forma. Prioridad Alta: tiene que salir antes o junto con esa `cards_db`
-  (`gunso:T-58`, `gunso#4`).
+- ✅ **Filtro por designador con el ícono adentro de la negrita** (`<b>Battle, [BOW]:</b>`, también
+  `[PAY n]`; `gunso:T-58`, `gunso#4`), 2026-12-24, sin publicar. Con checks propios y no con un golden,
+  que solo sale del harness de la app. **Tiene que salir antes o junto con la próxima `cards_db`.**
 - ⬜ **Los checkbox de Stats no muestran qué hacen** (`gunso:T-61`, tester, 2026-11-30). Alta,
   próxima versión. Al lado de Fuerza, Costo, Honor req. y Honor personal se ve un cuadrado sin texto.
   En el código tienen contenido (`+*`, `*`, `−`) y tooltip (`CardFilterPanel.xaml.cs:417-425`,

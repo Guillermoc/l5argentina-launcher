@@ -81,13 +81,15 @@ namespace L5ArgentinaLauncher.Services.Search
                     return false;
             }
 
-            // Designadores: 3 patrones anclados al cierre del bold
+            // Designadores: 3 patrones anclados al cierre del bold, más el del ícono adentro de la
+            // negrita (`<b>Battle, [BOW]:</b>`, la forma nueva de la base; gunso:T-58)
             if (c.Designators.Count > 0)
             {
                 var ok = c.Designators.Any(d =>
                     LikeContains(card.Text, d + ":</b>")
                     || LikeContains(card.Text, d + "</b>:")
-                    || LikeContains(card.Text, d + "</b>,"));
+                    || LikeContains(card.Text, d + "</b>,")
+                    || LikeContains(card.Text, d + ", ["));
                 if (!ok) return false;
             }
 

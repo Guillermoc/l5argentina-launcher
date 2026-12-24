@@ -442,6 +442,7 @@ namespace L5ArgentinaLauncher
             RunBarPrefixTests();
 
             // ---------- Edición e id de impresión derivados del path de imagen ----------
+            RunDesignatorIconTests();
             RunPrintingIdTests();
 
             // ---------- Exportación a PDF: geometría de la hoja y estructura del archivo ----------
@@ -1580,6 +1581,39 @@ namespace L5ArgentinaLauncher
                    value == "", "Barra: null no explota");
             Assert(Views.CardFilterPanel.ParseBar("Kolat", out value) == Views.CardFilterPanel.BarMode.Name,
                 "Barra: un nombre que empieza con K no se confunde con k.");
+        }
+
+        /// <summary>
+        /// La forma nueva del designador, con el ícono adentro de la negrita (gunso:T-58). Los
+        /// golden de la app no la tienen: el catálogo de sus fixtures es anterior.
+        /// </summary>
+        private static void RunDesignatorIconTests()
+        {
+            Line("");
+            Line("=== Designador con ícono en la negrita ===");
+
+            string CardJson(string id, string text) =>
+                "{\"id\":\"" + id + "\",\"name\":\"" + id + "\",\"type\":\"strategy\"," +
+                "\"legalities\":[\"samurai\"],\"text\":\"" + text + "\"}";
+            var catalog = Services.Search.CatalogImporter.Import("[" + string.Join(",",
+                CardJson("nueva", "<b>Fire Battle, [BOW]:</b> Efecto."),
+                CardJson("dos", "<b>Political Open, [BOW], [PAY *]:</b> Efecto."),
+                CardJson("vieja", "<b>Fire Battle:</b> Efecto."),
+                CardJson("fuera", "<b>Battle</b>, [BOW]: Efecto."),
+                CardJson("prosa", "Durante la Battle, enderezala.")) + "]", null, null);
+            var engine = new Services.Search.CardSearchEngine(catalog);
+            string Ids(params string[] designators) => string.Join(",", engine.Search(
+                new Services.Search.CardSearchCriteria { Designators = designators.ToList() },
+                new Services.Search.UserCardData()).Select(c => c.Id).OrderBy(x => x, StringComparer.Ordinal));
+
+            Assert(Ids("Battle") == "fuera,nueva,vieja",
+                "Designador: Battle encuentra la forma nueva y las viejas, y no la palabra suelta");
+            Assert(Ids("Open") == "dos", "Designador: con dos íconos seguidos también matchea");
+            string Kw(string id) => catalog.Cards.First(c => c.Id == id).ActionKeywords;
+            Assert(Kw("nueva").Contains("Fire") && Kw("nueva") == Kw("vieja"),
+                "Designador: la keyword de acción sale igual con el ícono que sin él");
+            Assert(Kw("dos").Contains("Political") && !Kw("dos").Contains("["),
+                "Designador: los íconos no se cuelan como keyword de acción");
         }
 
         /// <summary>
