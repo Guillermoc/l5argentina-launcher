@@ -1336,7 +1336,6 @@ namespace L5ArgentinaLauncher
 
             var empty = repo.CreateDeck("Vacío", "deck");
             Assert(DeckLink.For(repo, empty) == null, "Link: sin cartas no hay link");
-            Line("LINK " + link);
         }
 
         private static void RunDeckTagTests(string tempRoot)
