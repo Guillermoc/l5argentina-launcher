@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Weavers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FodyWeavers.xsd">
-  <Costura />
+  <!-- Sin comprimir: un exe con DLLs comprimidas adentro se parece a un empaquetador, y Defender marcó
+       la 0.11.0 como sospechosa por heurística (SEC-6). -->
+  <Costura DisableCompression="true" />
 </Weavers>

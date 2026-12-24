@@ -41,9 +41,9 @@ archivos y lanza otro proceso. Viene de `gunso:T-41`.
 - ⬜ Comparar el hash del exe en cuarentena con el de la release v0.11.0 (`0c796404…c541`) para
   confirmar que es un falso positivo.
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
-- ⬜ Probar Costura sin compresión (o un zip con las DLLs sueltas) y completar los metadatos de versión
-  del exe; medir si Defender lo sigue marcando. Ninguna de las dos cosas saca el aviso de SmartScreen.
-- ⬜ Decidir si se paga **Certum Open Source Code Signing** (cloud, SimplySign, desde unos €69 por año;
+- ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24, sin
+  publicar. Hoy Defender no marca ni el exe viejo ni el nuevo: no se pudo medir si cambia algo.
+- ⏸️ Decidir si se paga (Guillermo, 2026-12-24: primero lo gratis) **Certum Open Source Code Signing** (cloud, SimplySign, desde unos €69 por año;
   precio y elegibilidad a reconfirmar). Pide 2FA, así que se firmaría a mano en la PC antes de subir
   el asset, no en CI.
 - Descartado por elegibilidad: **Azure Artifact Signing** (personas físicas solo en EE. UU. y Canadá, y
@@ -116,12 +116,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 
 ## 3. Producto (v2 y más adelante)
 
-- ⬜ **Noticias y torneos.** Antes, decidir si el launcher sigue a la app, que desde la 3.6 los sirve
-  como paquetes web (`paridad.md` de Gunso: "sin decidir si va al launcher"); eso choca con el "nunca
-  WebView" de abajo. Si no los sigue: definir el formato de los `.md` y la sección `news` del manifest; render
-  markdown → `FlowDocument` con Markdig (**nunca** WebView). Placeholder ya presente en la UI y
-  `NewsService`/`NewsEntry` como stubs. Borrador de spec:
-  [functional/noticias-v2-borrador.md](functional/noticias-v2-borrador.md).
+- ✅ **Torneos**: un botón que abre la web ([ADR-072](DECISIONS.md#adr-072)), 2026-12-24, sin publicar.
 - ✅ **Mantenimiento del manifest.** Ya no es del launcher: desde el 2026-11-28 la base sale como el
   paquete `launcher_db` del pipeline de DB y Tools, y Tools reescribe el manifest de `sunandmoon/` al
   promover a production (`db:DAT-23`, ADR-018 de DB, `tools/docs/BUCKET.md`). La firma del manifest
@@ -216,7 +211,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   (−2 propio / +2 otro clan grande), ajustable a mano de −3 a +3 por carta— y la regla se recalcula
   sola contra el stronghold del momento, y las personalidades se agrupan por coste efectivo
   ([ADR-059](DECISIONS.md#adr-059)).
-- ⬜ Etiquetar **varias cartas a la vez** (selección múltiple en el centro del editor). Hoy es carta
+- 🔜 **Para la versión siguiente a esta** (Guillermo, 2026-12-24). Etiquetar **varias cartas a la vez** (selección múltiple en el centro del editor). Hoy es carta
   por carta; clasificar un mazo ya armado de 50 pide esto.
 - ⬜ Etiquetas globales, compartidas entre mazos (hoy son de cada mazo, que es lo que se decidió en
   [ADR-057](DECISIONS.md#adr-057)). Solo si aparece la necesidad real de reusar la clasificación.
