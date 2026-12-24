@@ -68,12 +68,15 @@ namespace L5ArgentinaLauncher.Services
 
                 using (var sha = SHA256.Create())
                 using (var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
+                // En .NET Framework la lectura en curso no mira el token: con la red colgada, cancelar
+                // esperaba al próximo byte. Cerrar la respuesta la corta en el momento.
+                using (ct.Register(resp.Dispose))
                 using (var dst = new FileStream(tmpPath, FileMode.Create, FileAccess.Write, FileShare.None,
                                                 81920, useAsync: true))
                 {
                     var buffer = new byte[81920];
                     int n;
-                    while ((n = await src.ReadAsync(buffer, 0, buffer.Length, ct).ConfigureAwait(false)) > 0)
+                    while ((n = await ReadAsync(src, buffer, ct).ConfigureAwait(false)) > 0)
                     {
                         await dst.WriteAsync(buffer, 0, n, ct).ConfigureAwait(false);
                         sha.TransformBlock(buffer, 0, n, null, 0);
@@ -83,6 +86,21 @@ namespace L5ArgentinaLauncher.Services
                     sha.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
                     return HashUtil.ToHex(sha.Hash);
                 }
+            }
+        }
+
+        /// <summary>Lee, y si la lectura se cortó porque se canceló, lo dice como cancelación y no como error.</summary>
+        private static async Task<int> ReadAsync(Stream src, byte[] buffer, CancellationToken ct)
+        {
+            try
+            {
+                var n = await src.ReadAsync(buffer, 0, buffer.Length, ct).ConfigureAwait(false);
+                ct.ThrowIfCancellationRequested(); // cerrada a mitad, puede devolver 0 como si terminara
+                return n;
+            }
+            catch (Exception) when (ct.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(ct);
             }
         }
 

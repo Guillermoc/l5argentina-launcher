@@ -49,7 +49,7 @@ src/bin/Debug/net48/L5ArgentinaLauncher.exe --selftest C:\ruta\reporte.txt
 `SelfTest.Run` setea `L5A_DATA_ROOT` a una carpeta temporal y monta un **bucket falso + instalación
 falsa** en `%TEMP%`: ejercita el pipeline real sin tocar nada del usuario, y limpia al terminar.
 
-**436 checks** ([ADR-011](../DECISIONS.md#adr-011)):
+**440 checks** ([ADR-011](../DECISIONS.md#adr-011)):
 
 | Bloque | Cubre |
 |---|---|
@@ -71,6 +71,7 @@ falsa** en `%TEMP%`: ejercita el pipeline real sin tocar nada del usuario, y lim
 | Cartas reemplazadas (`RunReplacedCardTests`, **12**) | Un MRP con otro nombre ([ADR-068](../DECISIONS.md#adr-068)): sale solo la más nueva, hereda ediciones e impresiones, se la encuentra por el nombre viejo y los stats son los suyos; un vínculo roto no esconde la carta; en favoritas y mazos la vieja sigue estando. |
 | Edición e id de impresión (`RunPrintingIdTests`, **7**) | `CardSearchEngine.PrintingIdOf`/`EditionOf`, el desempate de `SortField.SET`: recorta la extensión del archivo sea cual sea (antes asumía `.jpg` a fuego — un pack con otro formato de imagen dejaba la extensión pegada al id); mismo resultado que antes para `.jpg`, así que no mueve los 53 golden del Buscador; `null` no explota. |
 | Exportación a PDF (`RunPdfExportTests`, **44**) | Geometría de la hoja (A4/Carta 3×3, carta de 179×249 pt = 63×88 mm reales, margen de 1 mm; A3 apaisado 6×3 = el doble, [ADR-061](../DECISIONS.md#adr-061)); nombre de archivo saneado; reparto en hojas (incl. A3); expansión de copias; lectura del SOF del JPEG (dimensiones, componentes, baseline). Del archivo emitido: cabecera y `%%EOF`, `/MediaBox` (A4, Carta y A3), **cada offset del `xref` cae exacto en su objeto**, el JPEG de una carta repetida se embebe una sola vez, la Y espejada ubica la primera carta arriba, y la carta sin imagen sale como placeholder ([ADR-049](../DECISIONS.md#adr-049)). No necesita fixtures: genera su propio JPEG. |
+| Cancelar una descarga (`RunCancelDownloadTests`, **2**) | Contra un servidor local que se cuelga a mitad de archivo: corta en el momento y no deja nada a medias. |
 | Lado a lado acoplado (`RunSideBySideTests`, **5**) | Quién sigue a quién al cambiar un tamaño, el mínimo de cada ventana y que mover una las separe ([ADR-069](../DECISIONS.md#adr-069)). Geometría pura. |
 | Previsualización con Alt (`RunHoverPreviewTests`, **9**) | La geometría de `HoverPreviewPlacer.ComputePosition`, con un solo invariante: **el cursor nunca cae adentro del popup** (si cae, el popup tapa la celda, salta su `MouseLeave` y arranca un parpadeo infinito — el bug que tenía contra el borde derecho). Casos de borde derecho, borde inferior y esquina, más un **barrido de la pantalla entera con paso de 8 px** y el caso patológico de un área de trabajo más chica que el propio popup ([ADR-052](../DECISIONS.md#adr-052)). Geometría pura: no necesita UI ni fixtures. |
 

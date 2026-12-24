@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using L5ArgentinaLauncher.Models;
 using L5ArgentinaLauncher.Resources;
@@ -144,6 +145,7 @@ namespace L5ArgentinaLauncher
                     UpdatePendingStrip();
                     UpdatePacksSummary();
                     SetBackgroundStatus(Strings.Get("Status_Ready"));
+                    if (!_busy) _engine.CleanStaleCache();
                 }
                 RefreshButton.IsEnabled = !_busy;
                 if (!_busy) Progress.Visibility = Visibility.Collapsed;
@@ -272,6 +274,10 @@ namespace L5ArgentinaLauncher
         /// </summary>
         private void UpdatePendingStrip()
         {
+            var packs = !_checking && _engine.PoolManifestLoaded && _engine.ImagePacks.Any(_engine.PackIsPending);
+            PendingStrip.Cursor = packs ? Cursors.Hand : null;
+            PendingStrip.ToolTip = packs ? Strings.Get("Pending_OpenPacksTip") : null;
+
             if (_checking)
             {
                 // Con la búsqueda a medias, cualquier "todo al día" sería prematuro.
@@ -565,9 +571,40 @@ namespace L5ArgentinaLauncher
             PacksOverlay.Visibility = Visibility.Visible;
         }
 
+        // La descarga de packs en curso (uno suelto o la tanda); null si no hay ninguna.
+        private CancellationTokenSource _packsCts;
+
+        /// <summary>Prende o apaga las dos formas de cancelar: la de la pantalla y la del listado.</summary>
+        private void SetPacksDownload(CancellationTokenSource cts)
+        {
+            _packsCts = cts;
+            CancelPacksButton.IsEnabled = PacksCloseButton.IsEnabled = true;
+            CancelPacksButton.Visibility = cts != null ? Visibility.Visible : Visibility.Collapsed;
+            PacksCloseButton.Content = Strings.Get(cts != null ? "Btn_CancelDownload" : "Btn_Close");
+        }
+
+        /// <summary>
+        /// Corta la descarga. Si el pack ya se está copiando a la carpeta del juego, ese termina: a
+        /// medias dejaría imágenes de dos versiones. Los que ya se aplicaron quedan.
+        /// </summary>
+        private void CancelPacks_Click(object sender, RoutedEventArgs e)
+        {
+            if (_packsCts == null) return;
+            CancelPacksButton.IsEnabled = PacksCloseButton.IsEnabled = false;
+            SetStatus(Strings.Get("Status_Canceling"));
+            _packsCts.Cancel();
+        }
+
+        /// <summary>El aviso de novedades lleva a donde se resuelven: si faltan packs, al listado.</summary>
+        private void PendingStrip_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (PendingStrip.Cursor == Cursors.Hand && !_busy) PacksButton_Click(sender, e);
+        }
+
         private void PacksClose_Click(object sender, RoutedEventArgs e)
         {
-            if (_busy) return; // no cerrar en medio de una descarga
+            if (_packsCts != null) { CancelPacks_Click(sender, e); return; }
+            if (_busy) return;
             PacksOverlay.Visibility = Visibility.Collapsed;
             SetStatus(_statusBeforePacks ?? Strings.Get("Status_Ready"));
         }
@@ -692,6 +729,7 @@ namespace L5ArgentinaLauncher
 
             SetBusy(true, Strings.Format("Fmt_DownloadingPack", PackLabel(pack.Id)), indeterminate: true);
             SetPackButtonsEnabled(false);
+            SetPacksDownload(new CancellationTokenSource());
 
             try
             {
@@ -700,6 +738,11 @@ namespace L5ArgentinaLauncher
                 SetStatus(Strings.Format("Fmt_PackDone", PackLabel(pack.Id)));
                 // El pack puede haber traído imágenes que el Buscador resuelva distinto → nada
                 // que invalidar (lee del disco al mostrar), pero refrescamos estados de la lista.
+            }
+            catch (OperationCanceledException) when (_packsCts.IsCancellationRequested)
+            {
+                PacksStatus.Text = Strings.Get("Status_PackCanceled");
+                SetStatus(Strings.Get("Status_PackCanceled"));
             }
             catch (SecurityException ex)
             {
@@ -718,6 +761,7 @@ namespace L5ArgentinaLauncher
             }
             finally
             {
+                SetPacksDownload(null);
                 SetBusy(false);
                 BuildPacksList();     // re-render de estados + re-habilita botones
                 UpdatePendingStrip(); // el pack que se acaba de aplicar deja de ser pendiente
@@ -741,7 +785,7 @@ namespace L5ArgentinaLauncher
                 PacksStatus.Text = text;
                 SetStatus(text);
             });
-            return _engine.ApplyPoolImagePackAsync(pack, progress);
+            return _engine.ApplyPoolImagePackAsync(pack, progress, _packsCts.Token);
         }
 
         /// <summary>
@@ -770,10 +814,16 @@ namespace L5ArgentinaLauncher
 
             var failed = new List<string>();
             SetBusy(true, Strings.Get("Status_Preparing"), indeterminate: true);
+            SetPacksDownload(new CancellationTokenSource());
             try
             {
                 for (var i = 0; i < pending.Count; i++)
                 {
+                    if (_packsCts.IsCancellationRequested)
+                    {
+                        SetStatus(Strings.Format("Fmt_PacksAllCanceled", i - failed.Count, pending.Count));
+                        return;
+                    }
                     var pack = pending[i];
                     var label = Strings.Format("Fmt_PacksAllStep", i + 1, pending.Count, PackLabel(pack.Id));
                     SetStatus(label);
@@ -787,6 +837,11 @@ namespace L5ArgentinaLauncher
                             Strings.Get("Dlg_IntegrityMsg") + "\n\n" + ex.Message,
                             Strings.Get("Btn_Close"), null, isError: true);
                         SetStatus(Strings.Get("Status_AbortedSecurity"));
+                        return;
+                    }
+                    catch (OperationCanceledException) when (_packsCts.IsCancellationRequested)
+                    {
+                        SetStatus(Strings.Format("Fmt_PacksAllCanceled", i - failed.Count, pending.Count));
                         return;
                     }
                     catch (Exception ex)
@@ -810,6 +865,7 @@ namespace L5ArgentinaLauncher
             }
             finally
             {
+                SetPacksDownload(null);
                 SetBusy(false);
                 UpdatePendingStrip();
                 UpdatePacksSummary();

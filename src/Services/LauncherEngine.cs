@@ -60,6 +60,24 @@ namespace L5ArgentinaLauncher.Services
         private string CachedDatabasePath(DatabaseEntry entry) =>
             Path.Combine(AppConstants.CacheDir, Path.GetFileName(entry.File));
 
+        /// <summary>
+        /// Borra de la raíz de la caché los .zip que ya no se usan: las bases de versiones anteriores y
+        /// el pack que dejaba JUGAR hasta ADR-064. Solo con la base vigente ya bajada, y solo .zip: la
+        /// copia de la base aplicada, el catálogo y los packs viven aparte. Devuelve cuántos borró.
+        /// </summary>
+        public int CleanStaleCache()
+        {
+            if (CommunityEntry == null || CommunityNeedsDownload()) return 0;
+            var keep = Path.GetFullPath(CachedDatabasePath(CommunityEntry));
+            var deleted = 0;
+            foreach (var zip in Directory.GetFiles(AppConstants.CacheDir, "*.zip"))
+            {
+                if (string.Equals(Path.GetFullPath(zip), keep, StringComparison.OrdinalIgnoreCase)) continue;
+                try { File.Delete(zip); deleted++; } catch { /* en uso: se limpia la próxima */ }
+            }
+            return deleted;
+        }
+
         /// <summary>True si la base comunidad hay que (re)descargarla (falta o cambió el hash).</summary>
         public bool CommunityNeedsDownload()
         {

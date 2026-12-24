@@ -71,7 +71,8 @@
                          nueva se la come el cuerpo: le recortaba el placeholder de Noticias. Debajo
                          de los botones del header hay lugar libre y es donde uno mira al abrir. -->
                     <StackPanel x:Name="PendingStrip" Orientation="Horizontal" HorizontalAlignment="Right"
-                                VerticalAlignment="Bottom" Margin="0,0,2,6">
+                                VerticalAlignment="Bottom" Margin="0,0,2,6" Background="Transparent"
+                                MouseLeftButtonUp="PendingStrip_Click">
                         <Ellipse x:Name="PendingDot" Width="9" Height="9" Margin="0,0,9,0"
                                  VerticalAlignment="Center" Fill="{StaticResource GoldDim}" />
                         <TextBlock x:Name="PendingText" Style="{StaticResource Body}"
@@ -222,8 +223,13 @@
                 <StackPanel Grid.Row="4" Margin="0,14,0,0" HorizontalAlignment="Right" MaxWidth="520">
                     <TextBlock x:Name="StatusText" Style="{StaticResource BodySmall}" Foreground="{StaticResource TextDim}"
                                HorizontalAlignment="Right" TextAlignment="Right" Text="{loc:Loc Status_Initializing}" />
-                    <ProgressBar x:Name="Progress" Style="{StaticResource LProgressBar}" Width="230" Margin="0,8,0,0"
-                                 HorizontalAlignment="Right" Visibility="Collapsed" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <ProgressBar x:Name="Progress" Style="{StaticResource LProgressBar}" Width="230" Margin="0,8,0,0"
+                                     HorizontalAlignment="Right" Visibility="Collapsed" />
+                        <Button x:Name="CancelPacksButton" Content="{loc:Loc Btn_Cancel}" Style="{StaticResource GhostButton}"
+                                Height="26" FontSize="13" Margin="12,4,0,0" Visibility="Collapsed"
+                                Click="CancelPacks_Click" />
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </DockPanel>

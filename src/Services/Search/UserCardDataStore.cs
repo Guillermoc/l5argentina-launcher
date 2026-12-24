@@ -95,8 +95,8 @@ namespace L5ArgentinaLauncher.Services.Search
 
             if (dto.Version >= CurrentVersion)
             {
-                foreach (var id in store.ResolveNames(dto.Favorites)) store.Data.Favorites.Add(id);
-                foreach (var id in store.ResolveNames(dto.Hidden)) store.Data.Hidden.Add(id);
+                store.Resolve(dto.Favorites, store.Data.Favorites, store._lostFavorites);
+                store.Resolve(dto.Hidden, store.Data.Hidden, store._lostHidden);
                 return store;
             }
 
@@ -148,8 +148,8 @@ namespace L5ArgentinaLauncher.Services.Search
             var dto = new Dto
             {
                 Version = CurrentVersion,
-                Favorites = NamesOf(Data.Favorites),
-                Hidden = NamesOf(Data.Hidden),
+                Favorites = NamesOf(Data.Favorites, _lostFavorites),
+                Hidden = NamesOf(Data.Hidden, _lostHidden),
             };
             Directory.CreateDirectory(Path.GetDirectoryName(AppConstants.UserCardsPath));
             File.WriteAllText(AppConstants.UserCardsPath,
@@ -158,10 +158,19 @@ namespace L5ArgentinaLauncher.Services.Search
 
         // ------------------------------------------------------------------ nombres ⇄ ids
 
-        /// <summary>Ids → nombres del catálogo, ordenados. Los ids sin carta no se escriben.</summary>
-        private List<string> NamesOf(IEnumerable<string> ids) =>
+        // Nombres del archivo que este catálogo no trae. Se vuelven a escribir tal cual: si la carta
+        // vuelve o se corrige el nombre, la marca reaparece en vez de haberse perdido al guardar.
+        private readonly List<string> _lostFavorites = new List<string>();
+        private readonly List<string> _lostHidden = new List<string>();
+
+        /// <summary>Nombres marcados que el catálogo actual no trae, para avisarlo.</summary>
+        public IReadOnlyList<string> Unresolved => _lostFavorites.Union(_lostHidden).ToList();
+
+        /// <summary>Ids → nombres del catálogo, más los que no resolvieron, ordenados.</summary>
+        private List<string> NamesOf(IEnumerable<string> ids, IEnumerable<string> lost) =>
             ids.Select(id => _repo?.GetCardById(id)?.Name)
                .Where(n => n != null)
+               .Union(lost)
                .OrderBy(n => n, StringComparer.Ordinal)
                .ToList();
 
@@ -169,10 +178,15 @@ namespace L5ArgentinaLauncher.Services.Search
         /// Nombres → ids. Usa la resolución tolerante del parser de txt, así un usercards.json
         /// editado a mano (o escrito con el nombre que usa el juego) resuelve igual que un mazo.
         /// </summary>
-        private IEnumerable<string> ResolveNames(IEnumerable<string> names) =>
-            (names ?? Enumerable.Empty<string>())
-                .Select(n => _repo?.GetCardByNameRelaxed(n)?.Id)
-                .Where(id => id != null);
+        private void Resolve(IEnumerable<string> names, ICollection<string> ids, ICollection<string> lost)
+        {
+            foreach (var name in names ?? Enumerable.Empty<string>())
+            {
+                var id = _repo?.GetCardByNameRelaxed(name)?.Id;
+                if (id != null) ids.Add(id);
+                else if (!string.IsNullOrWhiteSpace(name)) lost.Add(name);
+            }
+        }
 
         private string ResolveId(string id) => _repo?.GetCardById(id)?.Id;
 

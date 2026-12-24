@@ -16,6 +16,12 @@
   <!-- ══════════ Comunes ══════════ -->
   <data name="Common_NotConfigured" xml:space="preserve"><value>(sin configurar)</value></data>
   <data name="Btn_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Fmt_UserCardsLost" xml:space="preserve"><value>{0} favoritas u ocultas no están en la base actual ({1}). Se conservan por si vuelven.</value></data>
+  <data name="Btn_CancelDownload" xml:space="preserve"><value>Cancelar descarga</value></data>
+  <data name="Status_Canceling" xml:space="preserve"><value>Cancelando…</value></data>
+  <data name="Status_PackCanceled" xml:space="preserve"><value>Descarga cancelada.</value></data>
+  <data name="Fmt_PacksAllCanceled" xml:space="preserve"><value>Descarga cancelada: quedaron aplicados {0} de {1} packs.</value></data>
+  <data name="Pending_OpenPacksTip" xml:space="preserve"><value>Abrir el listado de packs de imágenes</value></data>
   <data name="Btn_Save" xml:space="preserve"><value>GUARDAR</value></data>
   <data name="Btn_Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="Dialog_OpenExeTitle" xml:space="preserve"><value>Elegí Sun and Moon.exe</value></data>

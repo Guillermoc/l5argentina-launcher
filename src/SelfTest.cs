@@ -307,6 +307,20 @@ namespace L5ArgentinaLauncher
                    !dupEngine.PackIsPending(dupEngine.ImagePacks.First(p => p.Id == "testpack")),
                 "Pendientes: el recomendado sin bajar avisa aunque esté en 1.0; un 1.0 común no");
             dupEngine.SyncImagesAsync(null).GetAwaiter().GetResult();
+            // Lo que quedó de versiones anteriores se limpia, sin tocar la base vigente ni lo que no es .zip
+            var oldZip = Path.Combine(AppConstants.CacheDir, "database-0.0.1.zip");
+            Directory.CreateDirectory(AppConstants.CacheDir);
+            File.WriteAllText(oldZip, "vieja");
+            var otherFile = Path.Combine(AppConstants.CacheDir, "no-tocar.xml");
+            File.WriteAllText(otherFile, "x");
+            var tooEarly = dupEngine.CleanStaleCache();
+            var kept = File.Exists(oldZip);
+            dupEngine.DownloadCommunityAsync(null).GetAwaiter().GetResult();
+            var cleaned = dupEngine.CleanStaleCache();
+            Assert((tooEarly == 0) == kept && cleaned + tooEarly >= 2 && !File.Exists(oldZip) && File.Exists(otherFile)
+                   && !dupEngine.CommunityNeedsDownload(),
+                "Caché: se borran los .zip viejos y queda la base vigente");
+            File.Delete(otherFile);
             Assert(dupEngine.PackIsCurrent(bundledPack),
                 "Pool: aplicado por JUGAR, el listado lo ve al día (no lo ofrece de nuevo)");
             Assert(dupEngine.Config.AppliedImagePacks.ContainsKey("samuraiEx"),
@@ -453,6 +467,7 @@ namespace L5ArgentinaLauncher
             // ---------- Ubicación de la previsualización con Alt (el cursor nunca queda adentro) ----------
             RunHoverPreviewTests();
             RunSideBySideTests();
+            RunCancelDownloadTests(tempRoot);
 
             // ---------- Opcional: e2e con archivos REALES del bucket ----------
             // Se activa pasando L5A_SELFTEST_BUCKET=<carpeta con manifest.json + zips reales>.
@@ -1092,6 +1107,16 @@ namespace L5ArgentinaLauncher
             Assert(saved.Contains("Jade Works") && !saved.Contains("Ivory032"),
                 "usercards: se guardan NOMBRES de carta, no ids (ADR-044)");
             Assert(!saved.Contains("\"lists\""), "usercards: ya no guarda listas");
+
+            // Un nombre que este catálogo no trae no se pierde al guardar, y se puede avisar
+            File.WriteAllText(ucPath, saved.Replace("\"Jade Works\"", "\"Jade Works\", \"Carta Que Ya No Está\""));
+            var lostStore = Services.Search.UserCardDataStore.Load(libM);
+            lostStore.ToggleHidden("TDoW012");
+            Assert(lostStore.Unresolved.SequenceEqual(new[] { "Carta Que Ya No Está" })
+                   && Services.Search.UserCardDataStore.Load(libM).Unresolved.Count == 1
+                   && lostStore.Data.Favorites.Count == 1,
+                "usercards: los nombres sin resolver se conservan y se informan");
+            File.WriteAllText(ucPath, saved);
 
             // La prueba de fuego de ADR-044: los ids del catálogo cambian y las favoritas siguen
             // apuntando a la misma carta (es lo que pasa cuando entra una base nueva).
@@ -1741,6 +1766,43 @@ namespace L5ArgentinaLauncher
                 "Lado a lado: mover una ventana las separa");
             Assert(Follow(new System.Windows.Rect(0, 0, 1000, 700), r, out _, out var nr4) && nr4 == r,
                 "Lado a lado: cambiar solo el alto no toca a la otra");
+        }
+
+        /// <summary>Cancelar corta en el momento, incluso con el servidor colgado a mitad de archivo.</summary>
+        private static void RunCancelDownloadTests(string tempRoot)
+        {
+            Line("");
+            Line("=== Cancelar una descarga ===");
+            var server = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+            server.Start();
+            try
+            {
+                var port = ((System.Net.IPEndPoint)server.LocalEndpoint).Port;
+                var accept = server.AcceptTcpClientAsync();
+                var dest = Path.Combine(tempRoot, "cancelar", "pack.zip");
+                using (var cts = new System.Threading.CancellationTokenSource())
+                {
+                    var download = new DownloadService().DownloadAndVerifyAsync(
+                        new Uri("http://127.0.0.1:" + port + "/pack.zip"), new string('0', 64), dest, null, cts.Token);
+                    using (var client = accept.GetAwaiter().GetResult())
+                    {
+                        // promete un mega, manda 4 bytes y se queda callado
+                        var head = System.Text.Encoding.ASCII.GetBytes(
+                            "HTTP/1.1 200 OK\r\nContent-Length: 1048576\r\n\r\nabcd");
+                        client.GetStream().Write(head, 0, head.Length);
+                        System.Threading.Thread.Sleep(200);
+                        var running = !download.IsCompleted;
+                        cts.Cancel();
+                        var canceled = false;
+                        try { download.Wait(3000); }
+                        catch (AggregateException ex) { canceled = ex.InnerException is OperationCanceledException; }
+                        Assert(running && canceled, "Descargas: cancelar corta aunque el servidor no mande nada más");
+                    }
+                }
+                Assert(!File.Exists(dest) && !File.Exists(dest + ".part"),
+                    "Descargas: una cancelada no deja archivos a medias");
+            }
+            finally { server.Stop(); }
         }
 
         /// <summary>

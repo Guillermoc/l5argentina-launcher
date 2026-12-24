@@ -224,7 +224,14 @@ namespace L5ArgentinaLauncher.Views
 
             _initializing = false;
             Recompute();
-            Loaded += (s, e) => NameBox.Focus();
+            Loaded += (s, e) =>
+            {
+                NameBox.Focus();
+                var lost = _store.Unresolved;
+                if (lost.Count > 0)
+                    ShowDeckFeedback(Strings.Format("Fmt_UserCardsLost", lost.Count,
+                        string.Join(", ", lost.Take(3)) + (lost.Count > 3 ? "…" : "")), error: true);
+            };
         }
 
         // ------------------------------------------------------------------ title bar custom

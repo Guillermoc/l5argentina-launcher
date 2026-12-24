@@ -265,15 +265,15 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   publicar: la ventana de primer arranque era la única y, al cerrarla, WPF terminaba la app. Reproducido
   y verificado con una instalación falsa. **Al publicar, sacar el recuadro rojo del bug del instructivo
   del launcher en `web/recursos/`.**
-- ⬜ El aviso de novedades podría abrir el listado de packs con un click (hoy hay que ir al botón).
-- ⬜ Cancelar una descarga de packs a mitad de camino (ni el pack suelto ni la tanda tienen cómo).
-- ⬜ El zip del pack recomendado que dejaba JUGAR en `cache\` ya no se usa: limpiarlo. Verificado el
-  2026-11-30: `SyncImagesAsync` lo baja a `cache\<archivo>` (`LauncherEngine.cs:181`) y nada lo borra;
-  hoy solo lo llama el self-test. Los packs del listado sí se borran al aplicarse.
+- ⏳ El aviso de novedades abre el listado de packs con un click. Hecho el 2026-12-24; falta mirarlo.
+- ⏳ Cancelar una descarga de packs, suelto o la tanda, desde la pantalla y desde el listado. Corta en el
+  momento; un pack que ya se está copiando termina. Hecho el 2026-12-24; falta probarlo con uno real.
+- ✅ La caché se limpia sola: con la base vigente bajada, se borran los `.zip` de bases anteriores y el del
+  pack que dejaba JUGAR (`CleanStaleCache`). 2026-12-24, sin publicar.
 
 **Estado del usuario**
-- ⬜ Aviso al usuario cuando una actualización de la base deja nombres sin resolver (hoy esas
-  entradas se descartan en silencio) — ver [ADR-044](DECISIONS.md#adr-044).
+- ✅ Las favoritas y ocultas que la base nueva no trae **se conservan** en `usercards.json` y el Buscador lo
+  avisa al abrir; antes se perdían al guardar ([ADR-044](DECISIONS.md#adr-044)). 2026-12-24, sin publicar.
 - ⬜ Escribir el contrato del `cards_db.json` en `technical/contratos/` (qué puede cambiar entre
   versiones sin romper el estado del usuario: los `id` sí, los **nombres no**).
 
