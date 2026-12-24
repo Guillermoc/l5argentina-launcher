@@ -1341,6 +1341,15 @@ namespace L5ArgentinaLauncher
             filled = DeckLink.Fill(repo, repo.CreateDeck("Txt", "deck"), got);
             Assert(got.Name == "Otro" && filled.Imported == 3 && filled.NotFoundNames.Single() == "Inventada" && filled.OverLimit == 2,
                 "Link recibido: lo que no existe y las copias de más se informan");
+            var openId = repo.CreateDeck("Abierto", "deck");
+            repo.ImportCards(openId, "2 Rout");
+            filled = DeckLink.Fill(repo, openId, DeckLink.FromText("# Otro - (3) [2]\n2x Rout\nMinting House"));
+            Assert(filled.Imported == 2 && filled.OverLimit == 1 && repo.GetDeckById(openId).Name == "Abierto" &&
+                   repo.GetDeckById(openId).Cards.Sum(c => c.Quantity) == 4,
+                "Link recibido: agregado a un mazo se suma a lo que tenía, hasta el tope");
+            filled = DeckLink.Fill(repo, listCopy, DeckLink.FromText("3 Rout\n3 Rout", true));
+            Assert(filled.Imported <= 1 && filled.NotFound == 0 && repo.GetDeckById(listCopy).Cards.All(c => c.Quantity == 1),
+                "Link recibido: agregado a una lista, sigue con una copia de cada carta");
 
             var empty = repo.CreateDeck("Vacío", "deck");
             Assert(DeckLink.For(repo, empty) == null, "Link: sin cartas no hay link");

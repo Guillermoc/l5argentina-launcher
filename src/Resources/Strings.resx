@@ -367,7 +367,7 @@
   <data name="Deck_OpenSearchTip" xml:space="preserve"><value>Abre el Buscador para agregar cartas a este mazo</value></data>
   <data name="Deck_MenuTip" xml:space="preserve"><value>Renombrar, duplicar, compartir, importar, exportar, carpeta, eliminar</value></data>
   <data name="Deck_Import" xml:space="preserve"><value>Importar</value></data>
-  <data name="Deck_ImportTip" xml:space="preserve"><value>Si copiaste un link de un mazo, te muestra qué trae y lo guarda aparte. Si copiaste un texto, suma esas cartas al mazo abierto.</value></data>
+  <data name="Deck_ImportTip" xml:space="preserve"><value>Lee el link o el texto de un mazo que copiaste, te muestra qué trae y lo suma al que está abierto o crea uno nuevo</value></data>
   <data name="Deck_Export" xml:space="preserve"><value>Exportar</value></data>
   <data name="Deck_ExportTip" xml:space="preserve"><value>Copia el mazo al portapapeles en el formato de la app Android</value></data>
   <data name="Deck_ImportMenu" xml:space="preserve"><value>Importar del portapapeles…</value></data>
@@ -380,10 +380,13 @@
 {1} cartas, {2} distintas</value></data>
   <data name="Fmt_ReceivedMissing" xml:space="preserve"><value>No se van a guardar ({0}):</value></data>
   <data name="Fmt_ReceivedOverLimit" xml:space="preserve"><value>Copias de más, que pasan el tope de su carta: {0}</value></data>
-  <data name="Deck_ReceivedPartial" xml:space="preserve"><value>Guardado, pero no entró todo.</value></data>
-  <data name="Deck_ReceivedHint" xml:space="preserve"><value>Se guarda aparte: no cambia nada de lo que ya tenés. Una lista lleva una sola copia de cada carta.</value></data>
-  <data name="Deck_SaveAsDeck" xml:space="preserve"><value>Guardar como mazo</value></data>
-  <data name="Deck_SaveAsList" xml:space="preserve"><value>Guardar como lista</value></data>
+  <data name="Fmt_ReceivedAdded" xml:space="preserve"><value>Cartas agregadas a {0}: {1}</value></data>
+  <data name="Fmt_ReceivedOpen" xml:space="preserve"><value>Abierto ahora: {0}</value></data>
+  <data name="Deck_ReceivedHint" xml:space="preserve"><value>Una lista lleva una sola copia de cada carta.</value></data>
+  <data name="Deck_AddToOpenDeck" xml:space="preserve"><value>Agregar al mazo abierto</value></data>
+  <data name="Deck_AddToOpenList" xml:space="preserve"><value>Agregar a la lista abierta</value></data>
+  <data name="Deck_SaveAsDeck" xml:space="preserve"><value>Crear mazo nuevo</value></data>
+  <data name="Deck_SaveAsList" xml:space="preserve"><value>Crear lista nueva</value></data>
   <data name="Fmt_ReceivedSaved" xml:space="preserve"><value>Guardado: {0}</value></data>
   <data name="Deck_ShareLinkMenu" xml:space="preserve"><value>Copiar link para compartir</value></data>
   <data name="Deck_ShareLinkTip" xml:space="preserve"><value>Copia un link que abre estas cartas en el buscador de l5argentina.com.ar. El que lo recibe no necesita instalar nada.</value></data>
@@ -413,7 +416,6 @@
   <data name="Deck_UnknownTip" xml:space="preserve"><value>Línea del .txt que no matchea el catálogo actual. Se conserva tal cual al guardar (no se pierde); reaparece como carta si el catálogo la trae.</value></data>
   <data name="Deck_RemoveEntryTip" xml:space="preserve"><value>Quitar del mazo</value></data>
   <data name="Deck_ImportEmptyClipboard" xml:space="preserve"><value>El portapapeles no tiene texto para importar.</value></data>
-  <data name="Fmt_DeckImportResult" xml:space="preserve"><value>Importadas: {0}. No encontradas/rechazadas: {1}.</value></data>
   <data name="Deck_Exported" xml:space="preserve"><value>Mazo copiado al portapapeles</value></data>
   <data name="Deck_PromptOk" xml:space="preserve"><value>Aceptar</value></data>
   <data name="Deck_PromptCancel" xml:space="preserve"><value>Cancelar</value></data>

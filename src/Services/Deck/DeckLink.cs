@@ -90,7 +90,7 @@ namespace L5ArgentinaLauncher.Services.Deck
         }
 
         /// <summary>
-        /// Carga lo recibido en un mazo o lista vacío. Un mazo pasa por las reglas de siempre
+        /// Suma lo recibido a un mazo o lista, vacío o no. Un mazo pasa por las reglas de siempre
         /// (<see cref="DeckRepository.ImportCards"/>); una lista toma todo lo que exista, porque es
         /// material para mirar y no un mazo legal (ADR-045).
         /// </summary>

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -82,19 +83,19 @@ namespace L5ArgentinaLauncher.Views
         }
 
         /// <summary>
-        /// Elegir entre dos acciones, o cancelar. Devuelve 0 (la primera, que es el default), 1 o
+        /// Elegir entre varias acciones, o cancelar. Devuelve el índice (la primera es el default) o
         /// null si se canceló.
         /// </summary>
-        public static int? Choose(Window owner, string title, string message, string first, string second)
+        public static int? Choose(Window owner, string title, string message, params string[] actions)
         {
             var body = new StackPanel();
             body.Children.Add(Label(owner, message, wrap: true));
 
             StackPanel buttons;
             var dialog = Shell(owner, title, body, out buttons);
-            dialog.MaxWidth = 560; // tres botones no entran en el ancho de los otros
+            dialog.MaxWidth = 720; // los botones no entran en el ancho de los otros diálogos
             int? choice = null;
-            var options = new[] { Action(owner, first, isDefault: true), Action(owner, second, isDefault: false) };
+            var options = actions.Select((text, i) => Action(owner, text, isDefault: i == 0)).ToArray();
             for (var i = 0; i < options.Length; i++)
             {
                 var index = i;
