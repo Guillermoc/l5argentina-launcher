@@ -209,6 +209,7 @@ namespace L5ArgentinaLauncher.Services.Search
                     Focus = ToIntOrNull(Str(obj["focus"])),
                     GoldProduction = ParseStatInt(Str(obj["gold_production"])),
                     GoldProductionSpecial = IsSpecialStat(Str(obj["gold_production"])),
+                    GoldProductionText = Str(obj["gold_production"]),
                     ProvinceStrength = ToIntOrNull(Str(obj["province_strength"])),
                     StartingHonor = ToIntOrNull(Str(obj["starting_honor"])),
                     Artist = Str(obj["artist"]),

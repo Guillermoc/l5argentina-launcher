@@ -35,6 +35,7 @@ namespace L5ArgentinaLauncher.Models
         public int? Focus { get; set; }
         public int? GoldProduction { get; set; }
         public bool GoldProductionSpecial { get; set; }
+        public string GoldProductionText { get; set; }  // tal como viene ("2*", "+0"): GoldProduction pierde la base de un condicional
         public int? ProvinceStrength { get; set; }
         public int? StartingHonor { get; set; }
         public string Artist { get; set; }
@@ -75,6 +76,7 @@ namespace L5ArgentinaLauncher.Models
         public string DisplayHonor => HonorReqNegative ? "-" : Honor?.ToString() ?? "";
         public string DisplayPersonalHonor => PersonalHonorNegative ? "-" : PersonalHonor?.ToString() ?? "";
         public string DisplayFocus => Focus?.ToString() ?? "";
+        public string DisplayGold => GoldProductionSpecial ? GoldProductionText : GoldProduction?.ToString() ?? "";
         public string DisplaySets => JoinPipe(Sets);
         public string DisplayKeywords => JoinPipe(Keywords, " • ");
         public string DisplayLegality => JoinPipe(Legality);

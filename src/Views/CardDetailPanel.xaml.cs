@@ -328,7 +328,7 @@ namespace L5ArgentinaLauncher.Views
             Add("Search_StatHonor", card.DisplayHonor);
             Add("Search_StatPHonor", card.DisplayPersonalHonor);
             Add("Search_StatFocus", card.DisplayFocus);
-            Add("Search_StatGold", card.GoldProductionSpecial ? "*" : card.GoldProduction?.ToString());
+            Add("Search_StatGold", card.DisplayGold);
             Add("Search_StatProvince", card.ProvinceStrength?.ToString());
             Add("Search_StatStartHonor", card.StartingHonor?.ToString());
             return string.Join(" · ", parts);

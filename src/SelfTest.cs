@@ -1811,6 +1811,13 @@ namespace L5ArgentinaLauncher
                 "\"," + extra + "\"printings\":[{\"id\":\"" + id + "\",\"edition\":\"" + edition +
                 "\",\"image\":\"images/cards/" + edition + "/" + id + ".jpg\",\"legalities\":[\"" +
                 edition.ToLowerInvariant() + "\"],\"current\":true}]}";
+            {
+                var oro = Services.Search.CatalogImporter.Import("[" + string.Join(",",
+                    new[] { "2*", "*", "5", "+0" }.Select((g, n) =>
+                        $"{{\"id\":\"o{n}\",\"type\":\"holding\",\"name\":\"Oro {n}\",\"gold_production\":\"{g}\"}}")) + "]", null, null);
+                Assert(string.Join("|", oro.Cards.Select(c => c.DisplayGold)) == "2*|*|5|0",
+                    "El detalle muestra el oro condicional con su base (2*), no solo el asterisco");
+            }
             var catalog = Services.Search.CatalogImporter.Import("[" + string.Join(",",
                 CardJson("S1", "Bayushi Saya", "7", "Samurai", "\"replacedBy\":\"I1\","),
                 CardJson("I1", "Bayushi Shizuka", "5", "Ivory", "\"keywords\":[\"Soul of Bayushi Saya\"],"),

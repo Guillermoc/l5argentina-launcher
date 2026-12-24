@@ -117,6 +117,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 ## 3. Producto (v2 y más adelante)
 
 - ✅ **Torneos**: un botón que abre la web ([ADR-072](DECISIONS.md#adr-072)), 2026-12-24, sin publicar.
+- ✅ **Oro condicional en el detalle**: muestra `2*` y no solo `*` (`DAT-30` de db), 2026-12-24, sin publicar.
 - ✅ **Mantenimiento del manifest.** Ya no es del launcher: desde el 2026-11-28 la base sale como el
   paquete `launcher_db` del pipeline de DB y Tools, y Tools reescribe el manifest de `sunandmoon/` al
   promover a production (`db:DAT-23`, ADR-018 de DB, `tools/docs/BUCKET.md`). La firma del manifest
