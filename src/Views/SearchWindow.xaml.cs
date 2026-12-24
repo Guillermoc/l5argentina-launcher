@@ -290,7 +290,7 @@ namespace L5ArgentinaLauncher.Views
                 if (again != null && ResultsList.Visibility == Visibility.Visible)
                 {
                     ResultsList.SelectedItem = again;
-                    ResultsList.ScrollIntoView(again);
+                    if (!_keepScroll) ResultsList.ScrollIntoView(again);
                 }
             }
         }
@@ -625,7 +625,7 @@ namespace L5ArgentinaLauncher.Views
 
             _gridDirty = false;
             ChunkGrid();
-            ScrollGridToSelected(); // sync de scroll al entrar a la grilla / recomputar
+            if (!_keepScroll) ScrollGridToSelected(); // sync de scroll al entrar a la grilla / recomputar
         }
 
         private void ChunkGrid()
@@ -1478,7 +1478,9 @@ namespace L5ArgentinaLauncher.Views
             _store.ToggleFavorite(card.Id);
             UpdateDetailActions();
             RefreshCellStates();
-            Recompute(); // por si "Solo favoritas" está activo
+            // Solo si el filtro depende de esto: recalcular siempre reconstruía la grilla y la
+            // movía de lugar con cada ★ (gunso:T-63).
+            if (QuickFavBtn.IsChecked == true) RecomputeInPlace();
         }
 
         private void ToggleHidden(Card card)
@@ -1487,7 +1489,39 @@ namespace L5ArgentinaLauncher.Views
             _store.ToggleHidden(card.Id);
             UpdateDetailActions();
             RefreshCellStates();
-            Recompute(); // por default las ocultas desaparecen del resultado
+            // Por default las ocultas desaparecen del resultado. Con "Ver ocultas" y sin filtrar por
+            // ellas, ocultar una carta no cambia la lista.
+            if (_lastCriteria == null || !_lastCriteria.IncludeHidden || _lastCriteria.OnlyHidden
+                || (QuickListBtn.IsChecked == true && _activeSet?.Kind == SetKind.Hidden))
+                RecomputeInPlace();
+        }
+
+        /// <summary>
+        /// Recalcula sin mover el scroll: para cuando el resultado cambia por una acción sobre una
+        /// carta y no por un filtro nuevo. Sin esto la lista volvía arriba, o saltaba a la seleccionada.
+        /// </summary>
+        private void RecomputeInPlace()
+        {
+            var list = CardGrid.Visibility == Visibility.Visible ? (ItemsControl)CardGrid : ResultsList;
+            var offset = FindScrollViewer(list)?.VerticalOffset ?? 0;
+            _keepScroll = true;
+            try { Recompute(); }
+            finally { _keepScroll = false; }
+            list.UpdateLayout(); // el alto nuevo tiene que existir antes de volver a la posición
+            FindScrollViewer(list)?.ScrollToVerticalOffset(offset);
+        }
+
+        private bool _keepScroll;
+
+        private static ScrollViewer FindScrollViewer(DependencyObject root)
+        {
+            if (root is ScrollViewer sv) return sv;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var found = FindScrollViewer(VisualTreeHelper.GetChild(root, i));
+                if (found != null) return found;
+            }
+            return null;
         }
 
         private static Card CellCard(object sender) =>

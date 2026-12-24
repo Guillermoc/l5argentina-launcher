@@ -156,6 +156,24 @@
                                    FontSize="11" FontWeight="Bold" Foreground="{StaticResource Gold}" />
                     </Border>
 
+                    <!-- Marca de favorita, siempre visible: el ★ de la barra de acciones solo se ve al
+                         pasar el mouse. Va antes que la barra, que la tapa con su propio ★. -->
+                    <Border CornerRadius="8" Padding="6,1" Margin="0,0,7,7" BorderThickness="1"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                            Background="#E5140A05" BorderBrush="{StaticResource GoldDim}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsFav}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="★" FontSize="12" Foreground="{StaticResource Gold}" />
+                    </Border>
+
                     <!-- Barra de acciones (hover / seleccionada): mazo activo, favorita,
                          oculta, lista activa -->
                     <Border VerticalAlignment="Bottom" Background="#E0140A05" CornerRadius="0,0,5,5"

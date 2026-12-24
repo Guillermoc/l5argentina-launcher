@@ -154,11 +154,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   En el código tienen contenido (`+*`, `*`, `−`) y tooltip (`CardFilterPanel.xaml.cs:417-425`,
   `:454-461`), pero en la captura no se ve: probablemente lo corta el ancho del panel (sin verificar).
   Que el label se vea siempre ("incluir +*") o un encabezado sobre la columna, y revisar el ancho mínimo.
-- ⬜ **Marcar favorita mueve la lista y no da feedback** (`gunso:T-63`, tester, 2026-11-30). Alta,
-  próxima versión. `ToggleFavorite` llama siempre a `Recompute()` (`SearchWindow.xaml.cs:1472-1479`),
-  aunque "Solo favoritas" no esté activo: probable origen del salto. Recalcular solo con ese filtro
-  activo (lo mismo para ocultas) y conservar el scroll; la `★` visible en la celda siempre que sea
-  favorita, no solo en el overlay del mouse (sin verificar cómo se ve hoy).
+- ⏳ **Marcar favorita movía la lista y no daba feedback** (`gunso:T-63`, tester, 2026-11-30): solo
+  recalcula si el filtro depende de eso, conserva el scroll, y las favoritas llevan una `★` fija en la
+  celda. Hecho el 2026-12-24; falta mirarlo en pantalla. En la vista Lista la fila no marca favoritas.
 - ⬜ **Autocompletado de keywords navegable con el teclado** (`gunso:T-62`, tester, 2026-11-30). Media,
   próxima versión si entra. Hoy Tab o flecha abajo eligen la primera opción, la escriben y cierran la
   lista. Flechas para moverse sin cerrar, Enter o Tab confirman, Escape cierra sin elegir. Lo mismo en

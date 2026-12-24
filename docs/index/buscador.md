@@ -104,7 +104,9 @@ completo. Es el `summaryOf` de la app, y acá pesa **más**: el panel de filtros
 de por qué.
 
 **Barra de acciones por celda** — `−`/`+` contra el mazo activo (con feedback del `AddCardResult`),
-`★` favorita, `⊘` ocultar, `≡` lista activa; badge con la cantidad en el mazo ("2/3").
+`★` favorita, `⊘` ocultar, `≡` lista activa; badge con la cantidad en el mazo ("2/3") y marca `★`
+siempre visible en las favoritas. Marcar favorita u ocultar solo recalcula si el filtro activo depende
+de eso, y sin mover el scroll (`RecomputeInPlace`, `gunso:T-63`).
 Doble click = agregar al mazo activo. **Click derecho = copiar el arte** al portapapeles (sin
 tooltip en la celda: saltaba en cada carta y la acción está en el `?`); se
 re-decodifica el archivo a tamaño completo (`CardImageClipboard`), no se copia la miniatura de 340 px
