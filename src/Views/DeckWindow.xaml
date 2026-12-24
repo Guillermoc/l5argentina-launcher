@@ -117,7 +117,8 @@
                             <!-- Buscar por nombre del mazo o por una carta que contenga -->
                             <Grid Margin="0,7,0,0">
                                 <TextBox x:Name="DeckSearchBox" Style="{StaticResource InvertedTextBox}"
-                                         Height="28" FontSize="12" TextChanged="DeckSearch_Changed" />
+                                         Height="28" FontSize="12" TextChanged="DeckSearch_Changed"
+                                         PreviewKeyDown="DeckSearch_PreviewKeyDown" />
                                 <TextBlock Text="{loc:Loc Deck_SearchHint}" Foreground="{StaticResource InputPlace}"
                                            Margin="12,0" VerticalAlignment="Center"
                                            IsHitTestVisible="False" FontSize="11">

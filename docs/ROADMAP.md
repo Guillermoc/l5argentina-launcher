@@ -155,18 +155,17 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⏳ **Marcar favorita movía la lista y no daba feedback** (`gunso:T-63`, tester, 2026-11-30): solo
   recalcula si el filtro depende de eso, conserva el scroll, y las favoritas llevan una `★` fija en la
   celda. Hecho el 2026-12-24; falta mirarlo en pantalla. En la vista Lista la fila no marca favoritas.
-- ⬜ **Autocompletado de keywords navegable con el teclado** (`gunso:T-62`, tester, 2026-11-30). Media,
-  próxima versión si entra. Hoy Tab o flecha abajo eligen la primera opción, la escriben y cierran la
-  lista. Flechas para moverse sin cerrar, Enter o Tab confirman, Escape cierra sin elegir. Lo mismo en
-  keywords excluidas y en el selector de mazos.
+- ⏳ **Autocompletado de keywords navegable con el teclado** (`gunso:T-62`, tester, 2026-11-30):
+  flechas recorren sin cerrar, Enter o Tab confirman, Escape cierra sin elegir. Igual en keywords
+  excluidas y en el selector de mazos. Hecho el 2026-12-24; falta probarlo a mano.
 - ⬜ **Texto de la carta seleccionable en el detalle** (`gunso:T-64`, tester, 2026-11-30). Media, próxima
   versión si entra. Nombre, texto, flavor y demás son `TextBlock` (`CardDetailPanel.xaml:59-86`), que no
   se seleccionan. Un `RichTextBox` de solo lectura sin borde que conserve las negritas, o un botón
   "copiar texto" al lado de "copiar imagen".
-- ⬜ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1). Alta.
-  El autocompletado las muestra, pero el `filters.json` de DB las agrupa desde el 2026-09-18 (filters
-  3.4.3). La lista se arma con `filters.keywords` (`CatalogImporter.cs:68-72`): ver qué `filters` le
-  llega al launcher por el pool, o si la captura del tester era de un catálogo viejo.
+- ✅ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1):
+  de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
+  (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el
+  archivo: no hay nada que corregir acá. Al tester le alcanza con refrescar (2026-12-24).
 - ⬜ Contador de cartas en el selector de conjunto (hoy solo se ve en la solapa Listas del editor).
 - ⬜ Renombrar una lista desde la barra del Buscador (hoy hay que ir a la ventana de Mazos).
 - ⬜ `Ctrl+click` para agregar también desde la vista de tabla (hoy solo en la grilla, donde el

@@ -555,7 +555,55 @@ namespace L5ArgentinaLauncher.Views
 
         private void DeckPicker_Unchecked(object sender, RoutedEventArgs e) => DeckPickerPopup.IsOpen = false;
 
-        private void DeckPickerPopup_Closed(object sender, EventArgs e) => DeckPickerBtn.IsChecked = false;
+        private void DeckPickerPopup_Closed(object sender, EventArgs e)
+        {
+            DeckPickerBtn.IsChecked = false;
+            // se recorrió la lista con las flechas y no se confirmó: vuelve a marcar el mazo abierto
+            HighlightDeck((DeckList.ItemsSource as IEnumerable<DeckItemVm>)
+                ?.FirstOrDefault(i => i.Id == _selectedDeckId));
+        }
+
+        /// <summary>
+        /// Teclado del picker desde la caja de búsqueda: las flechas recorren la lista sin abrir el
+        /// mazo, Enter o Tab abren el marcado, Escape cierra sin elegir (gunso:T-62).
+        /// </summary>
+        private void DeckSearch_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            switch (e.Key)
+            {
+                case Key.Down:
+                case Key.Up:
+                    if (DeckList.Items.Count == 0) break;
+                    var next = DeckList.SelectedIndex + (e.Key == Key.Down ? 1 : -1);
+                    HighlightDeck(DeckList.Items[Math.Max(0, Math.Min(DeckList.Items.Count - 1, next))]);
+                    break;
+                case Key.Tab:
+                case Key.Enter:
+                    // sin una opción nueva marcada no hay nada que confirmar
+                    var marked = (DeckList.SelectedItem as DeckItemVm)?.Id;
+                    if (marked == null || marked == _selectedDeckId) return;
+                    DeckList_SelectionChanged(DeckList, null);
+                    break;
+                case Key.Escape:
+                    DeckPickerBtn.IsChecked = false;
+                    break;
+                default: return;
+            }
+            e.Handled = true;
+        }
+
+        /// <summary>Marca un mazo en la lista del picker sin abrirlo.</summary>
+        private void HighlightDeck(object item)
+        {
+            var was = _syncing;
+            _syncing = true;
+            try
+            {
+                DeckList.SelectedItem = item;
+                if (item != null) DeckList.ScrollIntoView(item);
+            }
+            finally { _syncing = was; }
+        }
 
         private string DeckSubtitle(Models.Deck deck)
         {

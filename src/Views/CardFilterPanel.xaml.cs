@@ -73,6 +73,9 @@ namespace L5ArgentinaLauncher.Views
         public CardFilterPanel()
         {
             InitializeComponent();
+            // En el panel y no en cada combo: el ComboBox atiende las flechas en su propio
+            // OnPreviewKeyDown, que corre antes que un handler puesto sobre él.
+            PreviewKeyDown += KwPreviewKeyDown;
         }
 
         /// <summary>Arma chips, sets, filas de stats y el autocomplete de keywords.</summary>
@@ -494,6 +497,70 @@ namespace L5ArgentinaLauncher.Views
             if (e.Key == Key.Enter) { AddKeyword(NegKwCombo, _negKeywords, NegKwChips); e.Handled = true; }
         }
 
+        /// <summary>Lo tipeado en el combo antes de recorrer las sugerencias (lo restaura Escape).</summary>
+        private string _kwTyped = "";
+
+        /// <summary>
+        /// Teclado del autocomplete: flechas y RePág/AvPág recorren sin cerrar, Enter o Tab
+        /// confirman, Escape cierra y devuelve lo tipeado (gunso:T-62). Por defecto el ComboBox
+        /// escribía la primera opción, que al coincidir exacto cerraba la lista.
+        /// </summary>
+        private void KwPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            var negative = NegKwCombo.IsKeyboardFocusWithin;
+            var combo = negative ? NegKwCombo : KwCombo;
+            if (!combo.IsKeyboardFocusWithin || Keyboard.Modifiers != ModifierKeys.None) return;
+
+            if (!combo.IsDropDownOpen)
+            {
+                if (e.Key != Key.Down && e.Key != Key.Up) return;
+                _kwTyped = combo.Text ?? "";
+                if (combo.Items.Count > 0) combo.IsDropDownOpen = true;
+                e.Handled = true;
+                return;
+            }
+
+            switch (e.Key)
+            {
+                case Key.Down: MoveKwHighlight(combo, 1); break;
+                case Key.Up: MoveKwHighlight(combo, -1); break;
+                case Key.PageDown: MoveKwHighlight(combo, 8); break;
+                case Key.PageUp: MoveKwHighlight(combo, -8); break;
+                case Key.Tab when combo.SelectedIndex < 0: return; // nada recorrido: Tab sigue de largo
+                case Key.Enter:
+                case Key.Tab:
+                    AddKeyword(combo, negative ? _negKeywords : _keywords, negative ? NegKwChips : KwChips);
+                    break;
+                case Key.Escape: SetKwText(combo, -1, _kwTyped); combo.IsDropDownOpen = false; break;
+                default: return;
+            }
+            e.Handled = true;
+        }
+
+        private void MoveKwHighlight(ComboBox combo, int delta)
+        {
+            if (combo.Items.Count == 0) return;
+            var next = combo.SelectedIndex < 0
+                ? (delta > 0 ? 0 : combo.Items.Count - 1)
+                : Math.Max(0, Math.Min(combo.Items.Count - 1, combo.SelectedIndex + delta));
+            SetKwText(combo, next, (string)combo.Items[next]);
+            (combo.ItemContainerGenerator.ContainerFromIndex(next) as FrameworkElement)?.BringIntoView();
+        }
+
+        /// <summary>Elige una opción (o ninguna) y su texto sin volver a filtrar las sugerencias.</summary>
+        private void SetKwText(ComboBox combo, int index, string text)
+        {
+            var was = _kwUpdating;
+            _kwUpdating = true;
+            try
+            {
+                combo.SelectedIndex = index;
+                combo.Text = text;
+                (combo.Template?.FindName("PART_EditableTextBox", combo) as TextBox)?.Select(text.Length, 0);
+            }
+            finally { _kwUpdating = was; }
+        }
+
         /// <summary>
         /// Autocomplete por "contiene" (como las sugerencias de la app): filtra los códigos con
         /// el fragmento tipeado y abre el dropdown. Con match exacto no lo reabre (evita que el
@@ -506,6 +573,7 @@ namespace L5ArgentinaLauncher.Views
             try
             {
                 var text = combo.Text ?? "";
+                _kwTyped = text;
                 var editBox = combo.Template?.FindName("PART_EditableTextBox", combo) as TextBox;
                 var caret = editBox?.CaretIndex ?? text.Length;
 
