@@ -42,7 +42,7 @@ Versión actual: **0.11.0**.
 | Resumen de filtros activos y copiar imagen con click derecho | ✅ | v0.6.0 | [index/buscador.md](docs/index/buscador.md) |
 | Zoom de grilla en 4 tamaños, previsualización con Alt y atajos (`?`) | ✅ | v0.6.0 | [index/ui.md](docs/index/ui.md) |
 | Ventanas lado a lado y adaptación a ventanas angostas | ✅ | v0.6.0 | [index/ui.md](docs/index/ui.md) |
-| Copiar un link que abre el mazo o la lista en el buscador de la web, y pegar uno recibido para guardarlo | ✅ | sin publicar | [index/mazos.md](docs/index/mazos.md) |
+| Copiar un link que abre el mazo o la lista en el buscador de la web, y pegar uno recibido (o un txt) para sumarlo al abierto o crear uno nuevo | ✅ | sin publicar | [index/mazos.md](docs/index/mazos.md) |
 | Exportar el mazo a PDF para imprimir proxies (3×3 en A4/Carta, tamaño real; A3 apaisado al doble) | ✅ | v0.7.0 | [DECISIONS ADR-049](docs/DECISIONS.md#adr-049) |
 | Buscador y Mazos abren juntos como un espacio de trabajo | ✅ | v0.7.0 | [DECISIONS ADR-052](docs/DECISIONS.md#adr-052) |
 | Paneles ajustables con el mouse y agrupados por objeto | ✅ | v0.7.0 | [DECISIONS ADR-051](docs/DECISIONS.md#adr-051) |
@@ -202,7 +202,7 @@ quedan al lado).
 
 Un harness de verificación monta un bucket+instalación falsos en `%TEMP%` y ejercita el pipeline real
 (hash, confinamiento de origen, zip-slip, backups, base zippeada, catálogo y packs del pool) sin tocar
-tu instalación — **461 checks**, incluidos los **53 golden tests de paridad** del motor del Buscador y
+tu instalación — **463 checks**, incluidos los **53 golden tests de paridad** del motor del Buscador y
 los **25 golden tests** del deckbuilder, ambos contra la lógica real de la app Android:
 
 ```sh

@@ -207,8 +207,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   ([ADR-067](DECISIONS.md#adr-067)). Hecho el 2026-12-24; falta mirarlo en pantalla.
 - ⏳ **Copiar link para compartir**: abre el mazo o la lista en el buscador de la web (`gunso:T-50`). Hecho
   el 2026-12-24 y comprobado contra la web publicada; falta la prueba manual. El QR no está.
-- ⏳ **Pegar un link recibido** en *Importar del portapapeles*: muestra qué trae y lo guarda como mazo o
-  lista nuevos (`gunso:T-51`). Hecho el 2026-12-24; falta la prueba manual.
+- ⏳ **Pegar un link recibido** en *Importar del portapapeles*: muestra qué trae y deja
+  sumarlo al abierto o crear un mazo o una lista. Un txt, igual (`gunso:T-51`). Hecho el 2026-12-24; falta la prueba manual.
 - ⏸️ Goldfish (sandbox de testeo) — fuera de alcance; la spec del handoff lo cubre si se quiere.
 - ⏸️ Grupos de usuario (carpetas de mazos) — no portados. `deck_card_groups` (un grupo excluyente por
   carta) queda descartado: las etiquetas cubren el caso con un modelo mejor.

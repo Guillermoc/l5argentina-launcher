@@ -2483,24 +2483,12 @@ namespace L5ArgentinaLauncher.Views
                 Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_ImportEmptyClipboard"));
                 return;
             }
-            // Un link crea un mazo o una lista nuevos, nunca toca el abierto. Un txt sin nada abierto, igual.
             Services.Deck.SharedDeck shared;
-            if (Services.Deck.DeckLink.TryRead(text, out shared))
-            {
-                if (shared == null) Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_LinkInvalid"));
-                else ReceiveDeck(shared);
-                return;
-            }
-            if (_selectedDeckId == null)
-            {
-                ReceiveDeck(Services.Deck.DeckLink.FromText(text));
-                return;
-            }
-            // el texto se adapta en el BORDE (prefijo de proxy fuera, "Nx" a "N"): ImportCards
-            // porta el match exacto de nombre de la app y no se toca (ADR-023 / ADR-060)
-            var result = Repo.ImportCards(_selectedDeckId, Services.Deck.SunAndMoonDeckFile.NormalizeForImport(text));
-            Dialogs.Info(this, Strings.Get("Deck_Import"),
-                Strings.Format("Fmt_DeckImportResult", result.Imported, result.NotFound) + MissingLines(result));
+            if (!Services.Deck.DeckLink.TryRead(text, out shared))
+                // Un txt no dice si es un mazo o una lista: se toma como lo que está abierto
+                shared = Services.Deck.DeckLink.FromText(text, _selectedDeckId != null && Repo.GetDeckById(_selectedDeckId).Type == DeckLibrary.ListType);
+            if (shared == null) Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_LinkInvalid"));
+            else ReceiveDeck(shared);
         }
 
         private static string MissingLines(ImportResult result)
@@ -2514,7 +2502,7 @@ namespace L5ArgentinaLauncher.Views
             (result.NotFound > 0 ? "\n\n" + Strings.Format("Fmt_ReceivedMissing", result.NotFound) + MissingLines(result) : "") +
             (result.OverLimit > 0 ? "\n\n" + Strings.Format("Fmt_ReceivedOverLimit", result.OverLimit) : "");
 
-        /// <summary>Muestra qué trae un mazo recibido y lo guarda como mazo o como lista, si se acepta.</summary>
+        /// <summary>Muestra qué trae un mazo recibido y, si se acepta, lo suma al abierto o crea un mazo o una lista.</summary>
         private void ReceiveDeck(Services.Deck.SharedDeck shared)
         {
             // Se arma primero en un repositorio aparte: hasta que se acepta no se escribe nada
@@ -2532,20 +2520,30 @@ namespace L5ArgentinaLauncher.Views
             message += LeftOut(trial);
             message += "\n\n" + Strings.Get("Deck_ReceivedHint");
 
-            var asDeck = Strings.Get("Deck_SaveAsDeck");
-            var asList = Strings.Get("Deck_SaveAsList");
-            var choice = Dialogs.Choose(this, Strings.Get("Deck_Import"), message,
-                shared.IsList ? asList : asDeck, shared.IsList ? asDeck : asList);
+            var open = _selectedDeckId == null ? null : Repo.GetDeckById(_selectedDeckId);
+            var actions = new List<string>();
+            if (open != null)
+            {
+                actions.Add(Strings.Get(open.Type == DeckLibrary.ListType ? "Deck_AddToOpenList" : "Deck_AddToOpenDeck"));
+                message += "\n" + Strings.Format("Fmt_ReceivedOpen", open.Name);
+            }
+            // El tipo con el que vino, primero
+            actions.Add(Strings.Get(shared.IsList ? "Deck_SaveAsList" : "Deck_SaveAsDeck"));
+            actions.Add(Strings.Get(shared.IsList ? "Deck_SaveAsDeck" : "Deck_SaveAsList"));
+            var choice = Dialogs.Choose(this, Strings.Get("Deck_Import"), message, actions.ToArray());
             if (choice == null) return;
 
-            var saveAsList = shared.IsList == (choice == 0);
-            var id = saveAsList ? _library.CreateList(name) : _library.CreateDeck(name);
+            var add = open != null && choice == 0;
+            var saveAsList = shared.IsList == (choice == actions.Count - 2);
+            var id = add ? open.Id : saveAsList ? _library.CreateList(name) : _library.CreateDeck(name);
             var result = Services.Deck.DeckLink.Fill(Repo, id, shared);
             RefreshDeckList(id);
-            // Una lista guardada como mazo pasa por las reglas del mazo y puede perder cartas
+            var done = add ? Strings.Format("Fmt_ReceivedAdded", open.Name, result.Imported)
+                           : Strings.Format("Fmt_ReceivedSaved", Repo.GetDeckById(id).Name);
+            // Lo que ya tenía el mazo abierto, o las reglas de un mazo, pueden dejar afuera más que la vista previa
             if (result.NotFound > trial.NotFound || result.OverLimit > trial.OverLimit)
-                Dialogs.Info(this, Strings.Get("Deck_Import"), Strings.Get("Deck_ReceivedPartial") + LeftOut(result));
-            else ShowStatus(Strings.Format("Fmt_ReceivedSaved", Repo.GetDeckById(id).Name));
+                Dialogs.Info(this, Strings.Get("Deck_Import"), done + LeftOut(result));
+            else ShowStatus(done);
         }
 
         private void ExportBtn_Click(object sender, RoutedEventArgs e)
