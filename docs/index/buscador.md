@@ -54,7 +54,8 @@ memoria, nunca se escribe a disco, así que no choca con [ADR-044](../DECISIONS.
 
 ## Funcionalidad hoy
 
-**Búsqueda y filtros** — nombre y texto de carta; keywords incluir/excluir con autocomplete
+**Búsqueda y filtros** — nombre y texto de carta; keywords incluir/excluir (exactas, salvo
+`Experienced`, que abarca todas sus variantes: `CardSearchEngine.HasKeyword`) con autocomplete
 ("contiene", OrdinalIgnoreCase; flechas recorren, Enter o Tab confirman, Escape cierra sin elegir); tipo, clan, designador, stats, edición
 (agrupada por arcos), rareza, baneadas; quick filters (solo favoritas / ver ocultas / solo ocultas /
 solo lista). Los filtros **aplican en vivo**, sin modal ni botón Aplicar.

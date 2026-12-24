@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Text;
 using L5ArgentinaLauncher.Models;
 
@@ -55,6 +56,20 @@ namespace L5ArgentinaLauncher.Services.Search
             return Sort(result, c).ToList();
         }
 
+        // "Experienced", "Experienced 2 Moto Chaozhu" y también "Isawa Nakamuro Experienced 2"
+        // (impresa en ese orden). "Soul of X Experienced" no: habla de la carta original.
+        private static readonly Regex ExperiencedFamilyRe = new Regex(
+            @"\|(?:Experienced[^|]*|(?!Soul of )[^|]* Experienced(?: \d+)?)\|", RegexOptions.IgnoreCase);
+
+        /// <summary>
+        /// Keyword exacta, salvo "Experienced": DB junta sus variantes en esa sola opción del filtro
+        /// (familyOf de derive.mjs), así que acá tiene que encontrar a toda la familia.
+        /// </summary>
+        private static bool HasKeyword(Card card, string kw) =>
+            string.Equals(kw, "Experienced", StringComparison.OrdinalIgnoreCase)
+                ? card.Keywords != null && ExperiencedFamilyRe.IsMatch(card.Keywords)
+                : LikeContains(card.Keywords, "|" + kw + "|");
+
         private bool Matches(Card card, CardSearchCriteria c, UserCardData user)
         {
             // Nombre: AND de substrings por palabra
@@ -65,7 +80,7 @@ namespace L5ArgentinaLauncher.Services.Search
             if (c.Keywords.Count > 0)
             {
                 bool KwMatch(string kw) =>
-                    LikeContains(card.Keywords, "|" + kw + "|")
+                    HasKeyword(card, kw)
                     || (c.IncludeActionKeywords && LikeContains(card.ActionKeywords, "|" + kw + "|"))
                     || (c.IncludeSubtitleKeywords && LikeContains(card.Subtitle, kw)); // ⚠️ substring sin pipes
 
@@ -76,7 +91,7 @@ namespace L5ArgentinaLauncher.Services.Search
             // Keywords negativas: cada una excluye (sin subtitle; hereda includeActionKeywords)
             foreach (var kw in c.NegativeKeywords)
             {
-                if (LikeContains(card.Keywords, "|" + kw + "|")
+                if (HasKeyword(card, kw)
                     || (c.IncludeActionKeywords && LikeContains(card.ActionKeywords, "|" + kw + "|")))
                     return false;
             }

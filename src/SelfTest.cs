@@ -443,6 +443,7 @@ namespace L5ArgentinaLauncher
 
             // ---------- Edición e id de impresión derivados del path de imagen ----------
             RunDesignatorIconTests();
+            RunExperiencedFamilyTests();
             RunPrintingIdTests();
 
             // ---------- Exportación a PDF: geometría de la hoja y estructura del archivo ----------
@@ -1614,6 +1615,35 @@ namespace L5ArgentinaLauncher
                 "Designador: la keyword de acción sale igual con el ícono que sin él");
             Assert(Kw("dos").Contains("Political") && !Kw("dos").Contains("["),
                 "Designador: los íconos no se cuelan como keyword de acción");
+        }
+
+        /// <summary>"Experienced" encuentra (y excluye) a toda su familia; el resto sigue exacto.</summary>
+        private static void RunExperiencedFamilyTests()
+        {
+            Line("");
+            Line("=== Familia Experienced ===");
+
+            string CardJson(string id, string keyword) =>
+                "{\"id\":\"" + id + "\",\"name\":\"" + id + "\",\"type\":\"personality\"," +
+                "\"legalities\":[\"samurai\"],\"keywords\":[\"Samurai\",\"" + keyword + "\",\"Unique\"]}";
+            var catalog = Services.Search.CatalogImporter.Import("[" + string.Join(",",
+                CardJson("exp", "Experienced"),
+                CardJson("exp2", "Experienced 2"),
+                CardJson("exp2nombre", "Experienced 2 Moto Chaozhu"),
+                CardJson("inexp", "Inexperienced"),
+                CardJson("nakamuro", "Isawa Nakamuro Experienced 2"),
+                CardJson("soul", "Soul of Hida Rikyu Experienced")) + "]", null, null);
+            var engine = new Services.Search.CardSearchEngine(catalog);
+            string Ids(Services.Search.CardSearchCriteria c) => string.Join(",", engine.Search(c,
+                new Services.Search.UserCardData()).Select(x => x.Id).OrderBy(x => x, StringComparer.Ordinal));
+
+            Assert(Ids(new Services.Search.CardSearchCriteria { Keywords = new List<string> { "Experienced" } })
+                   == "exp,exp2,exp2nombre,nakamuro",
+                "Experienced: encuentra toda la familia, sin Inexperienced ni Soul of");
+            Assert(Ids(new Services.Search.CardSearchCriteria { NegativeKeywords = new List<string> { "Experienced" } })
+                   == "inexp,soul", "Experienced: excluirla saca a toda la familia");
+            Assert(Ids(new Services.Search.CardSearchCriteria { Keywords = new List<string> { "Experienced 2" } })
+                   == "exp2", "Experienced: las demás keywords siguen siendo exactas");
         }
 
         /// <summary>
