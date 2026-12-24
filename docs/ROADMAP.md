@@ -158,10 +158,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⏳ **Autocompletado de keywords navegable con el teclado** (`gunso:T-62`, tester, 2026-11-30):
   flechas recorren sin cerrar, Enter o Tab confirman, Escape cierra sin elegir. Igual en keywords
   excluidas y en el selector de mazos. Hecho el 2026-12-24; falta probarlo a mano.
-- ⬜ **Texto de la carta seleccionable en el detalle** (`gunso:T-64`, tester, 2026-11-30). Media, próxima
-  versión si entra. Nombre, texto, flavor y demás son `TextBlock` (`CardDetailPanel.xaml:59-86`), que no
-  se seleccionan. Un `RichTextBox` de solo lectura sin borde que conserve las negritas, o un botón
-  "copiar texto" al lado de "copiar imagen".
+- ⏳ **Texto de la carta seleccionable en el detalle** (`gunso:T-64`, tester, 2026-11-30): nombre,
+  keywords, texto y flavor se seleccionan y copian (`Views/SelectableText.cs`). Hecho el 2026-12-24;
+  falta probarlo a mano.
 - ✅ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1):
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el

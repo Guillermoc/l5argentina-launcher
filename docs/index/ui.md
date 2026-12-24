@@ -291,7 +291,9 @@ La imagen escala con `Viewbox` si el panel está angosto. `CardImageResolver` (d
 archivo) implementa la cadena de fallback de imágenes descrita en [buscador.md](buscador.md).
 **Copiar imagen** manda al portapapeles el bitmap ya cargado (no vuelve a leer el disco: el panel es
 100 % lectura) y se deshabilita si la imagen no se resolvió; si el portapapeles está tomado por otro
-proceso el error se reporta en el panel y no se propaga.
+proceso el error se reporta en el panel y no se propaga. Nombre, keywords, texto y flavor son
+`SelectableText`: un `RichTextBox` de solo lectura con aspecto de `TextBlock`, que deja seleccionar y
+copiar, conserva las negritas y no se queda con la rueda del mouse (`gunso:T-64`).
 
 **Ayuda de reglas** ([ADR-066](../DECISIONS.md#adr-066)): debajo del texto (y de la nota, si hay) un
 `GhostButton` "▸ Ayuda de reglas (N)" despliega los bloques de la carta. Arranca **plegado**, y lo

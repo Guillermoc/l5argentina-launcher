@@ -75,6 +75,7 @@ Configuración y Packs de imágenes no son ventanas: son *overlays* dentro de `M
 | `Views/DeckWindow.xaml(.cs)` | Editor de Mazos **y listas** (solapa Mazos \| Listas): grupos Starter/Dynasty/Fate, cartas recortadas, importar/exportar, notas. |
 | `Views/PdfExportWindow.xaml(.cs)` | Pantalla previa del PDF de impresión: copias por carta, A4/Carta, margen de 1 mm. |
 | `Views/CardDetailPanel.xaml(.cs)` | Detalle de carta compartido entre Buscador y editor (+ `CardImageResolver`). |
+| `Views/SelectableText.cs` | Texto de solo lectura que se puede seleccionar y copiar (detalle de carta). |
 | `Views/CardUiStyles.xaml` | Estilos XAML compartidos entre ambas ventanas (chips, checkboxes, celdas). |
 | `Views/CardTextRenderer.cs` | HTML acotado del texto de carta → `Inline`s de WPF. **Nunca** WebView. |
 | `Views/CardImageClipboard.cs` | Arte a tamaño completo al portapapeles (click derecho) y para la previsualización con Alt: re-decodifica el archivo, no copia la miniatura de la grilla. |

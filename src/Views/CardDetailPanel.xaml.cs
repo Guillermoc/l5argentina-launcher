@@ -63,20 +63,16 @@ namespace L5ArgentinaLauncher.Views
             SetArt(LoadFromCandidates(candidates) as BitmapSource);
             UpdateImageDiagnostic(card, candidates);
 
-            DetailName.Text = card.Name;
+            DetailName.SetText(card.Name);
             DetailMeta.Text = JoinNonEmpty(" · ", Capitalize(card.Type), Capitalize(card.Clan),
                 card.Rarity.Length > 0 ? Strings.Get("Rarity_" + card.Rarity.ToUpperInvariant()) : null);
-            DetailKeywords.Text = card.DisplayKeywords;
+            DetailKeywords.SetText(card.DisplayKeywords);
             DetailKeywords.Visibility = card.DisplayKeywords.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-            DetailText.Inlines.Clear();
-            foreach (var inline in CardTextRenderer.ToInlines(card.Text))
-                DetailText.Inlines.Add(inline);
+            DetailText.SetInlines(CardTextRenderer.ToInlines(card.Text));
             DetailText.Visibility = string.IsNullOrEmpty(card.Text) ? Visibility.Collapsed : Visibility.Visible;
 
-            DetailFlavor.Inlines.Clear();
-            foreach (var inline in CardTextRenderer.ToInlines(card.Flavor))
-                DetailFlavor.Inlines.Add(inline);
+            DetailFlavor.SetInlines(CardTextRenderer.ToInlines(card.Flavor));
             DetailFlavor.Visibility = string.IsNullOrEmpty(card.Flavor) ? Visibility.Collapsed : Visibility.Visible;
 
             DetailNote.Text = card.Note ?? "";
