@@ -279,13 +279,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Contrato del `cards_db` y del `filters`: [catalogo.md](technical/contratos/catalogo.md) (2026-12-24).
 
 **URLs / operación**
-- ⬜ `DefaultManifestUrl` apunta al subdominio `r2.dev` del bucket: pasarlo a un dominio propio. Cruza
-  con la app, Tools y DB, que usan la misma URL: `gunso:T-53`. `ReleasesPageUrl` (GitHub Releases)
-  queda. **Revisar antes de la próxima versión** (Guillermo, 2026-12-12): si el dominio nuevo ya
-  existe, esa versión sale apuntando a él. `r2.dev` además sirve `tools/` a cualquiera y saltea el
-  anti-hotlink del gateway (verificado el 2026-12-12). El default solo cambia para instalaciones
-  nuevas: la URL queda guardada en la configuración del usuario (`ConfigService.cs:36-37`), así que
-  hace falta migrarla.
+- ⏳ Dominio propio del bucket, `cdn.l5argentina.com.ar` ([ADR-071](DECISIONS.md#adr-071), `gunso:T-53`):
+  hecho el 2026-12-24 en la rama `dominio-propio`, que **no se mergea hasta que el dominio exista en
+  Cloudflare**: antes, el launcher no bajaría nada. `ReleasesPageUrl` (GitHub Releases) queda.
 
 ---
 

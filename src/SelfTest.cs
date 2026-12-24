@@ -270,6 +270,22 @@ namespace L5ArgentinaLauncher
                 "https://bucket.example/production/manifest.json", "http://bucket.example/pool/x.zip"),
                 "Pool: rechaza degradación de esquema (http)");
 
+            // Dominio propio del bucket (ADR-071)
+            Assert(ManifestService.ResolveSameOriginUrl(AppConstants.PoolManifestUrl,
+                    AppConstants.LegacyCdnBase + "pool/images/x/1.0/x.zip").AbsoluteUri
+                == AppConstants.CdnBase + "pool/images/x/1.0/x.zip", "Dominio: la URL vieja del pool pasa al dominio propio");
+            AssertThrows<SecurityException>(() => ManifestService.ResolveSameOriginUrl(
+                "https://bucket.example/production/manifest.json", AppConstants.LegacyCdnBase + "pool/x.zip"),
+                "Dominio: desde otro bucket, la URL vieja se rechaza");
+            AssertThrows<SecurityException>(() => ManifestService.ResolveSameOriginUrl(
+                AppConstants.PoolManifestUrl, "https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev.evil.example/pool/x.zip"),
+                "Dominio: un host que solo empieza igual se rechaza");
+            Assert(ConfigService.CurrentManifestUrl(AppConstants.LegacyCdnBase + "sunandmoon/manifest.json")
+                == AppConstants.DefaultManifestUrl, "Dominio: la URL de fábrica guardada se migra");
+            Assert(ConfigService.CurrentManifestUrl(null) == AppConstants.DefaultManifestUrl, "Dominio: sin URL, la de fábrica");
+            Assert(ConfigService.CurrentManifestUrl("https://otro.example/m.json") == "https://otro.example/m.json",
+                "Dominio: la URL que puso el usuario no se toca");
+
             var enginePool = new LauncherEngine(new UserConfig { ManifestUrl = manifestUrl, SunAndMoonPath = install });
             enginePool.LoadPoolManifestAsync(poolUrl).GetAwaiter().GetResult();
             Assert(enginePool.ImagePacks.Count == 1 && enginePool.ImagePacks[0].Id == "testpack",

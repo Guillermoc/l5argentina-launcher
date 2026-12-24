@@ -122,11 +122,19 @@ namespace L5ArgentinaLauncher.Services
         /// <see cref="ResolveFileUri"/> no exige quedar bajo el directorio del manifest,
         /// porque el pool publica el manifest en /production/ y los archivos en /pool/ —
         /// la confianza sigue confinada al mismo bucket.
+        ///
+        /// Los manifests traen escrito el dominio viejo del bucket (r2.dev) mientras haya binarios que
+        /// solo aceptan ese: si el manifest se bajó del dominio propio, la URL se pasa a ese mismo
+        /// dominio antes de validar (ADR-071). Nunca se sale del origen del manifest.
         /// </summary>
         public static Uri ResolveSameOriginUrl(string manifestUrl, string absoluteUrl)
         {
             if (string.IsNullOrWhiteSpace(absoluteUrl))
                 throw new InvalidOperationException("El manifest del pool referencia una URL vacía.");
+
+            if (manifestUrl.StartsWith(AppConstants.CdnBase, StringComparison.OrdinalIgnoreCase) &&
+                absoluteUrl.StartsWith(AppConstants.LegacyCdnBase, StringComparison.OrdinalIgnoreCase))
+                absoluteUrl = AppConstants.CdnBase + absoluteUrl.Substring(AppConstants.LegacyCdnBase.Length);
 
             var baseUri = new Uri(manifestUrl, UriKind.Absolute);
             if (!Uri.TryCreate(absoluteUrl, UriKind.Absolute, out var resolved))

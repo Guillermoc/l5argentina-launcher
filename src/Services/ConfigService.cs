@@ -32,14 +32,25 @@ namespace L5ArgentinaLauncher.Services
 
             config = config ?? new UserConfig();
 
-            // Aplicar el default hardcodeado del manifest si el usuario no lo cambió.
-            if (string.IsNullOrWhiteSpace(config.ManifestUrl))
-                config.ManifestUrl = AppConstants.DefaultManifestUrl;
+            config.ManifestUrl = CurrentManifestUrl(config.ManifestUrl);
 
             if (config.CachedDatabases == null)
                 config.CachedDatabases = new System.Collections.Generic.Dictionary<string, CachedFile>();
 
             return config;
+        }
+
+        /// <summary>
+        /// La URL del manifest a usar: el default si no hay ninguna o si quedó guardado el default
+        /// anterior (r2.dev, ADR-071). La que puso el usuario no se toca.
+        /// </summary>
+        internal static string CurrentManifestUrl(string saved)
+        {
+            const string legacyDefault = AppConstants.LegacyCdnBase + "sunandmoon/manifest.json";
+            return string.IsNullOrWhiteSpace(saved)
+                || string.Equals(saved.Trim(), legacyDefault, StringComparison.OrdinalIgnoreCase)
+                ? AppConstants.DefaultManifestUrl
+                : saved;
         }
 
         // Las descargas en segundo plano guardan desde otro hilo mientras la UI guarda desde el suyo

@@ -19,8 +19,13 @@ namespace L5ArgentinaLauncher
         /// <summary>Versión embebida del launcher; se compara contra manifest.launcher.latest_version.</summary>
         public const string LauncherVersion = "0.11.0";
 
-        // URL del manifest en el bucket R2 público (origen de datos por defecto).
-        public const string DefaultManifestUrl = "https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/sunandmoon/manifest.json";
+        // Dominio propio del bucket R2 (ADR-071). Hasta la 0.11.0 era su subdominio público r2.dev, que
+        // sigue siendo el que traen escrito los manifests del pool: ResolveSameOriginUrl lo pasa a este.
+        public const string CdnBase = "https://cdn.l5argentina.com.ar/";
+        public const string LegacyCdnBase = "https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/";
+
+        // URL del manifest en el bucket (origen de datos por defecto).
+        public const string DefaultManifestUrl = CdnBase + "sunandmoon/manifest.json";
 
         // Página de GitHub Releases del launcher (link del aviso de update).
         // HARDCODEADO a propósito (spec §9): NUNCA se toma del manifest (evita phishing).
@@ -29,8 +34,7 @@ namespace L5ArgentinaLauncher
         // Manifest del CDN de la app Android (canal production): fuente de los packs de
         // imágenes (y del catálogo del Buscador a futuro). Mismo bucket que el manifest del
         // launcher; hardcodeado como ReleasesPageUrl.
-        public const string PoolManifestUrl =
-            "https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/production/manifest.json";
+        public const string PoolManifestUrl = CdnBase + "production/manifest.json";
 
         // Manifest de transición del pool: al lado del principal, mismo formato. Ahí publica Tools
         // los tipos nuevos que un binario viejo de la app no sabría guardar (la ayuda de reglas,
