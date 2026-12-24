@@ -414,14 +414,14 @@ namespace L5ArgentinaLauncher.Views
 
         private void BuildStatsRows()
         {
-            AddStatRow(Strings.Get("Search_StatForce"), out _forceMin, out _forceMax, "+*",
+            AddStatRow(Strings.Get("Search_StatForce"), out _forceMin, out _forceMax, Strings.Get("Search_SpecialForceLabel"),
                        Strings.Get("Search_SpecialForceTip"), out _forceSpecial);
             AddStatRow(Strings.Get("Search_StatChi"), out _chiMin, out _chiMax, null, null, out _);
-            AddStatRow(Strings.Get("Search_StatCost"), out _costMin, out _costMax, "*",
+            AddStatRow(Strings.Get("Search_StatCost"), out _costMin, out _costMax, Strings.Get("Search_SpecialCostLabel"),
                        Strings.Get("Search_SpecialCostTip"), out _costSpecial);
-            AddStatRow(Strings.Get("Search_StatHonor"), out _honorMin, out _honorMax, "−",
+            AddStatRow(Strings.Get("Search_StatHonor"), out _honorMin, out _honorMax, Strings.Get("Search_NegativeHonorLabel"),
                        Strings.Get("Search_NegativeHonorTip"), out _honorNeg);
-            AddStatRow(Strings.Get("Search_StatPHonor"), out _pHonorMin, out _pHonorMax, "−",
+            AddStatRow(Strings.Get("Search_StatPHonor"), out _pHonorMin, out _pHonorMax, Strings.Get("Search_NegativeHonorLabel"),
                        Strings.Get("Search_NegativeHonorTip"), out _pHonorNeg);
             AddStatRow(Strings.Get("Search_StatFocus"), out _focusMin, out _focusMax, null, null, out _);
         }
@@ -429,9 +429,8 @@ namespace L5ArgentinaLauncher.Views
         private void AddStatRow(string label, out TextBox minBox, out TextBox maxBox,
                                 string specialLabel, string specialTip, out CheckBox specialBox)
         {
-            // LastChildFill=false: sin él, el último control de la fila (max o check) se centra
-            // en el espacio sobrante y las filas de 2 cajas quedan desalineadas frente a las de 3.
-            var row = new DockPanel { Margin = new Thickness(0, 0, 0, 7), LastChildFill = false };
+            // LastChildFill=false: sin él, la caja del máximo se centra en el espacio sobrante.
+            var row = new DockPanel { Margin = new Thickness(0, 0, 0, specialLabel != null ? 2 : 7), LastChildFill = false };
             row.Children.Add(new TextBlock
             {
                 Text = label,
@@ -447,7 +446,10 @@ namespace L5ArgentinaLauncher.Views
             maxBox.TextChanged += Text_Changed;
             row.Children.Add(minBox);
             row.Children.Add(maxBox);
+            StatsPanel.Children.Add(row);
 
+            // El check va abajo y con texto: al lado de las cajas no entraba en el ancho del panel
+            // y se veía un cuadrado sin explicación (gunso:T-61).
             specialBox = null;
             if (specialLabel != null)
             {
@@ -456,14 +458,13 @@ namespace L5ArgentinaLauncher.Views
                     Content = specialLabel,
                     ToolTip = specialTip,
                     Style = (Style)FindResource("FilterCheck"),
-                    Margin = new Thickness(4, 0, 0, 0),
-                    VerticalAlignment = VerticalAlignment.Center,
+                    FontSize = 12,
+                    Margin = new Thickness(92, 0, 0, 8), // alineado con las cajas
                 };
                 specialBox.Checked += Toggle_Changed;
                 specialBox.Unchecked += Toggle_Changed;
-                row.Children.Add(specialBox);
+                StatsPanel.Children.Add(specialBox);
             }
-            StatsPanel.Children.Add(row);
         }
 
         // ------------------------------------------------------------------ eventos

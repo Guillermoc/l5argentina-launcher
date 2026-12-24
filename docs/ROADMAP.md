@@ -149,11 +149,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ **Filtro por designador con el ícono adentro de la negrita** (`<b>Battle, [BOW]:</b>`, también
   `[PAY n]`; `gunso:T-58`, `gunso#4`), 2026-12-24, sin publicar. Con checks propios y no con un golden,
   que solo sale del harness de la app. **Tiene que salir antes o junto con la próxima `cards_db`.**
-- ⬜ **Los checkbox de Stats no muestran qué hacen** (`gunso:T-61`, tester, 2026-11-30). Alta,
-  próxima versión. Al lado de Fuerza, Costo, Honor req. y Honor personal se ve un cuadrado sin texto.
-  En el código tienen contenido (`+*`, `*`, `−`) y tooltip (`CardFilterPanel.xaml.cs:417-425`,
-  `:454-461`), pero en la captura no se ve: probablemente lo corta el ancho del panel (sin verificar).
-  Que el label se vea siempre ("incluir +*") o un encabezado sobre la columna, y revisar el ancho mínimo.
+- ⏳ **Los checkbox de Stats dicen qué hacen** (`gunso:T-61`, tester, 2026-11-30): van debajo de las
+  cajas, con texto ("incluir +*"). Al lado no entraban en el ancho del panel. Hecho el 2026-12-24;
+  falta mirarlo en pantalla.
 - ⏳ **Marcar favorita movía la lista y no daba feedback** (`gunso:T-63`, tester, 2026-11-30): solo
   recalcula si el filtro depende de eso, conserva el scroll, y las favoritas llevan una `★` fija en la
   celda. Hecho el 2026-12-24; falta mirarlo en pantalla. En la vista Lista la fila no marca favoritas.

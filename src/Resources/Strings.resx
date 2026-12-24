@@ -192,6 +192,9 @@
   <data name="Search_StatStartHonor" xml:space="preserve"><value>Honor inicial</value></data>
   <data name="Search_MinTip" xml:space="preserve"><value>Mínimo (vacío = sin límite)</value></data>
   <data name="Search_MaxTip" xml:space="preserve"><value>Máximo (vacío = sin límite)</value></data>
+  <data name="Search_SpecialForceLabel" xml:space="preserve"><value>incluir +*</value></data>
+  <data name="Search_SpecialCostLabel" xml:space="preserve"><value>incluir *</value></data>
+  <data name="Search_NegativeHonorLabel" xml:space="preserve"><value>incluir "−"</value></data>
   <data name="Search_SpecialForceTip" xml:space="preserve"><value>Incluir cartas con fuerza +*</value></data>
   <data name="Search_SpecialCostTip" xml:space="preserve"><value>Incluir cartas con costo *</value></data>
   <data name="Search_NegativeHonorTip" xml:space="preserve"><value>Incluir cartas con "-" impreso</value></data>
