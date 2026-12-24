@@ -2270,7 +2270,8 @@ para siempre: agrandar el editor no los devolvía.
 **La decisión.** Cada panel se decide por lo que mide: se cierra cuando no entra y vuelve cuando entra
 (`SidePanes`, la misma clase para las dos ventanas). Uno agrandado con el mouse primero se achica hasta su
 ancho de fábrica. `⫞` sigue arrancando igual, con los filtros abiertos y el resto cerrado, y suelta los demás
-cuando su ventana pasa el ancho inicial.
+cuando su ventana pasa el ancho inicial. Ya no pasa el editor a vista Lista: conserva la que traía
+(Guillermo, 2026-12-24).
 
 **El detalle que muerde.** Cerrar un panel hace lugar, pero no abre el otro: ese espera a que crezca la ventana.
 Y lo que cerró el usuario no vuelve solo.

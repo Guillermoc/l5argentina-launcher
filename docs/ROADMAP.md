@@ -189,7 +189,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   ajustables con el mouse.
 - ✅ Buscador y Mazos **abren** juntos como un solo espacio de trabajo (cerrar el editor cierra solo el
   editor; `Ctrl+D` lo reabre) ([ADR-052](DECISIONS.md#adr-052)).
-- ✅ Botón **lado a lado** (`⫞`): Buscador 70 % / editor 30 %, en vista Lista y todo colapsado.
+- ✅ Botón **lado a lado** (`⫞`): Buscador 70 % / editor 30 %, todo colapsado. Conserva la vista (Lista o Grilla)
+  desde el 2026-12-24, sin publicar.
 - ✅ Las miniaturas aparecen al abrir y al scrollear: cola propia de decodificación en vez de los
   bindings `IsAsync` de WPF, que las despachaban a cuentagotas ([ADR-053](DECISIONS.md#adr-053)).
 - ✅ **Los filtros del Buscador, adentro del mazo**: el panel se extrajo a un control compartido

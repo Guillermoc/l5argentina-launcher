@@ -107,7 +107,7 @@ básicos, dibujarlo ([ADR-052](../DECISIONS.md#adr-052)).
 
 **Lado a lado** — el botón de los dos paneles en las barras del Buscador y del editor (estuvo brevemente en el menú `⋯`,
 ver [ADR-052](../DECISIONS.md#adr-052)) acomoda las dos ventanas sobre el área de trabajo:
-Buscador al 70 % izquierdo con su panel de detalle cerrado, editor al 30 % derecho en vista Lista y
+Buscador al 70 % izquierdo con su panel de detalle cerrado, editor al 30 % derecho, en la vista que traía, y
 con los dos paneles cerrados. Si no hay Buscador abierto, lo abre. Es el layout de armar: se busca
 en una ventana y se ve el mazo crecer en la otra. El reparto **no es un 70/30 ciego**: se calcula el
 ancho del editor primero (acotado por su mínimo) y el Buscador se queda con el resto, así la suma da

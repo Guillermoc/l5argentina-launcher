@@ -664,7 +664,7 @@ namespace L5ArgentinaLauncher.Views
         /// <summary>
         /// Acomoda las dos ventanas para armar: el Buscador ocupando el 70 % izquierdo con su
         /// panel de detalle cerrado (la carta se mira en la grilla), y el editor en el 30 %
-        /// derecho en vista Lista y con los dos paneles cerrados — a ese ancho no entran, y lo
+        /// derecho, en la vista que traía y con los dos paneles cerrados — a ese ancho no entran, y lo
         /// que importa acá es ver qué cartas tiene el mazo mientras se busca.
         /// Si no hay Buscador abierto, se abre uno.
         /// </summary>
@@ -694,19 +694,13 @@ namespace L5ArgentinaLauncher.Views
             Place(search, area.Left, area.Top, searchWidth, area.Height);
             Place(this, area.Left + searchWidth, area.Top, deckWidth, area.Height);
 
-            // Con las medidas nuevas ya aplicadas: los paneles se deciden por el ancho
+            // Con las medidas nuevas ya aplicadas: los paneles se deciden por el ancho. La vista
+            // (Lista o Grilla) queda como estaba.
             search.UpdateLayout();
             UpdateLayout();
             search.ApplySideBySideLayout();
             _panes.StartSideBySide(ActualWidth, keepLeft: false);
             ApplyPanes();
-
-            // editor: vista Lista y paneles cerrados (vuelven cuando la ventana crece)
-            _syncing = true;
-            ViewListBtn.IsChecked = true;
-            ViewGridBtn.IsChecked = false;
-            _syncing = false;
-            RebuildIfReady();
 
             // Con las dos ya medidas, quedan acopladas por el borde del medio (ADR-069)
             search.UpdateLayout();
