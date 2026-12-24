@@ -1502,14 +1502,49 @@ namespace L5ArgentinaLauncher.Views
         /// </summary>
         private void RecomputeInPlace()
         {
-            var list = CardGrid.Visibility == Visibility.Visible ? (ItemsControl)CardGrid : ResultsList;
-            var offset = FindScrollViewer(list)?.VerticalOffset ?? 0;
+            var list = CardGrid.Visibility == Visibility.Visible ? (ListBox)CardGrid : ResultsList;
+            var row = FirstVisibleRow(list, out var top);
             _keepScroll = true;
             try { Recompute(); }
             finally { _keepScroll = false; }
-            list.UpdateLayout(); // el alto nuevo tiene que existir antes de volver a la posición
-            FindScrollViewer(list)?.ScrollToVerticalOffset(offset);
+            if (row < 0 || list.Items.Count == 0) return;
+
+            // Se vuelve a la fila y no al offset: la virtualización estima los altos de lo que no
+            // dibujó, y el mismo píxel cae en otra fila después de reconstruir la lista.
+            row = Math.Min(row, list.Items.Count - 1);
+            list.UpdateLayout();
+            list.ScrollIntoView(list.Items[row]);
+            list.UpdateLayout();
+            var scroll = FindScrollViewer(list);
+            if (scroll != null && list.ItemContainerGenerator.ContainerFromIndex(row) is FrameworkElement item)
+                scroll.ScrollToVerticalOffset(scroll.VerticalOffset + ScrollUnits(list, item,
+                    item.TranslatePoint(new Point(), scroll).Y - top));
         }
+
+        /// <summary>Primera fila que se ve (aunque sea en parte) y a qué altura del visor está.</summary>
+        private static int FirstVisibleRow(ListBox list, out double top)
+        {
+            top = 0;
+            var scroll = FindScrollViewer(list);
+            if (scroll == null) return -1;
+            var best = -1;
+            for (var i = 0; i < list.Items.Count; i++)
+            {
+                if (!(list.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement item)
+                    || !item.IsVisible) continue;
+                var y = item.TranslatePoint(new Point(), scroll).Y;
+                if (y + item.ActualHeight <= 0.5 || (best >= 0 && y >= top)) continue;
+                best = i;
+                top = y;
+            }
+            return best;
+        }
+
+        /// <summary>La grilla scrollea por píxel; la tabla, por fila.</summary>
+        private static double ScrollUnits(ListBox list, FrameworkElement item, double pixels) =>
+            VirtualizingPanel.GetScrollUnit(list) == ScrollUnit.Pixel || item.ActualHeight <= 0
+                ? pixels
+                : Math.Round(pixels / item.ActualHeight);
 
         private bool _keepScroll;
 
