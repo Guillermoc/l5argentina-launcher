@@ -1,0 +1,53 @@
+# Probar con más eventos
+# Ninjas ñandú - (75) [38]
+# Starter - (4) [4]
+# Holding - (2) [2]
+Proxy holding: Bamboo Harvesters
+Proxy holding: Border Keep
+# Sensei - (1) [1]
+Jutsushi Sensei
+# Stronghold - (1) [1]
+The Seventh Tower
+# Dynasty - (38) [16]
+# Event - (3) [3]
+Claimants to the Throne
+Doom of the Dark Lord
+Hurried Gempukku
+# Holding - (18) [6]
+3 Clan Estate
+3 Minting House
+3 Oyo Seido
+3 Recruitment Station
+3 Shrine to Nimuro
+3 The Topaz Dojo
+# Personality - (17) [7]
+3 Aneo
+3 Hida Sozen - exp
+K'mee - exp2
+3 Ki no Oni
+Kitsune Tsutaro
+3 Matsu Robun
+3 Mytchokan
+# Fate - (33) [18]
+# Follower - (4) [2]
+2 Brothers of the Wind
+2 Untested Scouts
+# Item - (6) [3]
+2 Egg of the Void
+2 Kimono of the Turquoise Champion
+2 Twilight
+# Ring - (5) [5]
+Ring of Air
+Ring of Earth
+Ring of Fire
+Ring of the Phoenix
+Ring of the Void
+# Strategy - (18) [8]
+3 Bar Fight
+Doomed Intentions
+3 Fighting in the Streets
+Honorable Rebirth
+3 Rout
+3 The Arrow Knows the Way
+The Crane's Strength
+3 Unfamiliar Ground
