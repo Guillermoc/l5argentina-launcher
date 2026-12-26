@@ -69,6 +69,7 @@ backlog; su fecha es la del momento en que se tomaron.
 | [054](#adr-054) | El launcher dice si hay novedades; un pack en 1.0 no es una novedad | 2026-07-30 | Vigente |
 | [055](#adr-055) | Los packs de imágenes son una sola familia; el pool dice cuáles hay | 2026-07-30 | Vigente |
 | [056](#adr-056) | Un pack **nuevo** avisa aunque salga en 1.0 | 2026-07-30 | Vigente |
+| [071](#adr-071) | El bucket se lee por un dominio propio; las URLs `r2.dev` las pasa el cliente | 2026-12-24 | Vigente |
 
 ---
 
@@ -2229,6 +2230,23 @@ eso se evalúa diferido: en el momento, parecería un movimiento y las separarí
 
 **Lo que se acepta.** Un mazo ya guardado con las dos versiones por encima del tope se carga igual; el tope
 frena recién al agregar.
+
+<a id="adr-071"></a>
+## ADR-071 — El bucket se lee por un dominio propio; las URLs `r2.dev` las pasa el cliente
+
+**Fecha:** 2026-12-24 · **Estado:** vigente (`gunso:T-53`). Ajusta [ADR-007](#adr-007).
+
+**El contexto.** `r2.dev` es el acceso de desarrollo del bucket: tiene límite de pedidos y no deja poner
+reglas ni caché. El dominio propio es `cdn.l5argentina.com.ar`.
+
+**La decisión.**
+- El launcher lee los dos manifests del dominio propio. Las URLs absolutas del pool que digan `r2.dev` se
+  pasan a ese dominio antes de validar el origen, solo si el manifest vino de ahí.
+- La URL guardada en la configuración se migra si es la de fábrica. Si el usuario puso otra, queda.
+
+**Por qué no se cambian los manifests.** La 0.11.0 rechaza toda URL que no sea del host de su manifest: con
+las URLs nuevas se quedaría sin catálogo y sin packs. Mientras esté en uso, los manifests siguen igual y
+`r2.dev` sigue prendido.
 
 <a id="adr-072"></a>
 ## ADR-072 — Torneos: un botón que abre la web, sin noticias adentro del launcher

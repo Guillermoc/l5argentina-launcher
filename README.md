@@ -202,7 +202,7 @@ quedan al lado).
 
 Un harness de verificación monta un bucket+instalación falsos en `%TEMP%` y ejercita el pipeline real
 (hash, confinamiento de origen, zip-slip, backups, base zippeada, catálogo y packs del pool) sin tocar
-tu instalación — **457 checks**, incluidos los **53 golden tests de paridad** del motor del Buscador y
+tu instalación — **463 checks**, incluidos los **53 golden tests de paridad** del motor del Buscador y
 los **25 golden tests** del deckbuilder, ambos contra la lógica real de la app Android:
 
 ```sh
@@ -236,8 +236,8 @@ En [src/AppConstants.cs](src/AppConstants.cs):
 
 | Constante | Valor |
 |---|---|
-| `DefaultManifestUrl` | `https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/sunandmoon/manifest.json` |
-| `PoolManifestUrl` | `https://pub-4ab8e43f10604d7fa0f9402a8259a855.r2.dev/production/manifest.json` (CDN de la app: catálogo del Buscador + packs de imágenes; **hardcodeado**) |
+| `DefaultManifestUrl` | `https://cdn.l5argentina.com.ar/sunandmoon/manifest.json` |
+| `PoolManifestUrl` | `https://cdn.l5argentina.com.ar/production/manifest.json` (CDN de la app: catálogo del Buscador + packs de imágenes; **hardcodeado**) |
 | `ReleasesPageUrl` | `https://github.com/Guillermoc/l5argentina-launcher/releases` (link del aviso de update, **hardcodeado a propósito**) |
 
 El formato del `manifest.json`, el del pool y un ejemplo con hashes reales están en

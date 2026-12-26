@@ -38,7 +38,8 @@ contra un bucket local; en Release es estricto. Nunca desactivar la validación 
 
 **Confinamiento al origen.** Los `file` del manifest del launcher se resuelven como **relativos** a
 la URL del manifest, validando mismo esquema+host+puerto y que queden **dentro de su directorio**.
-Las URLs absolutas del manifest del pool se aceptan solo si son del **mismo origen**. Se rechazan
+Las URLs absolutas del manifest del pool se aceptan solo si son del **mismo origen** (las que traen el
+dominio viejo del bucket se pasan antes al propio, [ADR-071](../DECISIONS.md#adr-071)). Se rechazan
 dominios ajenos y los escapes con `../`. Apuntar el manifest a otro origen cambia *todo* el origen de
 datos de forma coherente y visible; no permite mezclar.
 ([ADR-007](../DECISIONS.md#adr-007))
