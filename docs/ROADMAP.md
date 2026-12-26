@@ -287,8 +287,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 
 **URLs / operación**
 - ⏳ Dominio propio del bucket, `cdn.l5argentina.com.ar` ([ADR-071](DECISIONS.md#adr-071), `gunso:T-53`):
-  hecho el 2026-12-24 en la rama `dominio-propio`, que **no se mergea hasta que el dominio exista en
-  Cloudflare**: antes, el launcher no bajaría nada. `ReleasesPageUrl` (GitHub Releases) queda.
+  hecho el 2026-12-24. El dominio existe desde el 2026-12-26 y la rama ya está en la de la próxima versión. `ReleasesPageUrl` (GitHub Releases) queda.
 
 ---
 
