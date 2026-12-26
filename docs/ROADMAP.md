@@ -13,6 +13,9 @@ por manifest ([ADR-064](DECISIONS.md#adr-064)); y el arte con DPI asimétrico ya
 ([ADR-063](DECISIONS.md#adr-063)). En `main`, sin publicar: la **ayuda de reglas** en el detalle de
 carta ([ADR-066](DECISIONS.md#adr-066)); falta la prueba manual y sacar la versión. El exe sale **sin
 firma**: SignPath no lo aprobó (SEC-6).
+**Próxima versión: 0.12.0** (en `tanda-testers`, sin publicar). El texto del GitHub Release está en
+[`releases/v0.12.0.md`](releases/v0.12.0.md): el workflow genera notas automáticas, así que se pega después
+(`gh release edit v0.12.0 --notes-file docs/releases/v0.12.0.md`). Su página, en la rama `filtro-familias` de la web.
 **Foco actual:** probar y publicar la ayuda de reglas; SEC-6 (sin firma: falso positivo de Defender).
 
 > Auditado contra el código, los tags y los docs el 2026-11-30 (`gunso:MET-5`). Falta asignarles ID
