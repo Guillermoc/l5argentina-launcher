@@ -17,7 +17,7 @@ namespace L5ArgentinaLauncher
         public const string AppName = "L5Argentina Launcher";
 
         /// <summary>Versión embebida del launcher; se compara contra manifest.launcher.latest_version.</summary>
-        public const string LauncherVersion = "0.11.0";
+        public const string LauncherVersion = "0.12.0";
 
         // Dominio propio del bucket R2 (ADR-071). Hasta la 0.11.0 era su subdominio público r2.dev, que
         // sigue siendo el que traen escrito los manifests del pool: ResolveSameOriginUrl lo pasa a este.
