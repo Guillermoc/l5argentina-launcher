@@ -372,8 +372,8 @@
   <data name="Deck_ImportTip" xml:space="preserve"><value>Lee el link o el texto de un mazo que copiaste, te muestra qué trae y lo suma al que está abierto o crea uno nuevo</value></data>
   <data name="Deck_Export" xml:space="preserve"><value>Exportar</value></data>
   <data name="Deck_ExportTip" xml:space="preserve"><value>Copia el mazo al portapapeles en el formato de la app Android</value></data>
-  <data name="Deck_ImportMenu" xml:space="preserve"><value>Importar del portapapeles…</value></data>
-  <data name="Deck_ExportMenu" xml:space="preserve"><value>Exportar al portapapeles</value></data>
+  <data name="Deck_ImportMenu" xml:space="preserve"><value>Importar…</value></data>
+  <data name="Deck_ExportMenu" xml:space="preserve"><value>Copiar en texto</value></data>
   <data name="Deck_LinkInvalid" xml:space="preserve"><value>Ese link no trae un mazo ni una lista, o llegó cortado. Copialo entero y probá de nuevo.</value></data>
   <data name="Deck_ReceivedEmpty" xml:space="preserve"><value>No encontré ninguna carta en lo que copiaste.</value></data>
   <data name="Deck_ReceivedDeck" xml:space="preserve"><value>Mazo recibido</value></data>
@@ -390,7 +390,7 @@
   <data name="Deck_SaveAsDeck" xml:space="preserve"><value>Crear mazo nuevo</value></data>
   <data name="Deck_SaveAsList" xml:space="preserve"><value>Crear lista nueva</value></data>
   <data name="Fmt_ReceivedSaved" xml:space="preserve"><value>Guardado: {0}</value></data>
-  <data name="Deck_ShareLinkMenu" xml:space="preserve"><value>Copiar link para compartir</value></data>
+  <data name="Deck_ShareLinkMenu" xml:space="preserve"><value>Compartir link</value></data>
   <data name="Deck_ShareLinkTip" xml:space="preserve"><value>Copia un link que abre estas cartas en el buscador de l5argentina.com.ar. El que lo recibe no necesita instalar nada.</value></data>
   <data name="Deck_ShareLinkOk" xml:space="preserve"><value>Link copiado: pegalo en el chat</value></data>
   <data name="Fmt_ShareLinkUnknown" xml:space="preserve"><value>Link copiado, sin las líneas no reconocidas ({0})</value></data>
@@ -571,7 +571,7 @@ Los dos paneles  —  acomodar Buscador y editor lado a lado
   <data name="Search_SetDeleteList" xml:space="preserve"><value>🗑  Borrar esta lista…</value></data>
   <data name="Cell_ListTip" xml:space="preserve"><value>Agregar/quitar de la lista activa</value></data>
   <!-- ═══════ Exportar el mazo a PDF para imprimir (proxies) ═══════ -->
-  <data name="Deck_PdfMenu" xml:space="preserve"><value>Exportar a PDF…</value></data>
+  <data name="Deck_PdfMenu" xml:space="preserve"><value>Exportar PDF…</value></data>
   <data name="Deck_PdfTip" xml:space="preserve"><value>Armar un PDF con las cartas del mazo a tamaño real, listo para imprimir y recortar</value></data>
   <data name="Pdf_WindowTitle" xml:space="preserve"><value>Exportar a PDF</value></data>
   <data name="Fmt_PdfWindowTitle" xml:space="preserve"><value>Exportar a PDF — {0}</value></data>

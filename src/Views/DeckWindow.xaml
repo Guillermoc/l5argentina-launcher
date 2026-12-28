@@ -292,12 +292,12 @@
                                     <Button x:Name="DuplicateBtn" Style="{StaticResource MenuRow}"
                                             Content="{loc:Loc Deck_DuplicateMenu}" Click="DuplicateBtn_Click" />
                                     <Rectangle Height="1" Margin="10,5" Fill="{StaticResource OutlineSoft}" />
-                                    <Button x:Name="ShareLinkBtn" Style="{StaticResource MenuRow}"
-                                            Content="{loc:Loc Deck_ShareLinkMenu}" ToolTip="{loc:Loc Deck_ShareLinkTip}"
-                                            Click="ShareLinkBtn_Click" />
                                     <Button x:Name="ImportBtn" Style="{StaticResource MenuRow}"
                                             Content="{loc:Loc Deck_ImportMenu}" ToolTip="{loc:Loc Deck_ImportTip}"
                                             Click="ImportBtn_Click" />
+                                    <Button x:Name="ShareLinkBtn" Style="{StaticResource MenuRow}"
+                                            Content="{loc:Loc Deck_ShareLinkMenu}" ToolTip="{loc:Loc Deck_ShareLinkTip}"
+                                            Click="ShareLinkBtn_Click" />
                                     <Button x:Name="ExportBtn" Style="{StaticResource MenuRow}"
                                             Content="{loc:Loc Deck_ExportMenu}" ToolTip="{loc:Loc Deck_ExportTip}"
                                             Click="ExportBtn_Click" />

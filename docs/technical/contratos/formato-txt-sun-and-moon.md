@@ -156,7 +156,7 @@ El **portapapeles** es otro formato y va aparte: **§8**.
 | `.snm` | los lee | no los enumera |
 | Misma carta con y sin prefijo de proxy | dos destinos distintos (mazo y mesa) | una entrada por carta: la segunda línea se conserva **cruda** para no cambiarle el sentido al archivo |
 
-## 8. El portapapeles — `⋯ → Exportar` / `Importar`
+## 8. El portapapeles — `⋯ → Copiar en texto` / `Importar…`
 
 **No es este formato.** Copiar y pegar usan el **formato de texto de la app Android**, portado 1:1 en
 `DeckRepository.ExportDeck` / `ImportCards`, con una sola cosa agregada por el launcher: los prefijos
