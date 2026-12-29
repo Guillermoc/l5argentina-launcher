@@ -45,7 +45,8 @@ archivos y lanza otro proceso. Viene de `gunso:T-41`.
 - ⬜ **Próxima prueba:** un exe sin DLLs adentro. Hoy Costura mete `System.Text.Json` y sus dependencias y las carga desde
   memoria. Dos caminos: publicar un zip con las DLLs al lado, o dejar de usar `System.Text.Json` (12 archivos).
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
-  **La v0.12.0, sin reportar** (2026-12-29): es lo más urgente, porque ya marcó a un usuario.
+  ⏳ **La v0.12.0, reportada el 2026-12-29** por Guillermo como falso positivo de `Wacatac.B!ml`. Envío
+  `7fc2c5bb-852e-439f-bc8f-73abb43419a7`; falta la respuesta de Microsoft.
 - ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24
   (v0.12.0). No alcanzó: ver arriba.
 - Descartado pagar una firma, Certum incluida (Guillermo, 2026-12-29): el exe sigue sin firmar.
