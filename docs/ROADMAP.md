@@ -38,11 +38,10 @@ archivos y lanza otro proceso. Viene de `gunso:T-41`.
 - ⬜ Comparar el hash del exe en cuarentena con el de la release v0.11.0 (`0c796404…c541`) para
   confirmar que es un falso positivo.
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
+  **La v0.12.0, sin reportar** (2026-12-29).
 - ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24
   (v0.12.0). Hoy Defender no marca ni el exe viejo ni el nuevo: no se pudo medir si cambia algo.
-- ⏸️ Decidir si se paga (Guillermo, 2026-12-24: primero lo gratis) **Certum Open Source Code Signing** (cloud, SimplySign, desde unos €69 por año;
-  precio y elegibilidad a reconfirmar). Pide 2FA, así que se firmaría a mano en la PC antes de subir
-  el asset, no en CI.
+- Descartado pagar una firma, Certum incluida (Guillermo, 2026-12-29): el exe sigue sin firmar.
 - Descartado por elegibilidad: **Azure Artifact Signing** (personas físicas solo en EE. UU. y Canadá, y
   el alta de individuos está pausada).
 
@@ -108,6 +107,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⬜ Decidir si se rehabilitan los PR **solo** para que Dependabot pueda abrirlos (el flujo de trabajo
   del mantenedor seguiría siendo push directo).
 - 🔁 **SHA-256 del exe en segundo canal** (web/Discord) — paso recurrente en **cada** release.
+  El de la v0.12.0, sin publicar (2026-12-29).
 
 ---
 
@@ -119,7 +119,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   paquete `launcher_db` del pipeline de DB y Tools, y Tools reescribe el manifest de `sunandmoon/` al
   promover a production (`db:DAT-23`, ADR-018 de DB, `tools/docs/BUCKET.md`). La firma del manifest
   sigue en SEC-1.
-- ⬜ Histórico de versiones / changelog de la base (nice-to-have).
+- ⬜ Histórico de versiones / changelog de la base · Baja (Guillermo, 2026-12-29).
 
 ---
 
@@ -211,8 +211,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   ([ADR-059](DECISIONS.md#adr-059)).
 - 🔜 **Para la versión siguiente a esta** (Guillermo, 2026-12-24). Etiquetar **varias cartas a la vez** (selección múltiple en el centro del editor). Hoy es carta
   por carta; clasificar un mazo ya armado de 50 pide esto.
-- ⬜ Etiquetas globales, compartidas entre mazos (hoy son de cada mazo, que es lo que se decidió en
-  [ADR-057](DECISIONS.md#adr-057)). Solo si aparece la necesidad real de reusar la clasificación.
+- Descartado (Guillermo, 2026-12-29): etiquetas globales, compartidas entre mazos. Siguen siendo de cada mazo
+  ([ADR-057](DECISIONS.md#adr-057)).
 - ✅ Export PDF: grilla 3×3 a tamaño real para imprimir proxies, con copias ajustables por carta
   ([ADR-049](DECISIONS.md#adr-049)); A3 apaisado como tercera hoja, 6×3 = el doble por hoja
   ([ADR-061](DECISIONS.md#adr-061)).
@@ -230,8 +230,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   su copia y guardaba el archivo entero.
 
 **Ventanas**
-- ⏳ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`): acomoda ese Buscador y
-  abre el editor si estaba cerrado. Hecho el 2026-12-24; falta mirarlo en pantalla.
+- ✅ **El botón lado a lado (`⫞`) también en la barra del Buscador** (`gunso:T-7`): acomoda ese Buscador y
+  abre el editor si estaba cerrado. v0.12.0; anda (Guillermo, 2026-12-29).
 - ✅ Mínimos bajados a 720×520 y **modo angosto**: bajo 1000 DIP los paneles laterales se cierran y
   los rieles se apagan.
 - ✅ Zoom en cuatro tamaños (`－`/`＋` y **Ctrl + rueda**) y previsualización con **Alt** en las
@@ -239,11 +239,10 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Botón `?` con el listado de atajos de teclado y mouse en ambas ventanas.
 - ✅ Segundo escalón de angostura: bajo 900 DIP se esconde lo accesorio de la barra, y los mínimos
   bajaron a 460 para que el 30 % del layout lado a lado entre sin irse de pantalla.
-- ⏳ **Lado a lado acoplado** (`gunso:T-60`, [ADR-069](DECISIONS.md#adr-069)): al cambiar el tamaño de una
-  ventana la otra la sigue; al mover una, se separan. Hecho el 2026-12-24; falta probarlo con el mouse.
-- ⏳ **Paneles laterales según el ancho** ([ADR-074](DECISIONS.md#adr-074)): se cierran de a uno cuando no
-  entran y vuelven al agrandar, también lado a lado. Hecho el 2026-12-24 y probado cambiando el tamaño de las
-  ventanas reales por código; falta mirarlo y arrastrar el borde con el mouse.
+- ✅ **Lado a lado acoplado** (`gunso:T-60`, [ADR-069](DECISIONS.md#adr-069)): al cambiar el tamaño de una
+  ventana la otra la sigue; al mover una, se separan. v0.12.0; anda (Guillermo, 2026-12-29).
+- ✅ **Paneles laterales según el ancho** ([ADR-074](DECISIONS.md#adr-074)): se cierran de a uno cuando no
+  entran y vuelven al agrandar, también lado a lado. v0.12.0; anda (Guillermo, 2026-12-29).
 - ✅ Previsualización con Alt en la vista de **tabla** del Buscador (ya estaba hecha; `ResultsList_MouseMove`).
 
 **Launcher**
