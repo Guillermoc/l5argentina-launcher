@@ -24,7 +24,7 @@ azul **"Windows protegió tu PC"**. Es esperable y no significa que haya un viru
 - Hacé clic en **"Más información"**.
 - Después en **"Ejecutar de todas formas"**.
 
-(Cuando firmemos el ejecutable con un certificado, este aviso desaparece.)
+(El ejecutable no está firmado, y por ahora no lo va a estar: una firma se paga.)
 
 ## 3. Primer arranque
 

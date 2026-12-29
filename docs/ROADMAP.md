@@ -35,12 +35,19 @@ Defender le puso en cuarentena `L5ArgentinaLauncher.exe` a un usuario como
 Encaja con un exe sin firmar, armado con Costura.Fody (DLLs comprimidas adentro), que descarga
 archivos y lanza otro proceso. Viene de `gunso:T-41`.
 
-- ⬜ Comparar el hash del exe en cuarentena con el de la release v0.11.0 (`0c796404…c541`) para
-  confirmar que es un falso positivo.
+- **La v0.12.0 también cae** (2026-12-28, la PC de un usuario, minutos después de publicarla): `Trojan:Win32/Wacatac.B!ml`,
+  otra detección por heurística. Lo puso en cuarentena en `Program Files` y de nuevo al moverlo a otra carpeta: la carpeta
+  no cambia nada. O sea que sacar la compresión de Costura **no alcanzó**.
+- ✅ El exe publicado es el que armó GitHub Actions: el SHA-256 del log coincide con el de la release (`4bbebb97…b0bd`),
+  comprobado el 2026-12-29. Falta el hash del archivo de ese usuario para cerrar que es el mismo.
+- El exe de la 0.12.0 compilado en la PC no da nada en Defender (firmas 1.469.17.0, 2026-12-29). No es el mismo binario
+  que el publicado, así que no descarta la detección.
+- ⬜ **Próxima prueba:** un exe sin DLLs adentro. Hoy Costura mete `System.Text.Json` y sus dependencias y las carga desde
+  memoria. Dos caminos: publicar un zip con las DLLs al lado, o dejar de usar `System.Text.Json` (12 archivos).
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
-  **La v0.12.0, sin reportar** (2026-12-29).
+  **La v0.12.0, sin reportar** (2026-12-29): es lo más urgente, porque ya marcó a un usuario.
 - ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24
-  (v0.12.0). Hoy Defender no marca ni el exe viejo ni el nuevo: no se pudo medir si cambia algo.
+  (v0.12.0). No alcanzó: ver arriba.
 - Descartado pagar una firma, Certum incluida (Guillermo, 2026-12-29): el exe sigue sin firmar.
 - Descartado por elegibilidad: **Azure Artifact Signing** (personas físicas solo en EE. UU. y Canadá, y
   el alta de individuos está pausada).
