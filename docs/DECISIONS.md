@@ -2277,6 +2277,9 @@ firmar que trae DLLs comprimidas y las abre en memoria se parece a un empaquetad
 **Lo que no se sabe.** Si alcanza. Medido el 2026-12-24 con las firmas del 23/12, Defender no marca ni el
 exe comprimido ni el nuevo, así que la prueba no los distingue. No saca el aviso de SmartScreen.
 
+**Lo que se supo después (2026-12-29).** No alcanzó: Defender marcó la 0.12.0 publicada (`Wacatac.B!ml`) en la PC de un
+usuario. Se deja sin comprimir igual; lo que sigue está en SEC-6 del [ROADMAP](ROADMAP.md).
+
 <a id="adr-074"></a>
 ## ADR-074 — Los paneles laterales se cierran y vuelven de a uno, según el ancho
 

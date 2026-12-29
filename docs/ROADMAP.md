@@ -42,7 +42,7 @@ archivos y lanza otro proceso. Viene de `gunso:T-41`.
   comprobado el 2026-12-29. Falta el hash del archivo de ese usuario para cerrar que es el mismo.
 - El exe de la 0.12.0 compilado en la PC no da nada en Defender (firmas 1.469.17.0, 2026-12-29). No es el mismo binario
   que el publicado, así que no descarta la detección.
-- ⬜ **Próxima prueba:** un exe sin DLLs adentro. Hoy Costura mete `System.Text.Json` y sus dependencias y las carga desde
+- ⏸️ **Próxima prueba, si Microsoft no lo resuelve** (Guillermo, 2026-12-29: por ahora no): un exe sin DLLs adentro. Hoy Costura mete `System.Text.Json` y sus dependencias y las carga desde
   memoria. Dos caminos: publicar un zip con las DLLs al lado, o dejar de usar `System.Text.Json` (12 archivos).
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
   ⏳ **La v0.12.0, reportada el 2026-12-29** por Guillermo como falso positivo de `Wacatac.B!ml`. Envío
