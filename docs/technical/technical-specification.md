@@ -3,7 +3,7 @@
 Qué hace el launcher hoy y cómo está construido, en prosa y de corrido. Es el documento para leer
 entero: para consulta rápida están los índices ([../index/](../index/)), que son densos a propósito.
 
-**Versión descrita:** v0.11.0 · **Última pasada contra el código:** 2026-11-07.
+**Versión descrita:** v0.12.0 · **Última pasada:** 2026-12-28, contra los ADR-066 a 074.
 Se actualiza en cada **cierre de fase o release**, sección por sección, contra el código real (o
 contra `docs/index/`, que debería estar al día). No en cada commit.
 
@@ -43,7 +43,7 @@ Este documento está organizado por **capa**, no por feature. Si venís a entend
 | Filtrar las cartas del mazo | [8](#8-el-motor-de-búsqueda), [9](#9-mazos-repositorio-y-persistencia), [10](#10-presentación-ventanas-tema-e-idioma) |
 | Exportar el mazo a PDF para imprimir | [9](#9-mazos-repositorio-y-persistencia) |
 | Que el mazo armado se juegue directo | [9](#9-mazos-repositorio-y-persistencia), [6](#6-configuración-y-estado-local) |
-| Noticias (sin implementar) | [13](#13-límites-conocidos) |
+| Torneos (se abren en la web) | [2](#2-arranque-y-ciclo-de-vida), [13](#13-límites-conocidos) |
 | Seguridad del launcher | [11](#11-seguridad-como-propiedad-transversal), [4](#4-descarga-y-verificación) |
 | Cómo se compila, verifica y publica | [12](#12-verificación-y-entrega) |
 
@@ -65,7 +65,8 @@ que convierten al launcher en la herramienta de mesa: buscar una carta, armar un
 salir de ahí.
 
 Está construido en **WPF sobre .NET Framework 4.8**, con csproj SDK-style compilado por la CLI
-`dotnet`, y se empaqueta con **Costura.Fody** en un único `.exe` de ~7 MB. La elección de net48 no es
+`dotnet`, y se empaqueta con **Costura.Fody** en un único `.exe` de ~8 MB, con las DLLs sin comprimir
+(ADR-073). La elección de net48 no es
 nostalgia: viene preinstalado en toda Windows 10/11, así que el usuario no instala ningún runtime.
 Esa misma restricción explica varias decisiones más abajo (nada de dependencias nativas, TLS 1.2 como
 techo).
@@ -92,7 +93,7 @@ se le avisa que esa "Original" puede no ser limpia.
 
 Con la instalación resuelta se abre `MainWindow`, que es la pantalla de marca: selector de base,
 estado de sincronización, banner de update, botón JUGAR y los accesos al Buscador, a los Mazos, a
-Configuración y a los Packs de imágenes. Toda la lógica de "qué hay que bajar y qué hay que aplicar"
+Configuración, a los Packs de imágenes y a los torneos, que se abren en la web (ADR-072). Toda la lógica de "qué hay que bajar y qué hay que aplicar"
 vive detrás, en `LauncherEngine`; la ventana orquesta y muestra.
 
 Al abrir, la búsqueda de novedades corre **en segundo plano** y no bloquea nada (ADR-064): los dos
@@ -127,6 +128,11 @@ sincronía los dos registros de "aplicado" que tuvo históricamente
 validan distinto: se exige **mismo origen** que el manifest, sin exigir mismo directorio, porque el
 pool publica el manifest en `/production/` y los archivos en `/pool/`. La confianza sigue confinada
 al mismo bucket.
+
+Los dos se leen por el dominio propio, `cdn.l5argentina.com.ar`. Las URLs de los paquetes siguen diciendo
+`r2.dev` por las versiones viejas, y el launcher las pasa al dominio antes de validar el origen (ADR-071).
+Al lado del manifest del pool está el **de transición**, del que sale la **ayuda de reglas**: se pide en
+paralelo, es opcional y, si falla, el catálogo se baja igual (ADR-066).
 
 Que el catálogo venga del pool y no de nuestro bucket es deliberado: evita mantener copias
 sincronizadas a mano y hereda el pipeline de la app. La sección `catalog` del manifest propio quedó
@@ -217,7 +223,11 @@ de keywords, pero el Buscador abre igual. Si no hay `cards`, avisa y no abre.
 `CatalogImporter` es un port 1:1 del importer de la app —`CardImporter` + `RulesImporter.applyRules`
 + la ingestión de `filters.json`— y produce el mismo estado final en memoria que un sync completo del
 celular: 6.394 cartas, 48 sets, 838 códigos de keyword y los slots de holding inicial que después
-usan los mazos.
+usan los mazos. Una carta con `replacedBy` (las "Soul of" y su original) se agrupa con la nueva, que suma
+sus ediciones e impresiones, y la vieja sale de los resultados sin salir del catálogo (ADR-068).
+
+La **ayuda de reglas** (`ayuda_reglas-X.Y.Z.json`) se baja con el catálogo y se muestra plegada en el
+detalle de cada carta, con sus citas y el link al reglamento en la web (ADR-066).
 
 ## 8. El motor de búsqueda
 
@@ -326,6 +336,11 @@ holdings salen siempre marcados `Proxy holding: ` para tenerlos sobre la mesa de
 depender de una opción del juego (ADR-060). El portapapeles las lleva como opción, nunca por
 default: duplicar mazo reutiliza el export limpio y copiar a mano para otro mazo sí las incluye.
 
+Una **carta reemplazada** avisa en su fila cuál es la nueva y se cambia con un click; las dos comparten el
+tope de copias, y el `.txt` nunca se reescribe solo (ADR-070). Un mazo o una lista se **comparte con un
+link** que lo abre en el buscador de la web, y *Importar…* acepta un link o un txt, para sumarlo al abierto o
+crear uno nuevo.
+
 Las cartas del mazo se filtran además con **los mismos filtros que el Buscador** —keywords, texto de
 carta, tipo, clan, designador, stats, edición y rareza—, porque el panel se extrajo a un control
 compartido (`CardFilterPanel`) en vez de copiarse: copiado, el primer filtro nuevo habría entrado en
@@ -374,11 +389,12 @@ elegir qué mazo abrir cuelga del título, no de un panel (ADR-051). Ambas se ac
 **área de trabajo** del monitor al abrir y al maximizar (`WindowSizingFix`): con chrome propio,
 Windows maximiza contra el monitor completo y la barra de tareas tapa el borde inferior.
 
-Las dos ventanas de trabajo **se adaptan al ancho en dos escalones**: bajo 1000 DIP cierran sus
-paneles laterales y apagan los rieles, y bajo 900 esconden lo accesorio de la barra —el mazo activo,
+Las dos ventanas de trabajo **se adaptan al ancho**: cada panel lateral se cierra cuando no entra y vuelve
+cuando entra, de a uno (`SidePanes`, ADR-074), y bajo 900 DIP esconden lo accesorio de la barra —el mazo activo,
 los conteos con el "Falta: {slot}"— porque con los paneles ya cerrados el piso lo pone la
 barra de botones. Eso permite un mínimo de 460 y habilita el botón de **lado a lado**, que acomoda el
-Buscador al 70 % y el editor al 30 % para armar mirando las dos cosas a la vez. En la barra queda solo
+Buscador al 70 % y el editor al 30 % para armar mirando las dos cosas a la vez. Desde ahí cada ventana
+sigue el cambio de tamaño de la otra, hasta que se mueve, maximiza o cierra una (ADR-069). En la barra queda solo
 lo que se usa seguido: el tamaño de celda, el orden y el CRUD de listas viven en el componente que les
 corresponde (ADR-050). La grilla de cartas
 tiene cuatro tamaños de celda (con `Ctrl + rueda`), y con **Alt** apretado pasar el mouse sobre una
@@ -420,16 +436,16 @@ El texto de las cartas viene en un HTML acotado que se renderiza a `Inline`s de 
 `CardTextRenderer`. No hay navegador embebido en ninguna parte, y no lo va a haber: sería convertir
 contenido descargado en superficie de ejecución.
 
-Todos los textos de UI —481 claves— viven en `Strings.resx`, usados con `{loc:Loc Clave}` en XAML y
+Todos los textos de UI —532 claves— viven en `Strings.resx`, usados con `{loc:Loc Clave}` en XAML y
 `Strings.Get/Format` en C#. No hay literales de UI en el código. Con eso, agregar un idioma es crear
 `Strings.<cultura>.resx` y setear `CurrentUICulture`, sin tocar una línea. Hasta los nombres de los
 packs de imágenes salen de claves `Pack_<id>` con fallback al id crudo, así un pack nuevo publicado
 en el manifest aparece en la UI sin necesidad de recompilar.
 
-Una nota para quien venga a modificar la UI: no hay MVVM. `SearchWindow.xaml.cs` (~1920 líneas) y
-`DeckWindow.xaml.cs` (~2210) concentran estado y presentación en code-behind, mientras los servicios
+Una nota para quien venga a modificar la UI: no hay MVVM. `SearchWindow.xaml.cs` (~2030 líneas) y
+`DeckWindow.xaml.cs` (~2640) concentran estado y presentación en code-behind, mientras los servicios
 de dominio no saben nada de la UI. Es la convención vigente, no una decisión registrada. La excepción
-son los dos controles compartidos —el detalle de carta y el panel de filtros (~590 líneas)—, que sí
+son los dos controles compartidos —el detalle de carta y el panel de filtros (~660 líneas)—, que sí
 tienen una interfaz explícita con su dueño porque los usan dos ventanas.
 
 ## 11. Seguridad como propiedad transversal
@@ -476,20 +492,15 @@ alternativas están en SEC-6 del ROADMAP—, así que el primer arranque muestra
 
 ## 13. Límites conocidos
 
-Las **noticias y torneos** existen como sección placeholder en la UI y como modelo `NewsEntry` /
-`NewsService`, pero no están implementadas: falta definir el formato de los `.md` y la sección `news`
-del manifest. Cuando se hagan, se renderizan con Markdig a `FlowDocument`; nunca en un WebView.
+No hay **noticias** adentro del launcher: los torneos se ven en la web (ADR-072). `NewsEntry` y `NewsService`
+quedan en el código sin uso.
 
 El **Goldfish** (sandbox de testeo de mazos) y los grupos de usuario están en el handoff del
 deckbuilder pero no se portaron; los subgrupos dentro del mazo (`deck_card_groups`, un grupo
 excluyente por carta) quedaron descartados: las etiquetas cubren el caso con un modelo mejor. Falta
 poder etiquetar varias cartas de una: hoy es carta por carta, porque el centro del editor no tiene
-modelo de selección múltiple. En el Buscador falta el
-contador de cartas en el selector de conjunto y poder renombrar una lista sin ir a la ventana de
-Mazos; favoritas y ocultas se filtran y se copian a una lista, pero no se editan dentro del editor.
+modelo de selección múltiple. Favoritas y ocultas se filtran y se copian a una lista, pero no se editan dentro del editor.
 
-Y sobre el propio launcher: sigue **sin firmar** y el manifest sigue **sin firmar**. Las constantes
-de URL de `AppConstants` apuntan a producción; falta confirmar con el mantenedor que son las
-definitivas.
+Y sobre el propio launcher: sigue **sin firmar** y el manifest sigue **sin firmar**.
 
 Todo eso, con su estado y prioridad, está en [../ROADMAP.md](../ROADMAP.md).

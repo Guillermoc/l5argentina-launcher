@@ -5,7 +5,7 @@ Rings* en la app **Sun and Moon**. Resuelve el problema de mantener sincronizada
 nuestra base de cartas curada: en lugar de copiar archivos a mano, el launcher chequea si hay una base
 nueva en nuestro bucket, deja **elegir con qué base jugar**, la aplica de forma segura y lanza el juego.
 
-Versión actual: **0.11.0**.
+Versión actual: **0.12.0**.
 
 > **Documentación:** mapa completo en [docs/README.md](docs/README.md) · estado actual del código en
 > [docs/index/](docs/index/) (empezar por
@@ -42,7 +42,7 @@ Versión actual: **0.11.0**.
 | Resumen de filtros activos y copiar imagen con click derecho | ✅ | v0.6.0 | [index/buscador.md](docs/index/buscador.md) |
 | Zoom de grilla en 4 tamaños, previsualización con Alt y atajos (`?`) | ✅ | v0.6.0 | [index/ui.md](docs/index/ui.md) |
 | Ventanas lado a lado y adaptación a ventanas angostas | ✅ | v0.6.0 | [index/ui.md](docs/index/ui.md) |
-| Copiar un link que abre el mazo o la lista en el buscador de la web, y pegar uno recibido (o un txt) para sumarlo al abierto o crear uno nuevo | ✅ | sin publicar | [index/mazos.md](docs/index/mazos.md) |
+| Copiar un link que abre el mazo o la lista en el buscador de la web, y pegar uno recibido (o un txt) para sumarlo al abierto o crear uno nuevo | ✅ | v0.12.0 | [index/mazos.md](docs/index/mazos.md) |
 | Exportar el mazo a PDF para imprimir proxies (3×3 en A4/Carta, tamaño real; A3 apaisado al doble) | ✅ | v0.7.0 | [DECISIONS ADR-049](docs/DECISIONS.md#adr-049) |
 | Buscador y Mazos abren juntos como un espacio de trabajo | ✅ | v0.7.0 | [DECISIONS ADR-052](docs/DECISIONS.md#adr-052) |
 | Paneles ajustables con el mouse y agrupados por objeto | ✅ | v0.7.0 | [DECISIONS ADR-051](docs/DECISIONS.md#adr-051) |
@@ -54,6 +54,10 @@ Versión actual: **0.11.0**.
 | Búsqueda de novedades en segundo plano: la base se baja sola, los packs son manuales | ✅ | v0.10.0 | [DECISIONS ADR-064](docs/DECISIONS.md#adr-064) |
 | El arte con DPI asimétrico ya no se ve en franjas | ✅ | v0.10.0 | [DECISIONS ADR-063](docs/DECISIONS.md#adr-063) |
 | Descargar de una todas las novedades de imágenes | ✅ | v0.11.0 | [DECISIONS ADR-065](docs/DECISIONS.md#adr-065) |
+| Ayuda de reglas en el detalle de carta | ✅ | v0.12.0 | [DECISIONS ADR-066](docs/DECISIONS.md#adr-066) |
+| Lado a lado: las ventanas se siguen y los paneles se adaptan al ancho | ✅ | v0.12.0 | [DECISIONS ADR-069](docs/DECISIONS.md#adr-069), [074](docs/DECISIONS.md#adr-074) |
+| Cartas reemplazadas en el mazo: aviso y cambio con un click | ✅ | v0.12.0 | [DECISIONS ADR-070](docs/DECISIONS.md#adr-070) |
+| Torneos: un botón que abre la web | ✅ | v0.12.0 | [DECISIONS ADR-072](docs/DECISIONS.md#adr-072) |
 | Firma del ejecutable | ⏳ sin firma: SignPath no lo aprobó; alternativas en evaluación | — | [ROADMAP §1](docs/ROADMAP.md) |
 | Noticias y torneos | ⬜ placeholder en UI, sin implementar | — | [functional/noticias-v2-borrador.md](docs/functional/noticias-v2-borrador.md) |
 | Firma del `manifest.json` | ⏸️ diferido con criterio | — | [DECISIONS ADR-015](docs/DECISIONS.md#adr-015) |

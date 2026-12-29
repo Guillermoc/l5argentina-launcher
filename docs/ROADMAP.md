@@ -4,19 +4,11 @@ Qué falta. **Se lee al empezar cualquier sesión**, junto con [index/OVERVIEW.m
 
 Leyenda: ⏳ en curso/esperando · 🔜 próximo · ⬜ pendiente · ⏸️ diferido · 🔁 recurrente · ✅ hecho.
 
-**Estado hoy (2026-11-30):** publicada la **v0.11.0** (2026-11-07): **"Descargar novedades (N)"**
-baja de una todos los packs de imágenes pendientes ([ADR-065](DECISIONS.md#adr-065)), y
-System.Text.Json pasa a 10.0.11. Desde v0.10.0 la pantalla inicial **busca novedades en segundo
-plano** sin trabarse, con una sola regla de descargas —la base Comunidad y el catálogo se bajan solos,
-todos los packs de imágenes son manuales con aviso, Samurai Extended como recomendado— y tope de 15 s
-por manifest ([ADR-064](DECISIONS.md#adr-064)); y el arte con DPI asimétrico ya no se ve en franjas
-([ADR-063](DECISIONS.md#adr-063)). En `main`, sin publicar: la **ayuda de reglas** en el detalle de
-carta ([ADR-066](DECISIONS.md#adr-066)); falta la prueba manual y sacar la versión. El exe sale **sin
-firma**: SignPath no lo aprobó (SEC-6).
-**Próxima versión: 0.12.0** (en `tanda-testers`, sin publicar). El texto del GitHub Release está en
-[`releases/v0.12.0.md`](releases/v0.12.0.md): el workflow genera notas automáticas, así que se pega después
-(`gh release edit v0.12.0 --notes-file docs/releases/v0.12.0.md`). Su página, en la rama `filtro-familias` de la web.
-**Foco actual:** probar y publicar la ayuda de reglas; SEC-6 (sin firma: falso positivo de Defender).
+**Estado hoy (2026-12-28):** sale la **v0.12.0**: ayuda de reglas en las cartas
+([ADR-066](DECISIONS.md#adr-066)), mazos por link, lado a lado acoplado ([ADR-069](DECISIONS.md#adr-069)),
+cartas reemplazadas ([ADR-070](DECISIONS.md#adr-070)) y el bucket por `cdn.l5argentina.com.ar`
+([ADR-071](DECISIONS.md#adr-071)). El exe sale **sin firma**: SignPath no lo aprobó (SEC-6).
+**Foco actual:** etiquetar varias cartas a la vez, para la versión siguiente; SEC-6 (falso positivo de Defender).
 
 > Auditado contra el código, los tags y los docs el 2026-11-30 (`gunso:MET-5`). Falta asignarles ID
 > a los ítems ⬜ de §2-4.
@@ -119,8 +111,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 
 ## 3. Producto (v2 y más adelante)
 
-- ✅ **Torneos**: un botón que abre la web ([ADR-072](DECISIONS.md#adr-072)), 2026-12-24, sin publicar.
-- ✅ **Oro condicional en el detalle**: muestra `2*` y no solo `*` (`DAT-30` de db), 2026-12-24, sin publicar.
+- ✅ **Torneos**: un botón que abre la web ([ADR-072](DECISIONS.md#adr-072)), 2026-12-24 (v0.12.0).
+- ✅ **Oro condicional en el detalle**: muestra `2*` y no solo `*` (`DAT-30` de db), 2026-12-24 (v0.12.0).
 - ✅ **Mantenimiento del manifest.** Ya no es del launcher: desde el 2026-11-28 la base sale como el
   paquete `launcher_db` del pipeline de DB y Tools, y Tools reescribe el manifest de `sunandmoon/` al
   promover a production (`db:DAT-23`, ADR-018 de DB, `tools/docs/BUCKET.md`). La firma del manifest
@@ -141,12 +133,12 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Zoom de la grilla en tres tamaños de celda.
 - ✅ Previsualización con **Alt**: pasar sobre una carta la abre grande al lado del cursor.
 - ✅ Favoritas salió del selector de conjuntos (ya tenía chip propio y `★` por celda).
-- ✅ **Ayuda de reglas** en el detalle de carta (sin publicar): bloques y citas de los reglamentos
+- ✅ **Ayuda de reglas** en el detalle de carta (v0.12.0): bloques y citas de los reglamentos
   con link al sitio, desde el `ayuda_reglas` del manifest de transición del pool
   ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). `ayuda_reglas` 3.6.0 ya está en production
   (2026-11-29): falta la prueba manual y sacar la versión.
 - ✅ **Filtro por designador con el ícono adentro de la negrita** (`<b>Battle, [BOW]:</b>`, también
-  `[PAY n]`; `gunso:T-58`, `gunso#4`), 2026-12-24, sin publicar. Con checks propios y no con un golden,
+  `[PAY n]`; `gunso:T-58`, `gunso#4`), 2026-12-24 (v0.12.0). Con checks propios y no con un golden,
   que solo sale del harness de la app. **Tiene que salir antes o junto con la próxima `cards_db`.**
 - ⏳ **Los checkbox de Stats dicen qué hacen** (`gunso:T-61`, tester, 2026-11-30): van debajo de las
   cajas, con texto ("incluir +*"). Al lado no entraban en el ancho del panel. Hecho el 2026-12-24;
@@ -160,10 +152,10 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⏳ **Texto de la carta seleccionable en el detalle** (`gunso:T-64`, tester, 2026-11-30): nombre,
   keywords, texto y flavor se seleccionan y copian (`Views/SelectableText.cs`). Hecho el 2026-12-24;
   falta probarlo a mano.
-- ✅ **La keyword `Experienced` encuentra a toda su familia** (2026-12-24, sin publicar): DB junta las
+- ✅ **La keyword `Experienced` encuentra a toda su familia** (2026-12-24, v0.12.0): DB junta las
   variantes en una sola opción y el motor la buscaba exacta.
 - ✅ **Las "Soul of" se agrupan con su original** (`gunso:SOUL-1`, [ADR-068](DECISIONS.md#adr-068)),
-  2026-12-24, sin publicar. Necesita una `cards_db` con `replacedBy`: con la actual no cambia nada.
+  2026-12-24 (v0.12.0). Necesita una `cards_db` con `replacedBy`: con la actual no cambia nada.
 - ⏳ **Mazos con una carta reemplazada** (`gunso:SOUL-1`, [ADR-070](DECISIONS.md#adr-070)): el editor dice
   cuál la reemplaza y un click la cambia; las dos comparten el tope de copias. Hecho el 2026-12-24; falta
   mirarlo en pantalla, y necesita la `cards_db` con `replacedBy`.
@@ -193,7 +185,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Buscador y Mazos **abren** juntos como un solo espacio de trabajo (cerrar el editor cierra solo el
   editor; `Ctrl+D` lo reabre) ([ADR-052](DECISIONS.md#adr-052)).
 - ✅ Botón **lado a lado** (`⫞`): Buscador 70 % / editor 30 %, todo colapsado. Conserva la vista (Lista o Grilla)
-  desde el 2026-12-24, sin publicar.
+  desde el 2026-12-24 (v0.12.0).
 - ✅ Las miniaturas aparecen al abrir y al scrollear: cola propia de decodificación en vez de los
   bindings `IsAsync` de WPF, que las despachaban a cuentagotas ([ADR-053](DECISIONS.md#adr-053)).
 - ✅ **Los filtros del Buscador, adentro del mazo**: el panel se extrajo a un control compartido
@@ -233,7 +225,7 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⏳ **Menú contextual en el editor de mazos** (`gunso:T-2`): al que ya había (copiar el arte, oro,
   etiquetas) se suman favorita, ocultar, quitar del mazo y cambiar una reemplazada. En el Buscador el click
   derecho sigue copiando el arte. Hecho el 2026-12-24; falta mirarlo en pantalla.
-- ✅ **Las favoritas de una ventana ya no pisan las de otra**, 2026-12-24, sin publicar: cada ventana tenía
+- ✅ **Las favoritas de una ventana ya no pisan las de otra**, 2026-12-24 (v0.12.0): cada ventana tenía
   su copia y guardaba el archivo entero.
 
 **Ventanas**
@@ -278,11 +270,11 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ⏳ Cancelar una descarga de packs, suelto o la tanda, desde la pantalla y desde el listado. Corta en el
   momento; un pack que ya se está copiando termina. Hecho el 2026-12-24; falta probarlo con uno real.
 - ✅ La caché se limpia sola: con la base vigente bajada, se borran los `.zip` de bases anteriores y el del
-  pack que dejaba JUGAR (`CleanStaleCache`). 2026-12-24, sin publicar.
+  pack que dejaba JUGAR (`CleanStaleCache`). 2026-12-24 (v0.12.0).
 
 **Estado del usuario**
 - ✅ Las favoritas y ocultas que la base nueva no trae **se conservan** en `usercards.json` y el Buscador lo
-  avisa al abrir; antes se perdían al guardar ([ADR-044](DECISIONS.md#adr-044)). 2026-12-24, sin publicar.
+  avisa al abrir; antes se perdían al guardar ([ADR-044](DECISIONS.md#adr-044)). 2026-12-24 (v0.12.0).
 - ✅ Contrato del `cards_db` y del `filters`: [catalogo.md](technical/contratos/catalogo.md) (2026-12-24).
 
 **URLs / operación**
@@ -306,3 +298,4 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 | v0.9.0 | 2026-08-28 | **Ajuste de oro por carta**: el orden por coste usa el que se paga según el clan del stronghold, ajustable a mano, con las personalidades agrupadas en escalones de coste efectivo ([ADR-059](DECISIONS.md#adr-059)); **proxies y ediciones del `.txt`** de Sun and Moon se leen y se conservan, con los starter holdings marcados ([ADR-060](DECISIONS.md#adr-060)); **hoja A3 apaisada** en el export a PDF, el doble de cartas por hoja ([ADR-061](DECISIONS.md#adr-061)); el desempate de orden por Set ya no asume `.jpg` ([ADR-062](DECISIONS.md#adr-062)). |
 | v0.10.0 | 2026-11-07 | **Búsqueda de novedades en segundo plano**: la pantalla inicial ya no se traba al abrir; la base Comunidad y el catálogo se bajan solos y JUGAR solo aplica la base; **todos los packs de imágenes son manuales**, con Samurai Extended marcado como recomendado y avisado aunque esté en 1.0; tope de 15 s por manifest, pedidos en paralelo ([ADR-064](DECISIONS.md#adr-064)). El arte con DPI asimétrico se renormaliza al decodificar y deja de verse en franjas ([ADR-063](DECISIONS.md#adr-063)). |
 | v0.11.0 | 2026-11-07 | **"Descargar novedades (N)"** en la pantalla inicial: baja de una todos los packs de imágenes pendientes —lo mismo que cuenta el aviso—, con confirmación y total en MB ([ADR-065](DECISIONS.md#adr-065)). System.Text.Json 10.0.10 → 10.0.11 (Dependabot). |
+| v0.12.0 | 2026-12-28 | **Ayuda de reglas** en el detalle de carta ([ADR-066](DECISIONS.md#adr-066)); mazos y listas **por link**, y pegar los recibidos; **lado a lado** acoplado y paneles según el ancho ([ADR-069](DECISIONS.md#adr-069), [ADR-074](DECISIONS.md#adr-074)); "Soul of" y `Experienced` agrupadas, y **cartas reemplazadas** con cambio en un click ([ADR-068](DECISIONS.md#adr-068), [ADR-070](DECISIONS.md#adr-070)); dominio propio ([ADR-071](DECISIONS.md#adr-071)); torneos en la web ([ADR-072](DECISIONS.md#adr-072)). Ya no se cierra al terminar el primer arranque. System.Text.Json 10.0.16. |
