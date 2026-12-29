@@ -12,6 +12,8 @@ cartas reemplazadas ([ADR-070](DECISIONS.md#adr-070)) y el bucket por `cdn.l5arg
 
 > Auditado contra el código, los tags y los docs el 2026-11-30 (`gunso:MET-5`). Falta asignarles ID
 > a los ítems ⬜ de §2-4.
+>
+> Los ⏳ "hecho el 2026-12-24" están publicados en la v0.12.0: lo que falta es la prueba a mano que dice cada uno.
 
 ---
 
@@ -36,8 +38,8 @@ archivos y lanza otro proceso. Viene de `gunso:T-41`.
 - ⬜ Comparar el hash del exe en cuarentena con el de la release v0.11.0 (`0c796404…c541`) para
   confirmar que es un falso positivo.
 - 🔁 Reportar cada release a Microsoft como falso positivo (WDSI, como desarrollador de software).
-- ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24, sin
-  publicar. Hoy Defender no marca ni el exe viejo ni el nuevo: no se pudo medir si cambia algo.
+- ✅ Costura sin compresión y metadatos completos ([ADR-073](DECISIONS.md#adr-073)), 2026-12-24
+  (v0.12.0). Hoy Defender no marca ni el exe viejo ni el nuevo: no se pudo medir si cambia algo.
 - ⏸️ Decidir si se paga (Guillermo, 2026-12-24: primero lo gratis) **Certum Open Source Code Signing** (cloud, SimplySign, desde unos €69 por año;
   precio y elegibilidad a reconfirmar). Pide 2FA, así que se firmaría a mano en la PC antes de subir
   el asset, no en CI.
@@ -135,11 +137,10 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Favoritas salió del selector de conjuntos (ya tenía chip propio y `★` por celda).
 - ✅ **Ayuda de reglas** en el detalle de carta (v0.12.0): bloques y citas de los reglamentos
   con link al sitio, desde el `ayuda_reglas` del manifest de transición del pool
-  ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). `ayuda_reglas` 3.6.0 ya está en production
-  (2026-11-29): falta la prueba manual y sacar la versión.
+  ([ADR-066](DECISIONS.md#adr-066), `gunso:AYU-1`). Falta la prueba manual.
 - ✅ **Filtro por designador con el ícono adentro de la negrita** (`<b>Battle, [BOW]:</b>`, también
   `[PAY n]`; `gunso:T-58`, `gunso#4`), 2026-12-24 (v0.12.0). Con checks propios y no con un golden,
-  que solo sale del harness de la app. **Tiene que salir antes o junto con la próxima `cards_db`.**
+  que solo sale del harness de la app.
 - ⏳ **Los checkbox de Stats dicen qué hacen** (`gunso:T-61`, tester, 2026-11-30): van debajo de las
   cajas, con texto ("incluir +*"). Al lado no entraban en el ancho del panel. Hecho el 2026-12-24;
   falta mirarlo en pantalla.
@@ -155,16 +156,16 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ **La keyword `Experienced` encuentra a toda su familia** (2026-12-24, v0.12.0): DB junta las
   variantes en una sola opción y el motor la buscaba exacta.
 - ✅ **Las "Soul of" se agrupan con su original** (`gunso:SOUL-1`, [ADR-068](DECISIONS.md#adr-068)),
-  2026-12-24 (v0.12.0). Necesita una `cards_db` con `replacedBy`: con la actual no cambia nada.
+  2026-12-24 (v0.12.0). El vínculo es `replacedBy`, que trae la `cards_db` desde la 3.7.0.
 - ⏳ **Mazos con una carta reemplazada** (`gunso:SOUL-1`, [ADR-070](DECISIONS.md#adr-070)): el editor dice
   cuál la reemplaza y un click la cambia; las dos comparten el tope de copias. Hecho el 2026-12-24; falta
-  mirarlo en pantalla, y necesita la `cards_db` con `replacedBy`.
+  mirarlo en pantalla.
 - ✅ **De dónde salen las keywords sueltas "Experienced 2 Matsu Nimuro"** (`gunso:KW-1`, paso 1):
   de un `filters` anterior al 2026-09-18 (`db` `f82259e`), que traía 840 keywords. El publicado hoy
   (3.4.3, 618 keywords, mismo hash que el de DB) no la tiene, y el launcher muestra lo que trae el
   archivo: no hay nada que corregir acá. Al tester le alcanza con refrescar (2026-12-24).
-- ✅ **Las sugerencias de keywords, primero las más usadas** (`gunso:KW-1`, paso 4), 2026-12-24, sin
-  publicar. La cantidad y el umbral vienen de `filters.json`: con el publicado sigue siendo alfabético.
+- ✅ **Las sugerencias de keywords, primero las más usadas** (`gunso:KW-1`, paso 4), 2026-12-24
+  (v0.12.0). La cantidad y el umbral vienen de `filters.json`, desde la 3.7.0.
 - ⏳ Contador de cartas en el selector de conjunto. Hecho el 2026-12-24; falta mirarlo.
 - ⏳ Renombrar una lista desde el selector de conjunto del Buscador. Hecho el 2026-12-24; falta mirarlo.
 - ⏳ `Ctrl+click` agrega también desde la vista de tabla, además del doble click
@@ -262,10 +263,9 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
   ([ADR-064](DECISIONS.md#adr-064)).
 - ✅ **"Descargar novedades (N)"** al lado del botón de packs: baja de una todos los pendientes, con
   confirmación y el total en MB ([ADR-065](DECISIONS.md#adr-065)).
-- ✅ **El launcher se cerraba al terminar el primer arranque** (v0.11.0, `gunso:T-52`), 2026-12-24, sin
-  publicar: la ventana de primer arranque era la única y, al cerrarla, WPF terminaba la app. Reproducido
-  y verificado con una instalación falsa. **Al publicar, sacar el recuadro rojo del bug del instructivo
-  del launcher en `web/recursos/`.**
+- ✅ **El launcher se cerraba al terminar el primer arranque** (v0.11.0, `gunso:T-52`), 2026-12-24
+  (v0.12.0): la ventana de primer arranque era la única y, al cerrarla, WPF terminaba la app. Reproducido
+  y verificado con una instalación falsa.
 - ⏳ El aviso de novedades abre el listado de packs con un click. Hecho el 2026-12-24; falta mirarlo.
 - ⏳ Cancelar una descarga de packs, suelto o la tanda, desde la pantalla y desde el listado. Corta en el
   momento; un pack que ya se está copiando termina. Hecho el 2026-12-24; falta probarlo con uno real.
@@ -278,8 +278,8 @@ Ref: `src/MainWindow.xaml.cs` (Configuración).
 - ✅ Contrato del `cards_db` y del `filters`: [catalogo.md](technical/contratos/catalogo.md) (2026-12-24).
 
 **URLs / operación**
-- ⏳ Dominio propio del bucket, `cdn.l5argentina.com.ar` ([ADR-071](DECISIONS.md#adr-071), `gunso:T-53`):
-  hecho el 2026-12-24. El dominio existe desde el 2026-12-26 y la rama ya está en la de la próxima versión. `ReleasesPageUrl` (GitHub Releases) queda.
+- ✅ Dominio propio del bucket, `cdn.l5argentina.com.ar` ([ADR-071](DECISIONS.md#adr-071), `gunso:T-53`):
+  2026-12-24 (v0.12.0). El dominio existe desde el 2026-12-26. `ReleasesPageUrl` (GitHub Releases) queda.
 
 ---
 
